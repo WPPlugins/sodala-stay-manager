@@ -1,0 +1,746 @@
+/* SSM Frontend -- Umsetzung der Komponenten AvailabilityCalendar, FormControls, Button
+   aus design-system/ssm-design-system/components/*. Siehe README.md je Komponente. */
+
+:root {
+	--sodastma-card-max-width: 640px;
+}
+
+.sodastma-booking {
+	color: var(--ink);
+	width: 100%;
+}
+
+.sodastma-cal-card,
+.sodastma-booking-card {
+	background: var(--surface-200);
+	color: var(--ink);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	padding: var(--space-5);
+	max-width: var(--sodastma-card-max-width, 640px);
+	width: 100%;
+	box-sizing: border-box;
+	margin: var(--space-7) auto;
+}
+
+.sodastma-booking.sodastma-width-full,
+.sodastma-booking.sodastma-width-full .sodastma-cal-card,
+.sodastma-booking.sodastma-width-full .sodastma-booking-card,
+.sodastma-booking.sodastma-width-full .sodastma-resource-tabs,
+.sodastma-booking.sodastma-width-full .sodastma-resource-calendars,
+.sodastma-cal-card.sodastma-width-full,
+.sodastma-booking[data-width="100%"] .sodastma-cal-card,
+.sodastma-booking[data-width="100%"] .sodastma-booking-card,
+.sodastma-booking[data-width="100%"] .sodastma-resource-tabs,
+.sodastma-booking[data-width="100%"] .sodastma-resource-calendars,
+.sodastma-cal-card[data-width="100%"] {
+	--sodastma-card-max-width: 100%;
+	max-width: 100%;
+}
+
+/* Mehrere Ressourcen auf einer Reservierungsseite (resource_ids-Attribut, siehe README.md) --
+   Tab-Leiste folgt der Tabs-Komponente (design-system/.../components/Tabs/README.md,
+   "Navigationsreiter"): aktiv in ink mit brand-Unterstrich, inaktiv in ink-muted ohne Unterstrich. */
+.sodastma-resource-tabs {
+	display: flex;
+	gap: var(--space-5);
+	border-bottom: 1px solid var(--border);
+	max-width: var(--sodastma-card-max-width, 640px);
+	width: 100%;
+	box-sizing: border-box;
+	margin: var(--space-7) auto 0;
+}
+.sodastma-resource-tabs .tab {
+	padding: 10px 2px;
+	color: var(--ink-muted);
+	border: none;
+	background: none;
+	border-bottom: 2px solid transparent;
+	font: inherit;
+	cursor: pointer;
+}
+.sodastma-resource-tabs .tab.active {
+	color: var(--ink);
+	border-color: var(--brand);
+	font-weight: 600;
+}
+
+.sodastma-resource-calendars {
+	max-width: var(--sodastma-card-max-width, 640px);
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0 auto var(--space-4);
+}
+.sodastma-resource-calendars .sodastma-cal-card {
+	margin: var(--space-4) auto;
+}
+.sodastma-resource-calendar.is-hidden {
+	display: none;
+}
+
+/* Bild + Beschreibung je Ressource (show_description="1", siehe README.md) -- optional, erscheint
+   nur wenn mindestens eins von beidem gepflegt ist (Sodastma_Form_Template::render_resource_info()). */
+.sodastma-resource-info {
+	display: flex;
+	gap: var(--space-4);
+	margin-bottom: var(--space-4);
+	align-items: flex-start;
+}
+.sodastma-resource-info-image {
+	width: 120px;
+	height: 120px;
+	object-fit: cover;
+	border-radius: var(--radius-lg);
+	flex-shrink: 0;
+}
+.sodastma-resource-info-text {
+	color: var(--ink);
+}
+.sodastma-resource-info-text p:first-child {
+	margin-top: 0;
+}
+.sodastma-resource-info-text p:last-child {
+	margin-bottom: 0;
+}
+.sodastma-resource-info-text a {
+	color: var(--brand);
+}
+@media (max-width: 480px) {
+	.sodastma-resource-info {
+		flex-direction: column;
+	}
+	.sodastma-resource-info-image {
+		width: 100%;
+		height: auto;
+		max-height: 160px;
+	}
+}
+
+.sodastma-resource-calendars.side-by-side {
+	display: flex;
+	gap: var(--space-5);
+	flex-wrap: wrap;
+	max-width: 1320px;
+}
+.sodastma-resource-calendars.side-by-side .sodastma-resource-calendar {
+	flex: 1;
+	min-width: 320px;
+}
+.sodastma-resource-calendars.side-by-side .sodastma-cal-card {
+	max-width: none;
+	margin: var(--space-4) 0;
+}
+
+.sodastma-booking-success-panel {
+	max-width: 480px;
+	margin: var(--space-8) auto;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-4);
+}
+.sodastma-booking-success-panel p {
+	color: var(--ink);
+}
+
+.sodastma-cal-nav {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--space-2);
+	margin-bottom: var(--space-3);
+}
+
+.sodastma-cal-nav-btn {
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-300);
+	color: var(--ink);
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+.sodastma-cal-nav-btn:hover:not(:disabled) { background: var(--surface-stripe); }
+.sodastma-cal-nav-btn:disabled { opacity: 0.4; cursor: default; }
+
+.sodastma-cal-months {
+	display: flex;
+	gap: var(--space-5);
+	flex-wrap: wrap;
+}
+
+.sodastma-cal-month {
+	flex: 1 1 240px;
+	min-width: 220px;
+	max-width: 540px;
+}
+
+.sodastma-cal-title {
+	margin: 0 0 var(--space-2);
+	color: var(--ink);
+}
+
+.wd-row {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	margin-bottom: var(--space-1);
+}
+.wd-row span {
+	text-align: center;
+	color: var(--ink-muted);
+}
+
+.cal {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+}
+
+.day {
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--radius-sm);
+	color: var(--ink);
+	position: relative;
+	border: none;
+	font-family: var(--font-sans);
+	font-size: 14px;
+	background: transparent;
+	padding: 0;
+}
+.day.other { color: var(--ink-faint); }
+.day.past { background: var(--calendar-past); color: var(--ink-faint); }
+.day.full { background: var(--calendar-available-full); color: var(--on-success); }
+.day.partial { background: var(--calendar-available-partial); color: var(--on-success); }
+.day.unavail { background: var(--calendar-unavailable); color: var(--on-danger); }
+.day.today { box-shadow: 0 0 0 2px var(--calendar-today) inset; }
+/* Im auswählbaren Kalender (Reservierungsseite) darf unselektiertes "Heute" keinen roten
+   Auswahl-Rahmen tragen, damit es nicht mit dem gewählten Zeitraum verwechselt wird.
+   Nur wenn heute tatsächlich Teil der Auswahl ist, greift der Rahmen via split-today-s / selected / split-s-*. */
+.sodastma-cal-card[data-mode="selectable"] .day.today:not(.selected):not(.split-today-s):not(.split-s-p):not(.split-s-f):not(.split-s-u) {
+	box-shadow: none;
+}
+.day.selected { background: var(--calendar-selected); color: var(--on-brand); box-shadow: 0 0 0 2px var(--accent) inset; }
+button.day { cursor: pointer; }
+button.day:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Diagonale Halbierung an Checkin-, Checkout- und Zeitanzeige-Übergangstagen */
+.day.split-u-p {
+	background: linear-gradient(to bottom right, var(--calendar-unavailable) 0 50%, var(--calendar-available-partial) 50% 100%);
+	color: var(--on-danger);
+}
+.day.split-u-f {
+	background: linear-gradient(to bottom right, var(--calendar-unavailable) 0 50%, var(--calendar-available-full) 50% 100%);
+	color: var(--on-danger);
+}
+.day.split-p-f {
+	background: linear-gradient(to bottom right, var(--calendar-available-partial) 0 50%, var(--calendar-available-full) 50% 100%);
+	color: var(--on-success);
+}
+.day.split-f-u {
+	background: linear-gradient(to bottom right, var(--calendar-available-full) 0 50%, var(--calendar-unavailable) 50% 100%);
+	color: var(--on-danger);
+}
+.day.split-f-p {
+	background: linear-gradient(to bottom right, var(--calendar-available-full) 0 50%, var(--calendar-available-partial) 50% 100%);
+	color: var(--on-success);
+}
+.day.split-p-u {
+	background: linear-gradient(to bottom right, var(--calendar-available-partial) 0 50%, var(--calendar-unavailable) 50% 100%);
+	color: var(--on-danger);
+}
+.day.split-today {
+	background: linear-gradient(to bottom right, var(--calendar-past) 0 50%, var(--calendar-unavailable) 50% 100%);
+	color: var(--on-danger);
+}
+.day.split-today-f {
+	background: linear-gradient(to bottom right, var(--calendar-past) 0 50%, var(--calendar-available-full) 50% 100%);
+	color: var(--on-success);
+}
+.day.split-today-p {
+	background: linear-gradient(to bottom right, var(--calendar-past) 0 50%, var(--calendar-available-partial) 50% 100%);
+	color: var(--on-success);
+}
+.day.split-today-s {
+	background: linear-gradient(to bottom right, var(--calendar-past) 0 50%, var(--calendar-selected) 50% 100%);
+	color: var(--on-brand);
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+.day.split-u-s {
+	background: linear-gradient(to bottom right, var(--calendar-unavailable) 0 50%, var(--calendar-selected) 50% 100%);
+	color: var(--on-brand);
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+.day.split-f-s {
+	background: linear-gradient(to bottom right, var(--calendar-available-full) 0 50%, var(--calendar-selected) 50% 100%);
+	color: var(--on-brand);
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+.day.split-p-s {
+	background: linear-gradient(to bottom right, var(--calendar-available-partial) 0 50%, var(--calendar-selected) 50% 100%);
+	color: var(--on-brand);
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+.day.split-s-p {
+	background: linear-gradient(to bottom right, var(--calendar-selected) 0 50%, var(--calendar-available-partial) 50% 100%);
+	color: var(--on-brand);
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+.day.split-s-f {
+	background: linear-gradient(to bottom right, var(--calendar-selected) 0 50%, var(--calendar-available-full) 50% 100%);
+	color: var(--on-brand);
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+.day.split-s-u {
+	background: linear-gradient(to bottom right, var(--calendar-selected) 0 50%, var(--calendar-unavailable) 50% 100%);
+	color: var(--on-brand);
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+
+.legend { margin-top: var(--space-3); color: var(--ink-muted); }
+.hint { margin-top: var(--space-1); color: var(--ink-faint); }
+
+/* FormControls & Layout */
+.sodastma-booking-form {
+	display: block;
+}
+
+.sodastma-booking-form.grid {
+	display: block;
+}
+
+.sodastma-form-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-4) var(--space-5);
+	margin-bottom: var(--space-4);
+}
+
+@media (max-width: 600px) {
+	.sodastma-form-row {
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+	}
+}
+
+.sodastma-form-col {
+	display: flex;
+	flex-direction: column;
+}
+
+.sodastma-form-col.span-2 {
+	grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+	.sodastma-form-col.span-2 {
+		grid-column: span 1;
+	}
+}
+
+.sodastma-form-section {
+	border-top: 1px solid var(--border);
+	padding-top: var(--space-4);
+	margin: var(--space-6) 0 var(--space-4);
+}
+
+.sodastma-booking-form > .sodastma-form-section:first-of-type {
+	border-top: none;
+	margin-top: 0;
+	padding-top: 0;
+}
+
+.sodastma-form-section .section-title {
+	font-size: 13px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--ink-muted);
+	margin: 0;
+}
+
+.sodastma-booking-form .field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 0;
+}
+
+.sodastma-booking-form .check-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 4px 0;
+}
+
+.sodastma-booking-form .check-row input[type=checkbox] {
+	width: 18px;
+	height: 18px;
+	border-radius: var(--radius-sm);
+	accent-color: var(--brand);
+	margin-top: 2px;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+
+.sodastma-booking-form label {
+	color: var(--ink);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.sodastma-booking-form .check-row label {
+	cursor: pointer;
+}
+
+.sodastma-booking-form .req {
+	color: var(--danger);
+	font-weight: bold;
+	margin-left: 2px;
+}
+
+.sodastma-price-badge {
+	display: inline-block;
+	background: var(--surface-300);
+	color: var(--brand);
+	font-weight: 600;
+	font-size: 12px;
+	padding: 1px 6px;
+	border-radius: var(--radius-sm);
+	margin-left: 4px;
+}
+
+.sodastma-booking-form .input-wrap {
+	position: relative;
+}
+
+/* Tag +/- Stepper: erscheint beim Hover/Fokus neben Anreise-/Abreise-Feldern, da diese Felder
+   nur über den Kalender befüllt werden (readonly) -- der Stepper erlaubt eine Ein-Klick-Korrektur
+   um einen Tag, ohne erneut im Kalender klicken zu müssen. */
+.sodastma-booking-form .sodastma-date-field input[type="text"] {
+	padding-right: 48px;
+}
+.sodastma-date-stepper {
+	position: absolute;
+	right: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: none;
+	flex-direction: column;
+	gap: 2px;
+}
+.sodastma-date-field:hover .sodastma-date-stepper,
+.sodastma-date-field:focus-within .sodastma-date-stepper {
+	display: flex;
+}
+.sodastma-date-step {
+	width: 20px;
+	height: 16px;
+	padding: 0;
+	border: 1px solid var(--border-strong);
+	border-radius: 3px;
+	background: var(--surface-300);
+	color: var(--ink-muted);
+	cursor: pointer;
+	font-size: 9px;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.sodastma-date-step:hover {
+	background: var(--surface-200);
+	color: var(--ink);
+}
+
+.sodastma-booking-form input[type=text],
+.sodastma-booking-form input[type=email],
+.sodastma-booking-form input[type=time],
+.sodastma-booking-form input[type=number],
+.sodastma-booking-form select,
+.sodastma-booking-form textarea {
+	width: 100%;
+	height: 42px;
+	padding: 0 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface-200);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 14px;
+	box-sizing: border-box;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.sodastma-booking-form textarea {
+	min-height: 84px;
+	height: auto;
+	padding: 10px 12px;
+	resize: vertical;
+	line-height: 1.4;
+}
+
+.sodastma-booking-form input:focus,
+.sodastma-booking-form select:focus,
+.sodastma-booking-form textarea:focus {
+	outline: 2px solid var(--focus);
+	outline-offset: 1px;
+	border-color: var(--border-strong);
+}
+
+.sodastma-booking-form .caption.help {
+	font-size: 12px;
+	color: var(--ink-muted);
+	margin-top: 2px;
+	line-height: 1.3;
+}
+
+.sodastma-price-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: var(--surface-200);
+	padding: var(--space-2) 0 var(--space-3);
+	margin: 0 0 var(--space-4);
+	display: flex;
+	align-items: baseline;
+	justify-content: flex-end;
+	gap: var(--space-2);
+	border-bottom: 1px solid var(--border);
+}
+
+.sodastma-price-header .amount {
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--brand);
+}
+
+.sodastma-price-details-link {
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: 13px;
+	color: var(--brand);
+	text-decoration: underline;
+	cursor: pointer;
+	font-family: var(--font-sans);
+}
+
+.sodastma-booking[data-show-price="0"] .sodastma-price-header,
+.sodastma-booking[data-show-price="0"] .sodastma-price-breakdown,
+.sodastma-booking[data-show-price="0"] [data-field="price-breakdown"],
+.sodastma-booking[data-show-price="0"] [data-field="price-modal"] {
+	display: none !important;
+}
+
+/* Inline-Preisaufschlüsselung ([price], Standard) -- dieselbe Markup-/Klassenstruktur dient auch
+   als Inhalt des "Details"-Overlays bei [price details="0"]. */
+.sodastma-price-breakdown {
+	margin: 0 0 var(--space-4);
+}
+.sodastma-price-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: var(--space-3);
+	padding: 6px 0;
+	font-size: 13px;
+	color: var(--ink-muted);
+	border-bottom: 1px dashed var(--border);
+}
+.sodastma-price-row:last-child {
+	border-bottom: none;
+}
+.sodastma-price-row .sodastma-price-row-label,
+.sodastma-price-row .label {
+	color: var(--ink-muted) !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+	background: transparent !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	display: inline-block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	text-align: left !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+}
+.sodastma-price-row .sodastma-price-row-amount,
+.sodastma-price-row .amount {
+	color: var(--ink-muted) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	white-space: nowrap !important;
+	display: inline-block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+.sodastma-price-row.discount,
+.sodastma-price-row.discount .sodastma-price-row-label,
+.sodastma-price-row.discount .label,
+.sodastma-price-row.discount .sodastma-price-row-amount,
+.sodastma-price-row.discount .amount {
+	color: #059669 !important;
+}
+.sodastma-price-row.total {
+	font-weight: 700;
+	color: var(--ink);
+	border-top: 1px solid var(--border);
+	border-bottom: none;
+	margin-top: 6px;
+	padding-top: 8px;
+}
+.sodastma-price-row.total .sodastma-price-row-label,
+.sodastma-price-row.total .label,
+.sodastma-price-row.total .sodastma-price-row-amount,
+.sodastma-price-row.total .amount {
+	color: var(--ink) !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+}
+
+.sodastma-price-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.sodastma-price-modal[hidden] {
+	display: none;
+}
+.sodastma-price-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(35, 30, 24, 0.45);
+}
+.sodastma-price-modal-dialog {
+	position: relative;
+	background: var(--surface-raised);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg);
+	padding: var(--space-5);
+	width: 90%;
+	max-width: 360px;
+	max-height: 80vh;
+	overflow-y: auto;
+}
+.sodastma-price-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--space-4);
+	color: var(--ink);
+}
+.sodastma-price-modal-close {
+	background: none;
+	border: none;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--ink-muted);
+	padding: 0 4px;
+}
+.sodastma-price-modal-close:hover {
+	color: var(--ink);
+}
+
+.sodastma-submit-wrap {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: var(--space-5);
+	gap: var(--space-3);
+	flex-wrap: wrap;
+}
+
+.sodastma-required-note {
+	color: var(--ink-muted);
+	font-size: 13px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.sodastma-required-note .req {
+	color: var(--danger);
+	font-weight: 700;
+}
+
+.sodastma-form-error {
+	background: rgba(220, 38, 38, 0.08);
+	border-left: 3px solid var(--danger);
+	color: var(--danger);
+	padding: 10px 14px;
+	border-radius: var(--radius-sm);
+	margin-top: var(--space-4);
+}
+
+/* Button */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 42px;
+	padding: 0 20px;
+	border-radius: var(--radius-md);
+	border: 1px solid transparent;
+	cursor: pointer;
+	font-family: var(--font-sans);
+	font-size: 15px;
+	transition: background .12s ease;
+}
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-primary:hover { background: var(--brand-strong); }
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.btn:disabled,
+button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+	pointer-events: none;
+	filter: grayscale(0.5);
+}
+
+.btn.disabled,
+button.disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	filter: grayscale(0.4);
+}
+
+.sodastma-cal-card .selection-error {
+	background: rgba(220, 38, 38, 0.08);
+	border-left: 3px solid var(--danger);
+	color: var(--danger);
+	padding: 10px 14px;
+	border-radius: var(--radius-sm);
+	margin-top: var(--space-3);
+	font-weight: 500;
+	line-height: 1.45;
+	word-break: break-word;
+}
+
+.sodastma-empty { color: var(--ink-muted); font-family: var(--font-sans); }
+
+.sodastma-lang-switch {
+	max-width: 640px; margin: var(--space-5) auto 0; display: flex; justify-content: flex-end;
+	gap: 6px; color: var(--ink-faint); font-family: var(--font-sans);
+}
+.sodastma-lang-switch a { color: var(--ink-muted); text-decoration: none; }
+.sodastma-lang-switch a.active { color: var(--brand); font-weight: 600; }

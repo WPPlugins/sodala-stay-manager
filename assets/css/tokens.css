@@ -1,0 +1,206 @@
+/*
+ * SSM – Design-Tokens als CSS Custom Properties
+ * Automatisch aus tokens.json generiert. Nicht von Hand pflegen –
+ * bei Änderungen zuerst tokens.json anpassen, dann neu generieren.
+ *
+ * Theme-Umschaltung: Hell ist Standard (:root, [data-theme="light"]). Dunkel greift
+ * explizit per [data-theme="dark"] (z. B. Shortcode theme="dark", URL ?theme=dark oder Container),
+ * und auto greift nur per [data-theme="auto"] in Kombination mit prefers-color-scheme.
+ */
+
+:root,
+[data-theme="light"] {
+  --surface-100: #faf8f4; /* Seitenhintergrund: Dashboard, Formularseiten, Sidebar-Grund. */
+  --surface-200: #ffffff; /* Karten, Tabellenkörper, Eingabefelder, Panels. */
+  --surface-300: #efe9dd; /* Sidebar-Hintergrund, deaktivierte Felder, neutrale Chips – Flächen, die bewusst kräftiger stehen als ihre Umgebung. */
+  --surface-stripe: #f7f4ee; /* Zebrastreifen in dichten Listen (ReservationRow) – bewusst halb so kräftig wie surface-300, damit neutrale Chips auf gestreiften Zeilen erkennbar bleiben. */
+  --surface-weekend: #eef2f6; /* Spalten-Hinterlegung für Samstag und Sonntag in Zeitstrahl- und Kalenderrastern – reine Orientierung, kein Status, trägt selbst keinen Text. */
+  --surface-raised: #ffffff; /* Schwebende Flächen: Dropdowns, Popover, Modal, zusammen mit shadow-md oder shadow-lg. */
+  --border: #e2dbca; /* Standardrahmen auf surface-100/200, Tabellen-Trennlinien. */
+  --border-strong: #c8bc9d; /* Rahmen mit mehr Gewicht: Tab-Unterstrich, aktive Eingabefelder, sekundäre Buttons. */
+  --ink: #231e18; /* Primärer Text auf surface-100, surface-200 und surface-300. */
+  --ink-muted: #5c5346; /* Sekundärtext ab 14px: Metaangaben, Tabellenköpfe, Platzhaltertext in Eingaben. */
+  --ink-faint: #8d8373; /* Deaktivierter Text und Icons, nur auf surface-200/300, nie als einziger Träger einer Bedeutung. */
+  --brand: #27476b; /* Navigation aktiv, Links, primäre Buttons, ausgewählter Zeitraum im Kalender. */
+  --brand-strong: #1a3350; /* Hover/Aktiv-Zustand von brand-Flächen und -Text. */
+  --brand-soft: #e4ecf3; /* Flächenfarbe für aktive Navigationspunkte und neutrale Hinweis-Panels. */
+  --on-brand: #ffffff; /* Text und Icons auf einer mit brand gefüllten Fläche. */
+  --accent: #a8431f; /* Genau eine Aktion pro Bildschirm (Haupt-CTA) und die aktive Kalenderauswahl-Kante. */
+  --accent-soft: #f6e4da; /* Zarte Flächenfarbe für Hervorhebungen und den Heute-Marker im Kalender. */
+  --on-accent: #ffffff; /* Text und Icons auf einer mit accent gefüllten Fläche. */
+  --success: #1f7a63; /* Angenommen, bezahlt, beide Einheiten frei – immer zusammen mit Wort und Icon. */
+  --success-soft: #e1f1ea; /* Flächenfarbe von Erfolgs-Badges und freien Kalendertagen. */
+  --on-success: #ffffff; /* Text und Icons auf einer mit success gefüllten Fläche. */
+  --warning: #9a5f16; /* Ausstehend, teilweise bezahlt – immer zusammen mit Wort und Icon. */
+  --warning-soft: #f7ecd9; /* Flächenfarbe von Warn-Badges. */
+  --on-warning: #ffffff; /* Text und Icons auf einer mit warning gefüllten Fläche. */
+  --danger: #ab3737; /* Abgelehnt, belegt – immer zusammen mit Wort und Icon, nie als einziger Unterschied zu success. */
+  --danger-soft: #f8e4e1; /* Flächenfarbe von Fehler-Badges und belegten Kalendertagen. */
+  --on-danger: #ffffff; /* Text und Icons auf einer mit danger gefüllten Fläche. */
+  --info: #3f6079; /* Neutrale Zeitangaben wie „Zukunft“, informative Hinweise ohne Handlungsbedarf. */
+  --info-soft: #e7eef2; /* Flächenfarbe von Info-Badges. */
+  --on-info: #ffffff; /* Text und Icons auf einer mit info gefüllten Fläche. */
+  --calendar-available-full: var(--success); /* Kalendertag, an dem alle Einheiten frei sind (dunkelgrün). */
+  --calendar-available-partial: #7bab8c; /* Kalendertag, an dem eine von mehreren Einheiten frei ist (hellgrün). */
+  --calendar-unavailable: var(--danger); /* Belegter oder gesperrter Kalendertag. */
+  --calendar-past: #ded8c9; /* Vergangene, nicht mehr buchbare Kalendertage. */
+  --calendar-selected: var(--brand); /* Fläche des vom Gast gewählten An- und Abreisezeitraums. */
+  --calendar-today: var(--accent); /* Ringfarbe zur Markierung des heutigen Tages, nie als Fläche. */
+  --calendar-blocked: rgba(220, 38, 38, 0.05); /* Zarter transparenter Zeilenhintergrund im Zeitstrahl für gesperrte Tage, lässt Tagesraster und Wochenenden durchscheinen. */
+  --calendar-blocked-stripe: rgba(220, 38, 38, 0.12); /* Feine Schraffur für gesperrte Zeiträume im Zeitstrahl. */
+  --timeline-now-success: #c8e6d9; /* Flächenfarbe für aktive/laufende Buchungen (bestätigt) im Zeitstrahl – leicht satter als zukünftiges success-soft. */
+  --timeline-now-warning: #f3e0be; /* Flächenfarbe für aktive/laufende Buchungen (ausstehend) im Zeitstrahl. */
+  --focus: var(--accent); /* Fokusring auf allen interaktiven Elementen, 2px Außenabstand, nie für Fläche oder Text. */
+
+  --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  --text-display-lg-size: 28px;
+  --text-display-lg-leading: 34px;
+  --text-display-lg-weight: 600;
+  --text-display-md-size: 20px;
+  --text-display-md-leading: 26px;
+  --text-display-md-weight: 600;
+  --text-body-lg-size: 16px;
+  --text-body-lg-leading: 24px;
+  --text-body-lg-weight: 400;
+  --text-body-size: 14px;
+  --text-body-leading: 21px;
+  --text-body-weight: 400;
+  --text-body-strong-size: 14px;
+  --text-body-strong-leading: 21px;
+  --text-body-strong-weight: 600;
+  --text-amount-size: 15px;
+  --text-amount-leading: 22px;
+  --text-amount-weight: 700;
+  --text-amount-tracking: 0;
+  --text-label-size: 12px;
+  --text-label-leading: 16px;
+  --text-label-weight: 600;
+  --text-label-tracking: 0.04em;
+  --text-caption-size: 12px;
+  --text-caption-leading: 17px;
+  --text-caption-weight: 400;
+  --text-caption-strong-size: 12px;
+  --text-caption-strong-leading: 17px;
+  --text-caption-strong-weight: 600;
+  --text-data-size: 13px;
+  --text-data-leading: 19px;
+  --text-data-weight: 500;
+  --text-data-sm-size: 12px;
+  --text-data-sm-leading: 17px;
+  --text-data-sm-weight: 500;
+
+  --space-1: 4px; /* Abstand zwischen Icon und Label, innerer Abstand von Badges. */
+  --space-2: 8px; /* Abstand zwischen eng verwandten Elementen: Icon-Button-Reihen, Chip-Gruppen. */
+  --space-3: 12px; /* Innenabstand von Eingabefeldern und Tabellenzellen. */
+  --space-4: 16px; /* Innenabstand von Karten, Abstand zwischen Formularzeilen. */
+  --space-5: 24px; /* Abstand zwischen Formularabschnitten und Kartenreihen. */
+  --space-6: 32px; /* Abstand zwischen großen Seitenabschnitten. */
+  --space-7: 48px; /* Seitenränder auf der Gästeseite, Abstand über Seitentiteln. */
+  --space-8: 64px; /* Abstand zwischen Hero-Bereich und erstem Inhaltsblock auf der Startseite. */
+
+  --radius-sm: 6px; /* Eingabefelder, Badges, Kalendertage. */
+  --radius-md: 10px; /* Buttons, kleine Karten, Dropdowns. */
+  --radius-lg: 16px; /* Panels, Modals, große Karten wie der Reservierungs-Detailblock. */
+  --radius-full: 999px; /* Pillen-Badges, runde Icon-Buttons, Avatare. */
+
+  --shadow-sm: 0 1px 2px rgba(35,30,24,0.07), 0 1px 1px rgba(35,30,24,0.04); /* Ruhende Karten, die sich leicht von surface-100 abheben. */
+  --shadow-md: 0 6px 16px rgba(35,30,24,0.12), 0 2px 4px rgba(35,30,24,0.06); /* Dropdowns, Popover, Datumswähler. */
+  --shadow-lg: 0 20px 48px rgba(35,30,24,0.20), 0 6px 12px rgba(35,30,24,0.10); /* Modals und das Bearbeitungs-Panel über der Seite. */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"],
+  [data-theme="auto"],
+  html:not([data-theme]) body.wp-admin,
+  html[data-theme="auto"] body.wp-admin {
+  --surface-100: #15181a;
+  --surface-200: #1d2124;
+  --surface-300: #262b2f;
+  --surface-stripe: #22262a;
+  --surface-weekend: #19232b;
+  --surface-raised: #272d31;
+  --border: #333a3f;
+  --border-strong: #4a5157;
+  --ink: #f1ede4;
+  --ink-muted: #b4a994;
+  --ink-faint: #847a6c;
+  --brand: #8fb6da;
+  --brand-strong: #b7d2ea;
+  --brand-soft: #1f2d38;
+  --on-brand: #0d1b27;
+  --accent: #e49364;
+  --accent-soft: #3a2a1f;
+  --on-accent: #271304;
+  --success: #74cda9;
+  --success-soft: #163229;
+  --on-success: #06261a;
+  --warning: #e3b05a;
+  --warning-soft: #332710;
+  --on-warning: #2a1900;
+  --danger: #e2847d;
+  --danger-soft: #3a1f1d;
+  --on-danger: #2a0b09;
+  --info: #9bc0d6;
+  --info-soft: #1f2e37;
+  --on-info: #0c1a21;
+  --calendar-available-full: var(--success);
+  --calendar-available-partial: #4f8f71;
+  --calendar-unavailable: var(--danger);
+  --calendar-past: #363c40;
+  --calendar-selected: var(--brand);
+  --calendar-today: var(--accent);
+  --calendar-blocked: rgba(239, 68, 68, 0.08);
+  --calendar-blocked-stripe: rgba(239, 68, 68, 0.20);
+  --timeline-now-success: #1f4538;
+  --timeline-now-warning: #443517;
+  --focus: var(--accent);
+  }
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --surface-100: #15181a;
+  --surface-200: #1d2124;
+  --surface-300: #262b2f;
+  --surface-stripe: #22262a;
+  --surface-weekend: #19232b;
+  --surface-raised: #272d31;
+  --border: #333a3f;
+  --border-strong: #4a5157;
+  --ink: #f1ede4;
+  --ink-muted: #b4a994;
+  --ink-faint: #847a6c;
+  --brand: #8fb6da;
+  --brand-strong: #b7d2ea;
+  --brand-soft: #1f2d38;
+  --on-brand: #0d1b27;
+  --accent: #e49364;
+  --accent-soft: #3a2a1f;
+  --on-accent: #271304;
+  --success: #74cda9;
+  --success-soft: #163229;
+  --on-success: #06261a;
+  --warning: #e3b05a;
+  --warning-soft: #332710;
+  --on-warning: #2a1900;
+  --danger: #e2847d;
+  --danger-soft: #3a1f1d;
+  --on-danger: #2a0b09;
+  --info: #9bc0d6;
+  --info-soft: #1f2e37;
+  --on-info: #0c1a21;
+  --calendar-available-full: var(--success);
+  --calendar-available-partial: #4f8f71;
+  --calendar-unavailable: var(--danger);
+  --calendar-past: #363c40;
+  --calendar-selected: var(--brand);
+  --calendar-today: var(--accent);
+  --calendar-blocked: rgba(239, 68, 68, 0.08);
+  --calendar-blocked-stripe: rgba(239, 68, 68, 0.20);
+  --timeline-now-success: #1f4538;
+  --timeline-now-warning: #443517;
+  --focus: var(--accent);
+}

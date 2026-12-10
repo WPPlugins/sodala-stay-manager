@@ -1,0 +1,49 @@
+== Changelog ==
+
+= 1.2.1 =
+* Improvement: The legend of the availability calendar can contain line breaks (`<br>`, `\n`, or real line breaks in the resource text).
+
+= 1.2.0 =
+* Improvement: New extension points for the Pro add-on (hints above the reservation details, badges in the dashboard list, additional email placeholders).
+
+= 1.1.2 =
+* Fix: Removed PHP 8.1+ deprecation notices with WP_DEBUG enabled: the hidden admin pages (reservation details, edit resource, new reservation) now set their page title, and resource price descriptions are cast to string before trimming.
+
+= 1.1.1 =
+* Security: All database queries now use `$wpdb->prepare()` with placeholders, including the IN lists for custom field values, bulk delete, export and starred bookings. The dashboard status and search filters share one prepared query builder instead of concatenating query fragments.
+* Fix: The filtered reservation export now runs a prepared query.
+* Improvement: Removed leftover migration code and legacy backup import from the 1.1.0 prefix change.
+
+= 1.1.0 =
+* Change: All internal identifiers (database tables, options, hooks, shortcodes, REST namespace, iCal parameter, CSS/JS names) now use the unique prefix `sodastma`.  Shortcodes are now `[sodastma_availability]`, `[sodastma_booking]` and `[sodastma_lang_switch]`.
+* Change: The iCal feed URL parameter is now `sodastma_ical` and the REST namespace is `sodastma/v1` (Stripe webhook: `/wp-json/sodastma/v1/stripe-webhook`). Update the feed URLs at your booking portals and the webhook endpoint in Stripe after upgrading.
+* Security: Hardened input handling and output escaping (sanitized and validated imports, uploads, locales and redirects; guest data in HTML emails is escaped depending on context; query arguments are URL-encoded).
+* Fix: Email template editing no longer alters templates containing HTML entities, and email templates are transmitted as regular form fields instead of a JSON blob.
+
+= 1.0.5 =
+* Improvement: Unified and simplified the Approve, Reject, Message, and Invoice email dialogs with collapsible email settings, preview, and HTML editor, plus a prominent `[adminmessage]` field (disabled with a hint when missing in the template).
+* Improvement: Unified resource and unit display across the dashboard list, reservation detail, and edit views (hiding redundant resource/unit fields when only one resource/unit exists, and styling unit chips consistently).
+* Fix: Admin notifications for new reservations now set the `Reply-To` header to the guest's email address, and fixed a fatal error in the reservation detail view when checking units.
+
+= 1.0.4 =
+* i18n: Guest email templates and export/backup filenames now follow the configured WordPress site language across all 8 locales.
+* Improvement: Live search in the dashboard reservation list now uses a 1000 ms debounce delay, and HTML validation errors in email templates are highlighted in red.
+* Fix: Preserved document tags (DOCTYPE, html, head, body) in HTML email templates and backup imports, and aligned backup defaults with runtime defaults.
+
+= 1.0.3 =
+* Fix: Dashboard "Next due" tile now excludes deposits for already arrived, departed, or fully paid stays.
+* Fix: Filtered reservation export now matches the dashboard search across guest name, email, and booking ID.
+* Improvement: JSON import error messages now include the exact line number of the first syntax error.
+* i18n: Corrected and completed translations across all 8 supported locales and aligned frontend locale fallback with the WordPress site language.
+* Security & Documentation: Cleaned PHPCS prepare checks and expanded the plugin documentation.
+
+= 1.0.2 =
+* Fix: WordPress.org requested review changes and security compliance.
+* Security: Hardened form and settings templates with KSES against stored XSS for multisite environments.
+* Security: Strict capability checks (manage_options) and nonce verification on all administrative actions.
+* Documentation: Disclosed external services (Stripe API and iCal availability sync) with terms and privacy policy links.
+* i18n: Streamlined translation files to 8 official WordPress locales and POT catalog.
+* Refactor: Standardized prefixing and cleaned database query parameters across all components.
+
+= 1.0.1 =
+* Improvement: Initial release candidate with complete availability calendar and booking cockpit.

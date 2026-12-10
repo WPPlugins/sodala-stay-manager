@@ -1,0 +1,4858 @@
+# Copyright (C) 2026 Melanie Wassermann
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sodala Stay Manager 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sodala-stay-manager\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02T08:38:15+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sodala-stay-manager\n"
+
+#. Plugin Name of the plugin
+#: sodala-stay-manager.php
+msgid "Sodala Stay Manager"
+msgstr ""
+
+#. Description of the plugin
+#: sodala-stay-manager.php
+msgid "Verwaltungssystem für Ferienwohnungen und kleine Hotels. Belegungskalender im Frontend, Reservierungs-Cockpit im Backend."
+msgstr ""
+
+#. Author of the plugin
+#: sodala-stay-manager.php
+msgid "Melanie Wassermann"
+msgstr ""
+
+#: admin/class-admin.php:47
+#: admin/class-admin.php:65
+#: admin/class-admin.php:103
+#: admin/class-admin.php:219
+#: admin/views/reservation-detail.php:255
+msgid "Aufenthalt"
+msgstr ""
+
+#: admin/class-admin.php:66
+#: admin/class-admin.php:104
+#: admin/class-admin.php:220
+msgid "Ressource bearbeiten"
+msgstr ""
+
+#: admin/class-admin.php:67
+#: admin/class-admin.php:105
+#: admin/class-admin.php:221
+#: admin/views/partials/booking-timeline.php:229
+#: admin/views/reservation-new.php:120
+msgid "Neuer Aufenthalt"
+msgstr ""
+
+#: admin/class-admin.php:205
+msgid "Aufenthalte"
+msgstr ""
+
+#: admin/class-admin.php:212
+#: admin/views/dashboard.php:134
+msgid "Dashboard"
+msgstr ""
+
+#: admin/class-admin.php:213
+#: admin/views/partials/shortcode-helper.php:35
+#: admin/views/resources-list.php:19
+#: includes/class-install.php:21
+msgid "Ressourcen"
+msgstr ""
+
+#: admin/class-admin.php:236
+#: admin/views/resource-edit.php:59
+#: admin/views/settings.php:73
+msgid "Einstellungen"
+msgstr ""
+
+#: admin/class-admin.php:312
+#: admin/views/resource-edit.php:211
+msgid "Bild auswählen"
+msgstr ""
+
+#: admin/class-admin.php:313
+msgid "Übernehmen"
+msgstr ""
+
+#: admin/class-admin.php:314
+#: admin/views/partials/form-settings.php:53
+msgid "Formular ist gültig und einsatzbereit"
+msgstr ""
+
+#: admin/class-admin.php:315
+msgid "Achtung: Erforderliche Pflichtfelder oder Tags fehlen"
+msgstr ""
+
+#: admin/class-admin.php:316
+#: includes/class-form-template.php:444
+msgid "Anreise-Feld ([arrival]) fehlt im Formular."
+msgstr ""
+
+#: admin/class-admin.php:317
+#: includes/class-form-template.php:449
+msgid "Abreise-Feld ([departure]) fehlt im Formular."
+msgstr ""
+
+#: admin/class-admin.php:318
+#: includes/class-form-template.php:454
+msgid "Name-Feld ([name]) fehlt im Formular."
+msgstr ""
+
+#: admin/class-admin.php:319
+#: includes/class-form-template.php:459
+msgid "E-Mail-Feld ([email]) fehlt im Formular."
+msgstr ""
+
+#: admin/class-admin.php:320
+#: includes/class-form-template.php:464
+msgid "Absende-Button ([submit]) fehlt im Formular."
+msgstr ""
+
+#: admin/class-admin.php:321
+#: includes/class-form-template.php:470
+msgid "Live-Preisanzeige ([price]) ist nicht eingebunden."
+msgstr ""
+
+#: admin/class-admin.php:322
+msgid "Standard-Vorlage wirklich laden? Aktuelle Änderungen im Editor werden überschrieben."
+msgstr ""
+
+#: admin/class-admin.php:323
+#: admin/views/reservation-detail.php:341
+#: admin/views/reservation-new.php:191
+#: includes/class-form-template.php:215
+#: includes/class-form-template.php:590
+#: includes/class-reservation-export.php:385
+msgid "Anreise"
+msgstr ""
+
+#: admin/class-admin.php:324
+#: admin/views/reservation-detail.php:351
+#: admin/views/reservation-new.php:201
+#: includes/class-form-template.php:224
+#: includes/class-form-template.php:604
+#: includes/class-reservation-export.php:386
+msgid "Abreise"
+msgstr ""
+
+#: admin/class-admin.php:325
+#: admin/views/reservation-detail.php:361
+#: admin/views/reservation-new.php:211
+#: includes/class-form-template.php:256
+#: includes/class-form-template.php:634
+#: includes/class-reservation-export.php:383
+msgid "Erwachsene"
+msgstr ""
+
+#: admin/class-admin.php:326
+#: admin/views/reservation-detail.php:365
+#: admin/views/reservation-new.php:215
+#: includes/class-form-template.php:265
+#: includes/class-form-template.php:649
+#: includes/class-reservation-export.php:384
+msgid "Kinder"
+msgstr ""
+
+#: admin/class-admin.php:327
+#: admin/views/dashboard.php:355
+#: admin/views/reservation-detail.php:593
+#: admin/views/resource-edit.php:74
+#: includes/class-form-template.php:662
+#: includes/class-reservation-export.php:381
+msgid "Name"
+msgstr ""
+
+#: admin/class-admin.php:328
+msgid "(4 Nächte)"
+msgstr ""
+
+#: admin/class-admin.php:329
+msgid "+ Neuer Aufenthalt"
+msgstr ""
+
+#: admin/class-admin.php:330
+msgid "HTML-Quellcode bearbeiten (optional)"
+msgstr ""
+
+#: admin/class-admin.php:331
+msgid "HTML-Quellcode verbergen"
+msgstr ""
+
+#: admin/class-admin.php:332
+msgid "Aufklappen"
+msgstr ""
+
+#: admin/class-admin.php:333
+msgid "Zuklappen"
+msgstr ""
+
+#: admin/class-admin.php:334
+msgid "Ihre Nachricht wird an dieser Stelle eingefügt..."
+msgstr ""
+
+#: admin/class-admin.php:335
+msgid "Your message will be inserted here..."
+msgstr ""
+
+#: admin/class-admin.php:336
+msgid "Benutzerdefiniertes Feld"
+msgstr ""
+
+#: admin/class-admin.php:337
+msgid "Keine benutzerdefinierten Felder definiert"
+msgstr ""
+
+#: admin/class-admin.php:355
+msgid "Möchten Sie die ausgewählten Reservierungen exportieren?"
+msgstr ""
+
+#: admin/class-admin.php:356
+msgid "Bitte wählen Sie mindestens eine Reservierung aus."
+msgstr ""
+
+#: admin/class-admin.php:357
+msgid "Fehler beim Setzen des Sterns."
+msgstr ""
+
+#: admin/class-admin.php:358
+msgid "Fehler beim Entfernen des Sterns."
+msgstr ""
+
+#: admin/class-admin.php:368
+msgid "Möchten Sie den Status wirklich ändern?"
+msgstr ""
+
+#: admin/class-admin.php:470
+msgid "sodastma-einstellungen"
+msgstr ""
+
+#: admin/class-admin.php:483
+msgid "Die Vollsicherung konnte nicht erstellt werden (ZIP-Unterstützung fehlt auf diesem Server)."
+msgstr ""
+
+#: admin/class-admin.php:485
+msgid "sodastma-vollsicherung"
+msgstr ""
+
+#: admin/class-admin.php:530
+msgid "Export fehlgeschlagen."
+msgstr ""
+
+#: admin/class-admin.php:551
+msgid "Bitte wähle eine gültige Sicherungsdatei (.json oder .csv) aus."
+msgstr ""
+
+#: admin/class-admin.php:558
+msgid "Import fehlgeschlagen."
+msgstr ""
+
+#: admin/class-admin.php:945
+msgid "Bitte eine Sicherungsdatei auswählen."
+msgstr ""
+
+#. translators: %s: benötigter Mindestbetrag in Euro
+#: admin/class-admin.php:1209
+#, php-format
+msgid "Diese Zahlung ist zu niedrig, um die Kurtaxe (%s €) vollständig zu enthalten."
+msgstr ""
+
+#: admin/views/dashboard.php:116
+msgid "Bevorstehend"
+msgstr ""
+
+#: admin/views/dashboard.php:117
+#: admin/views/dashboard.php:127
+#: admin/views/reservation-detail.php:84
+#: admin/views/reservation-detail.php:509
+#: admin/views/reservation-new.php:352
+#: includes/class-email.php:1301
+msgid "Ausstehend"
+msgstr ""
+
+#: admin/views/dashboard.php:118
+msgid "Unbezahlt"
+msgstr ""
+
+#: admin/views/dashboard.php:119
+#: admin/views/dashboard.php:129
+#: admin/views/reservation-detail.php:86
+#: admin/views/reservation-detail.php:511
+#: includes/class-email.php:1303
+msgid "Abgelehnt"
+msgstr ""
+
+#: admin/views/dashboard.php:120
+msgid "Alle"
+msgstr ""
+
+#: admin/views/dashboard.php:121
+msgid "Alt"
+msgstr ""
+
+#: admin/views/dashboard.php:123
+#: admin/views/dashboard.php:130
+#: admin/views/reservation-detail.php:87
+#: admin/views/reservation-detail.php:512
+#: includes/class-email.php:1304
+msgid "Entfernt"
+msgstr ""
+
+#: admin/views/dashboard.php:128
+#: admin/views/reservation-detail.php:85
+#: admin/views/reservation-detail.php:510
+#: admin/views/reservation-new.php:353
+#: includes/class-email.php:1302
+msgid "Angenommen"
+msgstr ""
+
+#. translators: %d: Anzahl endgültig gelöschter Aufenthalte
+#: admin/views/dashboard.php:142
+#, php-format
+msgid "%d entfernter Aufenthalt endgültig aus der Datenbank gelöscht."
+msgid_plural "%d entfernte Aufenthalte endgültig aus der Datenbank gelöscht."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/dashboard.php:148
+msgid "Aufenthalt endgültig aus der Datenbank gelöscht."
+msgstr ""
+
+#. translators: 1: importierte Aufenthalte, 2: bereits vorhandene Aufenthalte
+#: admin/views/dashboard.php:159
+#, php-format
+msgid "Wiederherstellung abgeschlossen: %1$d Aufenthalt(e) erfolgreich importiert. %2$d bereits in der Datenbank vorhandene(r) Aufenthalt(e) blieben unverändert geschützt."
+msgstr ""
+
+#. translators: 1: Anzahl nicht zugeordneter Werte, 2: Liste der Feldnamen
+#: admin/views/dashboard.php:170
+#, php-format
+msgid "%1$d Zusatzwerte konnten nicht zugeordnet werden, da die Felder (z. B. %2$s) nicht angelegt sind."
+msgstr ""
+
+#. translators: %d: Anzahl nicht zugeordneter Werte
+#: admin/views/dashboard.php:177
+#, php-format
+msgid "%d Zusatzwerte konnten nicht zugeordnet werden, da die Felder nicht angelegt sind."
+msgstr ""
+
+#: admin/views/dashboard.php:240
+msgid "Stern / Favoriten"
+msgstr ""
+
+#: admin/views/dashboard.php:273
+msgid "filtern…"
+msgstr ""
+
+#: admin/views/dashboard.php:274
+msgid "Reservierungen filtern"
+msgstr ""
+
+#: admin/views/dashboard.php:278
+#: admin/views/dashboard.php:327
+msgid "Filter zurücksetzen"
+msgstr ""
+
+#: admin/views/dashboard.php:284
+msgid "Einträge:"
+msgstr ""
+
+#: admin/views/dashboard.php:285
+msgid "Einträge pro Seite"
+msgstr ""
+
+#: admin/views/dashboard.php:296
+msgid "Vorherige Seite"
+msgstr ""
+
+#. translators: 1: aktuelle Seite, 2: Gesamtseiten
+#: admin/views/dashboard.php:304
+#, php-format
+msgid "Seite %1$d von %2$d"
+msgstr ""
+
+#: admin/views/dashboard.php:309
+msgid "Nächste Seite"
+msgstr ""
+
+#: admin/views/dashboard.php:319
+msgid "Reservierungsliste"
+msgstr ""
+
+#. translators: %s: Suchbegriff
+#: admin/views/dashboard.php:325
+#, php-format
+msgid "Keine Reservierungen für „%s“ gefunden."
+msgstr ""
+
+#: admin/views/dashboard.php:330
+msgid "Keine Reservierungen in dieser Ansicht."
+msgstr ""
+
+#: admin/views/dashboard.php:335
+msgid "Alle auf dieser Seite auswählen"
+msgstr ""
+
+#: admin/views/dashboard.php:335
+msgid "Alle Reservierungen dieser Seite auswählen"
+msgstr ""
+
+#: admin/views/dashboard.php:340
+msgid "Nach Anreise absteigend sortieren"
+msgstr ""
+
+#: admin/views/dashboard.php:340
+msgid "Nach Anreise aufsteigend sortieren"
+msgstr ""
+
+#: admin/views/dashboard.php:341
+#: admin/views/reservation-detail.php:595
+msgid "Datum"
+msgstr ""
+
+#: admin/views/dashboard.php:359
+msgid "Nach Reserviert aufsteigend sortieren"
+msgstr ""
+
+#: admin/views/dashboard.php:359
+msgid "Nach Reserviert absteigend sortieren (neueste zuerst)"
+msgstr ""
+
+#: admin/views/dashboard.php:360
+#: admin/views/reservation-detail.php:655
+msgid "Reserviert"
+msgstr ""
+
+#: admin/views/dashboard.php:374
+#: includes/class-email.php:626
+#: includes/class-reservation-export.php:390
+msgid "Status"
+msgstr ""
+
+#: admin/views/dashboard.php:375
+msgid "Personen"
+msgstr ""
+
+#: admin/views/dashboard.php:376
+#: admin/views/reservation-detail.php:577
+#: admin/views/reservation-new.php:183
+msgid "Ressource"
+msgstr ""
+
+#: admin/views/dashboard.php:377
+msgid "Sonstige Informationen (Felder)"
+msgstr ""
+
+#: admin/views/dashboard.php:378
+#: admin/views/partials/filter-rule-builder.php:88
+#: admin/views/reservation-detail.php:797
+#: includes/class-reservation-export.php:393
+msgid "Preis"
+msgstr ""
+
+#. translators: %s: relative time like '2 Monate'
+#: admin/views/dashboard.php:395
+#: admin/views/reservation-detail.php:661
+#, php-format
+msgid "%s her"
+msgstr ""
+
+#. translators: %d: Aufenthalts-ID
+#: admin/views/dashboard.php:408
+#, php-format
+msgid "Aufenthalt #%d auswählen"
+msgstr ""
+
+#: admin/views/dashboard.php:412
+msgid "Stern entfernen"
+msgstr ""
+
+#: admin/views/dashboard.php:412
+msgid "Mit Stern markieren"
+msgstr ""
+
+#: admin/views/dashboard.php:426
+msgid "Über einen iCal-Import-Feed synchronisiert"
+msgstr ""
+
+#: admin/views/dashboard.php:426
+#: admin/views/reservation-detail.php:296
+msgid "Extern (ICS)"
+msgstr ""
+
+#: admin/views/dashboard.php:429
+msgid "Reservierung wirklich endgültig aus der Datenbank löschen?"
+msgstr ""
+
+#: admin/views/dashboard.php:429
+#: admin/views/dashboard.php:430
+#: admin/views/dashboard.php:597
+#: admin/views/reservation-detail.php:269
+msgid "Endgültig löschen"
+msgstr ""
+
+#. translators: 1: Anzahl Erwachsene, 2: Anzahl Kinder
+#: admin/views/dashboard.php:449
+#, php-format
+msgid "%1$d Erw. · %2$d Ki."
+msgstr ""
+
+#. translators: %d: Anzahl Erwachsene
+#: admin/views/dashboard.php:458
+#, php-format
+msgid "%d Erw."
+msgstr ""
+
+#: admin/views/dashboard.php:494
+#: includes/class-reservation-export.php:400
+msgid "Straße"
+msgstr ""
+
+#: admin/views/dashboard.php:501
+#: includes/class-email.php:641
+#: includes/class-reservation-export.php:401
+msgid "Ort"
+msgstr ""
+
+#: admin/views/dashboard.php:507
+#: includes/class-email.php:642
+#: includes/class-form-template.php:324
+#: includes/class-form-template.php:692
+#: includes/class-reservation-export.php:389
+msgid "Land"
+msgstr ""
+
+#: admin/views/dashboard.php:517
+#: includes/class-email.php:1451
+#: includes/class-email.php:1523
+msgid "Ja"
+msgstr ""
+
+#: admin/views/dashboard.php:530
+#: admin/views/reservation-detail.php:265
+#: admin/views/reservation-detail.php:629
+msgid "Nachricht"
+msgstr ""
+
+#: admin/views/dashboard.php:547
+msgid "Bei Umsatzberechnung ausgeschlossen"
+msgstr ""
+
+#. translators: 1: bezahlter Betrag, 2: Prozentwert
+#: admin/views/dashboard.php:557
+#, php-format
+msgid "%1$s bezahlt (%2$d%%)"
+msgstr ""
+
+#. translators: %d: Prozent bezahlt
+#: admin/views/dashboard.php:562
+#: includes/class-reservation.php:1309
+#, php-format
+msgid "%d %%"
+msgstr ""
+
+#. translators: %s: Offener Betrag
+#: admin/views/dashboard.php:569
+#, php-format
+msgid "%s offen"
+msgstr ""
+
+#: admin/views/dashboard.php:579
+msgid "Tabelle horizontal scrollen"
+msgstr ""
+
+#: admin/views/dashboard.php:587
+msgid "Möchtest du wirklich alle entfernten Reservierungen endgültig aus der Datenbank löschen? Diese Aktion kann nicht rückgängig gemacht werden."
+msgstr ""
+
+#. translators: 1: start item index, 2: end item index, 3: total items count, 4: search query
+#: admin/views/dashboard.php:609
+#, php-format
+msgid "Einträge %1$d–%2$d von %3$d (gefiltert nach „%4$s“)"
+msgstr ""
+
+#. translators: 1: start item index, 2: end item index, 3: total items count
+#: admin/views/dashboard.php:612
+#, php-format
+msgid "Einträge %1$d–%2$d von %3$d"
+msgstr ""
+
+#. translators: %s: Suchbegriff
+#: admin/views/dashboard.php:617
+#, php-format
+msgid "0 Einträge für „%s“"
+msgstr ""
+
+#: admin/views/dashboard.php:619
+msgid "0 Einträge"
+msgstr ""
+
+#: admin/views/dashboard.php:626
+msgid "Ausgewählte Aufenthalte entfernen"
+msgstr ""
+
+#: admin/views/dashboard.php:638
+#: admin/views/dashboard.php:640
+#: admin/views/dashboard.php:696
+msgid "Aufenthalte exportieren & importieren"
+msgstr ""
+
+#: admin/views/dashboard.php:647
+msgid "Zurück"
+msgstr ""
+
+#: admin/views/dashboard.php:684
+msgid "Weiter"
+msgstr ""
+
+#: admin/views/dashboard.php:698
+#: includes/class-form-template.php:578
+msgid "Schließen"
+msgstr ""
+
+#: admin/views/dashboard.php:703
+msgid "Exportieren"
+msgstr ""
+
+#: admin/views/dashboard.php:706
+msgid "Importieren (Sicherung)"
+msgstr ""
+
+#: admin/views/dashboard.php:720
+msgid "Wähle den gewünschten Umfang und das Dateiformat für den Export der Aufenthaltsdaten."
+msgstr ""
+
+#: admin/views/dashboard.php:724
+msgid "Umfang des Exports"
+msgstr ""
+
+#: admin/views/dashboard.php:729
+msgid "Aktuell gefilterte Aufenthalte"
+msgstr ""
+
+#. translators: 1: Ansichtsname, 2: Suchbegriff, 3: Anzahl
+#: admin/views/dashboard.php:735
+#, php-format
+msgid "Ansicht „%1$s“ mit Suchfilter „%2$s“ (%3$d Einträge)"
+msgstr ""
+
+#. translators: 1: Ansichtsname, 2: Anzahl
+#: admin/views/dashboard.php:738
+#, php-format
+msgid "Ansicht „%1$s“ (%2$d Einträge)"
+msgstr ""
+
+#: admin/views/dashboard.php:748
+msgid "Alle Aufenthalte"
+msgstr ""
+
+#. translators: %d: Anzahl aller Einträge
+#: admin/views/dashboard.php:751
+#, php-format
+msgid "Komplette Aufenthaltsdatenbank (%d Einträge über alle Status)"
+msgstr ""
+
+#: admin/views/dashboard.php:760
+msgid "Nur ausgewählte Aufenthalte"
+msgstr ""
+
+#: admin/views/dashboard.php:761
+msgid "0 Aufenthalte in der Tabelle ausgewählt"
+msgstr ""
+
+#: admin/views/dashboard.php:768
+msgid "Dateiformat"
+msgstr ""
+
+#: admin/views/dashboard.php:774
+msgid "Vollständige Sicherung (inkl. Zusatzfelder, Preiszeilen, Rechnungen) – direkt wieder importierbar"
+msgstr ""
+
+#: admin/views/dashboard.php:782
+msgid "Excel & Tabellenkalkulation (UTF-8 mit BOM, Semikolon-getrennt)"
+msgstr ""
+
+#: admin/views/dashboard.php:792
+msgid "Exportieren & Entfernen (Aufenthalte nach Download löschen)"
+msgstr ""
+
+#: admin/views/dashboard.php:794
+msgid "Entfernt die exportierten Aufenthalts-IDs aus der Datenbank. Ideal zur Bereinigung und Archivierung alter Aufenthalte. Sie können über die erzeugte Sicherungsdatei jederzeit mit derselben ID wiederhergestellt werden."
+msgstr ""
+
+#: admin/views/dashboard.php:800
+#: admin/views/dashboard.php:833
+#: admin/views/partials/custom-fields.php:148
+#: admin/views/partials/email-settings.php:438
+#: admin/views/partials/filter-rule-builder.php:483
+#: admin/views/reservation-detail.php:272
+#: admin/views/reservation-detail.php:562
+#: admin/views/reservation-detail.php:782
+#: admin/views/reservation-detail.php:1057
+#: admin/views/reservation-new.php:368
+#: admin/views/resource-edit.php:254
+msgid "Abbrechen"
+msgstr ""
+
+#: admin/views/dashboard.php:802
+msgid "Aufenthalte exportieren"
+msgstr ""
+
+#: admin/views/dashboard.php:815
+msgid "Spielt eine exportierte JSON- oder CSV-Sicherung von Aufenthalten wieder ein."
+msgstr ""
+
+#: admin/views/dashboard.php:820
+msgid "Sicherer, nicht-destruktiver Import"
+msgstr ""
+
+#: admin/views/dashboard.php:823
+msgid "Bereits in der Datenbank vorhandene Aufenthalts-IDs werden NICHT überschrieben oder verändert. Es werden ausschließlich fehlende IDs mit all ihren Gästedaten, Einheiten, Beträgen und Zusatzfeldern wiederhergestellt."
+msgstr ""
+
+#: admin/views/dashboard.php:828
+msgid "Sicherungsdatei (.json oder .csv)"
+msgstr ""
+
+#: admin/views/dashboard.php:835
+msgid "Aufenthalte importieren"
+msgstr ""
+
+#: admin/views/partials/appearance.php:15
+#: admin/views/partials/general-settings.php:52
+#: admin/views/partials/shortcode-helper.php:75
+msgid "Automatisch (Systemeinstellung)"
+msgstr ""
+
+#: admin/views/partials/appearance.php:16
+#: admin/views/partials/general-settings.php:53
+msgid "Hell"
+msgstr ""
+
+#: admin/views/partials/appearance.php:17
+#: admin/views/partials/general-settings.php:54
+#: admin/views/partials/shortcode-helper.php:74
+msgid "Dunkel"
+msgstr ""
+
+#: admin/views/partials/appearance.php:21
+#: admin/views/partials/shortcode-helper.php:71
+msgid "Theme"
+msgstr ""
+
+#: admin/views/partials/appearance.php:22
+#: admin/views/partials/general-settings.php:199
+msgid "Legt fest, ob das SSM-Admin-Backend hell, dunkel oder passend zur Systemeinstellung deines Geräts angezeigt wird."
+msgstr ""
+
+#: admin/views/partials/appearance.php:38
+#: admin/views/partials/filter-rule-builder.php:159
+#: admin/views/partials/filter-rule-builder.php:186
+#: admin/views/resource-edit.php:255
+msgid "Speichern"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:19
+msgid "Einstellungen exportieren"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:21
+msgid "Lädt eine JSON-Datei mit dem Formular, allen benutzerdefinierten Feldern, allen E-Mail-Einstellungen und -Vorlagen (inklusive alternativer E-Mail-Vorlagen) sowie allen Ressourcen inkl. Einheiten, Preisregeln (Voraussetzungen, gesperrte Zeiten, Zuschläge/Rabatte) und Beschreibungstexten herunter. Reservierungen, Rechnungen und Ressourcenbilder sind nicht enthalten (Bilder liegen in der Mediathek, nicht in dieser Sicherung)."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:24
+msgid "Einstellungen herunterladen"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:29
+#: admin/views/partials/backup-settings.php:50
+msgid "Sicherung einspielen"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:31
+msgid "Ressourcen und benutzerdefinierte Felder, die in der Sicherungsdatei vorkommen, werden anhand ihres Namens aktualisiert (bestehende Reservierungen bleiben dadurch erhalten); Ressourcen, Felder und Preisregeln, die in der Sicherung fehlen, werden entfernt. Das Formular sowie alle E-Mail-Einstellungen und -Vorlagen werden vollständig wiederhergestellt."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:32
+msgid "Entfernte Ressourcen werden unwiderruflich gelöscht; zugehörige Reservierungen verschwinden dadurch aus den Listen (sie bleiben zwar in der Datenbank, sind aber nicht mehr auffindbar) -- für eine laufende Seite mit echten Buchungen daher nur mit Vorsicht verwenden."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:44
+msgid "Sicherungsdatei (.json)"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:49
+msgid "Wirklich diese Sicherung einspielen? Ressourcen und Felder, die darin nicht vorkommen, werden unwiderruflich entfernt."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:57
+#: admin/views/partials/backup-settings.php:82
+msgid "Alle Daten bereinigen"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:59
+msgid "Löscht wirklich ALLES unwiderruflich: alle Ressourcen, Einheiten, Preisregeln, benutzerdefinierten Felder, das Formular, alle E-Mail-Einstellungen und -Vorlagen, alle Einstellungen -- UND alle Reservierungen sowie bereits ausgestellte Rechnungen samt vergebener Rechnungsnummern. Das deckt keine Sicherung ab und kann nicht rückgängig gemacht werden. Gedacht als sauberer Neustart unmittelbar vor dem Einspielen einer Sicherung (z. B. damit die erste Ressource danach wieder die ID 1 bekommt), nicht für eine Seite mit laufendem Betrieb."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:63
+msgid "Alle Daten wurden bereinigt."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:67
+msgid "Wird erstellt …"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:68
+msgid "Vollständige Sicherung herunterladen (ZIP)"
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:72
+msgid "Vollständige Sicherung heruntergeladen -- \"Alle Daten bereinigen\" ist jetzt freigeschaltet."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:75
+msgid "Die vollständige Sicherung konnte nicht erstellt werden. \"Alle Daten bereinigen\" bleibt gesperrt."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:81
+msgid "Wirklich ALLE Daten unwiderruflich löschen? Das betrifft auch alle Reservierungen und bereits ausgestellten Rechnungen -- es gibt danach keine Möglichkeit, diese wiederherzustellen."
+msgstr ""
+
+#: admin/views/partials/backup-settings.php:85
+msgid "Erst freigeschaltet, nachdem in diesem Seitenaufruf eine vollständige Sicherung heruntergeladen wurde."
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:207
+msgid "Zurück zu Heute"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:207
+msgid "Heute"
+msgstr ""
+
+#. translators: %d: Anzahl Tage
+#: admin/views/partials/booking-timeline.php:211
+#, php-format
+msgid "%d Tage zurück"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:213
+msgid "Vorheriger Zeitraum"
+msgstr ""
+
+#. translators: %d: Anzahl Tage
+#: admin/views/partials/booking-timeline.php:223
+#, php-format
+msgid "%d Tage vor"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:225
+msgid "Nächster Zeitraum"
+msgstr ""
+
+#. translators: %s: Datum
+#: admin/views/partials/booking-timeline.php:260
+#, php-format
+msgid "Aufenthalt ab %s anlegen"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:281
+msgid "Frei (gesamt)"
+msgstr ""
+
+#. translators: 1: Einheiten-Bezeichnung, 2: Startdatum
+#: admin/views/partials/booking-timeline.php:318
+#, php-format
+msgid "Aufenthalt in %1$s ab %2$s anlegen (Klick für Startdatum, Klick für Enddatum)"
+msgstr ""
+
+#. translators: %s: Name der Sperrregel
+#: admin/views/partials/booking-timeline.php:346
+#, php-format
+msgid "Gesperrt (Filter): %s"
+msgstr ""
+
+#. translators: %d: Mindestaufenthalt in Nächten
+#: admin/views/partials/booking-timeline.php:368
+#, php-format
+msgid "Gesperrt: Lücke kleiner als Mindestaufenthalt (%d Nächte)"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:370
+msgid "Gesperrt: Lücke kleiner als Mindestaufenthalt"
+msgstr ""
+
+#. translators: 1: Vorlaufzeit in Tagen, 2: Nachlaufzeit in Tagen, 3: Gastname
+#: admin/views/partials/booking-timeline.php:413
+#, php-format
+msgid "Pufferzeit: %1$d Tag(e) Vorlaufzeit, %2$d Tag(e) Nachlaufzeit (%3$s)"
+msgstr ""
+
+#. translators: 1: Vorlaufzeit in Tagen, 2: Gastname
+#: admin/views/partials/booking-timeline.php:416
+#, php-format
+msgid "Pufferzeit: %1$d Tag(e) Vorlaufzeit (%2$s)"
+msgstr ""
+
+#. translators: 1: Nachlaufzeit in Tagen, 2: Gastname
+#: admin/views/partials/booking-timeline.php:419
+#, php-format
+msgid "Pufferzeit: %1$d Tag(e) Nachlaufzeit (%2$s)"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:478
+msgid "Raum"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:479
+#: includes/class-email.php:65
+#: includes/class-email.php:83
+#: includes/class-email.php:92
+#: includes/class-email.php:101
+#: includes/class-email.php:110
+#: includes/class-email.php:119
+#: includes/class-email.php:257
+#: includes/class-reservation-export.php:1085
+#: includes/class-reservation-export.php:1408
+msgid "Gast"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:480
+#: admin/views/partials/filter-rule-builder.php:375
+#: admin/views/partials/filter-rule-builder.php:409
+msgid "Von"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:481
+#: admin/views/partials/filter-rule-builder.php:379
+#: admin/views/partials/filter-rule-builder.php:413
+msgid "Bis"
+msgstr ""
+
+#: admin/views/partials/booking-timeline.php:497
+msgid "Gesperrt (Filter)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:31
+#: admin/views/reservation-detail.php:118
+#: admin/views/reservation-new.php:55
+msgid "Text"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:32
+#: admin/views/reservation-detail.php:118
+#: admin/views/reservation-new.php:55
+msgid "Checkbox"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:33
+#: admin/views/reservation-detail.php:118
+#: admin/views/reservation-new.php:55
+msgid "Auswahl"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:41
+msgid "Noch keine benutzerdefinierten Felder angelegt."
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:52
+#: admin/views/partials/custom-fields.php:123
+#: admin/views/partials/form-settings.php:137
+msgid "Pflichtfeld"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:57
+#: admin/views/partials/filter-rule-builder.php:234
+#: admin/views/reservation-detail.php:264
+#: admin/views/reservation-detail.php:724
+#: admin/views/resources-list.php:53
+msgid "Bearbeiten"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:58
+msgid "Feld wirklich entfernen?"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:58
+#: admin/views/partials/filter-rule-builder.php:235
+#: admin/views/reservation-detail.php:267
+#: admin/views/resource-edit.php:212
+#: admin/views/resources-list.php:54
+msgid "Entfernen"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:66
+msgid "Feld bearbeiten"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:66
+msgid "Neues Feld"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:74
+#: admin/views/partials/custom-fields.php:139
+#: admin/views/partials/filter-rule-builder.php:262
+msgid "Label"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:75
+msgid "z. B. Hund"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:78
+#: admin/views/partials/filter-rule-builder.php:266
+msgid "Label (Englisch, optional)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:79
+msgid "z. B. Dog"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:83
+msgid "Hilfetext (unter dem Feld)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:84
+msgid "z. B. 15 € Aufschlag für Endreinigung"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:86
+msgid "Hilfetext (Englisch, optional)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:91
+msgid "Typ"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:99
+#: admin/views/partials/filter-rule-builder.php:308
+msgid "Reihenfolge"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:104
+msgid "Bestimmt die Position dieses Felds im Buchungsformular und seines Preisaufschlags in der Preisaufstellung und auf der Rechnung (zusammen mit der Reihenfolge der Filter-Preisregeln) -- kleinere Zahl zuerst, bei Gleichstand entscheidet das Anlagedatum."
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:109
+msgid "Preisaufschlag (€, bei Checkbox)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:114
+#: admin/views/partials/filter-rule-builder.php:322
+#: admin/views/partials/invoice-settings.php:77
+msgid "Mehrwertsteuersatz (MwSt.)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:129
+msgid "Gilt für den Preisaufschlag dieses Felds -- bei Auswahl-Feldern für den Aufschlag aller Optionen gemeinsam (ein Steuersatz je Feld, nicht je Option). Leer lassen für keine ausgewiesene MwSt."
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:134
+msgid "Optionen (nur bei Auswahl)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:140
+msgid "Label (Englisch)"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:141
+msgid "Preisaufschlag"
+msgstr ""
+
+#: admin/views/partials/custom-fields.php:146
+msgid "Feld speichern"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:86
+msgid "E-Mail-Grundeinstellungen & Versand"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:95
+msgid "E-Mail-Benachrichtigungen aktivieren"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:98
+msgid "Ist diese Option deaktiviert, werden keine automatischen oder optionalen E-Mails an Gäste gesendet. Die entsprechenden Checkboxen im System (z. B. bei „Zahlung erfassen“, „Aufenthalt bearbeiten“, „Rechnung versenden“) werden automatisch abgewählt und deaktiviert."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:106
+msgid "Absender-Name"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:108
+msgid "Name, der beim Empfänger als Absender angezeigt wird."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:112
+msgid "Absender-E-Mail-Adresse"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:114
+msgid "Antworten des Gasts gehen an diese Adresse."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:118
+msgid "Admin-Benachrichtigungs-Empfänger"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:120
+msgid "E-Mail-Adresse für neue Buchungsmeldungen an den Vermieter."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:129
+msgid "Automatische Sprachauswahl für Gäste aktivieren"
+msgstr ""
+
+#. translators: 1: Länderliste, 2: Hauptsprachenname
+#: admin/views/partials/email-settings.php:136
+#, php-format
+msgid "Gäste aus den konfigurierten Ländern (%1$s) erhalten E-Mails automatisch auf %2$s. Allen anderen Gästen wird die englische E-Mail gesendet (sofern eine englische Übersetzung gepflegt ist, sonst als Fallback)."
+msgstr ""
+
+#. translators: %s: Sprachname
+#: admin/views/partials/email-settings.php:159
+#, php-format
+msgid "Länder für die Hauptsprache (%s)"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:163
+msgid "Kommagetrennte ISO-2 Ländercodes (z. B. DE, AT, CH oder IT)."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:169
+msgid "Erkannte Länder & Status"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:183
+msgid "E-Mail-Vorlagen & Vorlagen-Editor"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:184
+msgid "Passe Vorlagen, Betreff und HTML/Text-Inhalte mit Platzhaltern und Textbausteinen an."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:190
+msgid "Neue Vorlage anlegen"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:192
+msgid "Standard-Vorlagen wiederherstellen"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:200
+msgid "Typ der E-Mail"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:202
+msgid "Vorlage löschen"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:210
+msgid "Standard-Systemvorlagen"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:218
+msgid "Eigene Vorlagen & Alternativen"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:221
+#: admin/views/reservation-detail.php:553
+#: admin/views/reservation-detail.php:774
+#: admin/views/reservation-detail.php:885
+msgid "Alternative"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:234
+msgid "Empfänger & Status"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:239
+msgid "Aktiv (automatisch senden)"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:242
+msgid "Deaktivierte Typen werden bei Systemereignissen nicht versendet."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:246
+msgid "E-Mail-Format"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:250
+msgid "HTML E-Mail"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:254
+msgid "Nur Text (Plain Text)"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:257
+msgid "Im Nur-Text-Modus wird kein HTML gerendert."
+msgstr ""
+
+#. translators: %s: Sprachname
+#: admin/views/partials/email-settings.php:267
+#, php-format
+msgid "%s (Standard / Quellsprache)"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:272
+msgid "Englisch (Optional für internationale Gäste)"
+msgstr ""
+
+#. translators: %1$s: Flagge, %2$s: Sprachname, %3$s: Ländercodes
+#: admin/views/partials/email-settings.php:279
+#, php-format
+msgid "%1$s %2$s: Standardvorlage für Gäste aus %3$s sowie Admin-E-Mails."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:287
+#: admin/views/reservation-detail.php:1018
+msgid "Betreffzeile"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:288
+msgid "(unterstützt Variablen wie #[ID] oder [thename])"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:299
+msgid "Variablen & Textbausteine (Klick zum Einfügen an Cursor-Position)"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:304
+msgid "Textbaustein einfügen..."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:335
+msgid "E-Mail-Vorlage ist gültig und einsatzbereit"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:337
+#: admin/views/partials/form-settings.php:55
+msgid "Echtzeit-Validierung"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:347
+msgid "E-Mail-Einstellungen speichern"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:352
+#: admin/views/partials/form-settings.php:103
+msgid "Live-Vorschau anzeigen"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:355
+msgid "Simulation anhand realitätsnaher Beispieldaten (#1042 Max Mustermann)"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:363
+msgid "VORSCHAU BETREFF:"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:369
+msgid "An:"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:387
+msgid "Neue E-Mail-Vorlage anlegen"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:396
+msgid "Erstelle eine alternative E-Mail-Vorlage (z. B. Bestätigung ohne Anzahlung). Diese kannst du anschließend individuell anpassen und bei Aktionen gezielt auswählen."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:401
+msgid "Name der Vorlage"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:408
+msgid "Einsatzzweck / Alternative zu"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:420
+msgid "Bestimmt, bei welchen manuellen Aktionen (Annehmen, Ablehnen, Bearbeiten, Rechnung etc.) diese Vorlage als Auswahl angeboten wird."
+msgstr ""
+
+#: admin/views/partials/email-settings.php:425
+msgid "Inhalt kopieren von (Ausgangsbasis)"
+msgstr ""
+
+#: admin/views/partials/email-settings.php:441
+msgid "Vorlage erstellen & bearbeiten"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:89
+msgid "Gesperrt"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:90
+msgid "Voraussetzung"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:94
+msgid "Zuschlag"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:95
+msgid "Nachlass"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:96
+msgid "Grundpreis ersetzen"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:99
+msgid "Fix (einmalig)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:100
+msgid "Pro Nacht"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:101
+msgid "Pro Person (×Nächte)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:102
+msgid "Pro weiterer Person ab der 2. (×Nächte)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:103
+msgid "Prozent vom Zwischenstand"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:108
+msgid "Immer"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:109
+msgid "Wiederholte Buchung (Stammkunde)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:110
+#: admin/views/resource-edit.php:152
+msgid "Mindestaufenthalt (Nächte)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:111
+#: admin/views/resource-edit.php:157
+msgid "Maximalaufenthalt (Nächte)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:112
+#: admin/views/partials/filter-rule-builder.php:372
+#: includes/class-email.php:625
+msgid "Anzahl Nächte"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:113
+#: admin/views/resource-edit.php:163
+msgid "Mindestanzahl Personen"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:114
+msgid "Maximalanzahl Personen"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:115
+msgid "Vorlaufzeit (Tage)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:116
+msgid "Anreise nur an bestimmten Wochentagen/Uhrzeiten"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:117
+msgid "Abreise nur an bestimmten Wochentagen/Uhrzeiten"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:120
+#: includes/class-rate-rule.php:445
+msgid "Mo"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:121
+#: includes/class-rate-rule.php:446
+msgid "Di"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:122
+#: includes/class-rate-rule.php:447
+msgid "Mi"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:123
+#: includes/class-rate-rule.php:448
+msgid "Do"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:124
+#: includes/class-rate-rule.php:449
+msgid "Fr"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:125
+#: includes/class-rate-rule.php:450
+msgid "Sa"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:126
+#: includes/class-rate-rule.php:451
+msgid "So"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:129
+msgid "Januar"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:129
+msgid "Februar"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:129
+msgid "März"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:130
+msgid "April"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:130
+#: includes/class-rate-rule.php:560
+msgid "Mai"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:130
+msgid "Juni"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:131
+msgid "Juli"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:131
+msgid "August"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:131
+msgid "September"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:132
+msgid "Oktober"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:132
+msgid "November"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:132
+msgid "Dezember"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:136
+msgid "Filter gespeichert."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:139
+msgid "Einstellung gespeichert."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:142
+msgid "Pufferzeiten gespeichert."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:147
+msgid "Kurze Lücken"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:148
+msgid "Ein freier Zeitraum zwischen zwei Buchungen, der kürzer ist als der an diesem Datum geltende Mindestaufenthalt (aus den allgemeinen Einstellungen oder den Voraussetzung-Regeln unten), kann ohnehin nicht gebucht werden. Zeige solche Lücken im Gäste-Kalender als belegt statt irreführend als frei."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:156
+msgid "Lücken kleiner als der Mindestaufenthalt im Gäste-Kalender als belegt anzeigen"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:164
+msgid "Zeit blockieren (Reinigungs- & Vorbereitungspuffer)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:165
+msgid "Blockiert automatisch die gewählte Anzahl an Tagen als Pufferzeitraum vor bzw. nach jeder bestätigten Reservierung dieser Ressource."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:172
+msgid "Vorlaufzeit"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:175
+#: admin/views/partials/filter-rule-builder.php:182
+msgid "Tag(e)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:179
+msgid "Nachlaufzeit"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:197
+msgid "Keine Regeln dieser Art."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:211
+msgid "Alle Einheiten"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:235
+msgid "Regel wirklich entfernen?"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:244
+msgid "Filter bearbeiten"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:244
+msgid "Neuer Filter"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:252
+msgid "Art"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:263
+msgid "z. B. Kurtaxe"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:267
+msgid "z. B. Local tax"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:273
+#: admin/views/reservation-detail.php:577
+#: includes/class-reservation-export.php:392
+msgid "Einheit"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:275
+msgid "Alle Einheiten (komplette Ressource gesperrt)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:283
+msgid "Auf eine bestimmte Einheit beschränken oder „Alle Einheiten“ wählen, um die komplette Ressource zu sperren."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:292
+msgid "Wirkung"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:300
+msgid "Berechnungsart"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:313
+msgid "Bestimmt die Position dieser Position in der Preisaufstellung und auf der Rechnung -- kleinere Zahl zuerst, bei Gleichstand entscheidet das Anlagedatum."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:317
+msgid "Betrag (€ oder %)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:327
+msgid "z. B. Kurtaxe (0 %)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:328
+msgid "z. B. Übernachtung / Endreinigung (7 %)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:329
+msgid "z. B. Frühstück / Strom / E-Auto (19 %)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:337
+msgid "Steuersatz für diesen Posten (z. B. Kurtaxe 0 %, Übernachtung & Reinigung 7 %, Frühstück oder Strom 19 %). Für andere Länder kann der Satz frei angepasst werden."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:343
+msgid "Kleinunternehmerregelung (§ 19 UStG): Auf alle Preise wird keine Mehrwertsteuer ausgewiesen."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:344
+msgid "Preise ohne ausgewiesene Steuern konfiguriert: Es wird keine Mehrwertsteuer erhoben."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:351
+msgid "Durchlaufender Posten (z. B. Kurtaxe) -- nicht umsatzrelevant"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:354
+msgid "Wird aus dem Jahresumsatz und der Kleinunternehmergrenze im Statistik-Modul herausgerechnet, da der Betrag im Namen Dritter (z. B. der Gemeinde) eingesammelt wird."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:363
+msgid "Bedingung"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:380
+#: admin/views/resource-edit.php:158
+#: admin/views/resource-edit.php:169
+#: admin/views/resource-edit.php:174
+msgid "Beliebig (∞)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:383
+msgid "z. B. Von 0 bis 6 Nächte, von 7 bis 13 Nächte, oder ab 14 Nächte (Bis leer lassen)."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:387
+msgid "Mindestanzahl vorheriger Buchungen"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:389
+msgid "Standard: 1 (gilt ab der 2. Buchung des Gastes). Erkannt an der E-Mail-Adresse."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:393
+msgid "Wert (Nächte/Personen/Tage)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:398
+#: admin/views/partials/filter-rule-builder.php:459
+msgid "Wochentage"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:421
+msgid "Gültigkeit"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:424
+msgid "Standard (gilt immer als Grundlage, keine zeitliche Einschränkung)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:428
+msgid "Fester Zeitraum (einmalige Aktion, konkretes Von/Bis-Datum)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:432
+msgid "Wiederkehrender Zeitplan (z. B. jedes Jahr Juli/August oder jedes Jahr Weihnachten, unabhängig vom Datum)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:439
+msgid "Gültig von"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:443
+msgid "Gültig bis"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:450
+msgid "Monate"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:470
+msgid "Zusätzlich: Datumsbereich (jährlich wiederkehrend, Jahr egal)"
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:478
+msgid "Leer gelassene Dimensionen schränken nicht ein. Mehrere Dimensionen gleichzeitig müssen alle zutreffen (UND-Verknüpfung). Bezieht sich auf das Anreisedatum."
+msgstr ""
+
+#: admin/views/partials/filter-rule-builder.php:481
+msgid "Filter speichern"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:35
+msgid "Formular-Editor & Vorlage"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:36
+msgid "Gestalte das Buchungsformular voll flexibel mit 2-spaltiger Anordnung, Pflichtfeldern und direkter Auswirkung auf den Preis. Klicke rechts auf einen Tag, um ihn einzufügen."
+msgstr ""
+
+#. translators: %s: Shortcode [sodastma_booking]
+#: admin/views/partials/form-settings.php:41
+#, php-format
+msgid "Dieses Formular kann mit dem Shortcode %s in eine Seite eingebunden werden."
+msgstr ""
+
+#: admin/views/partials/form-settings.php:53
+msgid "Achtung: Erforderliche Pflichtfelder fehlen"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:60
+msgid "Anreise [arrival]"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:63
+msgid "Abreise [departure]"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:66
+msgid "Name [name]"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:69
+msgid "E-Mail [email]"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:72
+msgid "Absenden [submit]"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:75
+msgid "Live-Preis [price]"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:99
+msgid "Formular speichern"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:100
+msgid "Standard-Vorlage laden"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:110
+msgid "Vorschau des Formulars"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:111
+msgid "(Simulation anhand der aktuellen Vorlage)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:123
+msgid "Tag-Katalog"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:124
+msgid "Klick zum Einfügen"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:140
+#: admin/views/partials/form-settings.php:173
+msgid "Auswirkung auf den Preis"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:146
+msgid "Noch keine benutzerdefinierten Felder vorhanden. Diese müssen zuerst definiert werden."
+msgstr ""
+
+#: admin/views/partials/form-settings.php:149
+#: admin/views/settings.php:33
+#: includes/class-email.php:679
+#: includes/class-form-template.php:342
+msgid "Benutzerdefinierte Felder"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:164
+msgid "Übersicht: Pflichtfelder & direkte Auswirkung auf den Preis"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:165
+msgid "Alle verfügbaren Felder im Überblick. Felder mit Preis-Auswirkung aktualisieren den Live-Preis sofort bei Auswahl oder Eingabe des Gasts."
+msgstr ""
+
+#: admin/views/partials/form-settings.php:170
+msgid "Feldname"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:171
+msgid "Shortcode"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:172
+msgid "Pflichtfeld?"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:174
+msgid "Funktion / Beschreibung"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:190
+msgid "Ja (Pflichtfeld)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:192
+msgid "Nein (Optional)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:199
+#: includes/class-form-template.php:283
+#: includes/class-form-template.php:292
+#: includes/class-form-template.php:301
+#: includes/class-form-template.php:310
+#: includes/class-form-template.php:319
+#: includes/class-form-template.php:328
+#: includes/class-form-template.php:337
+#: includes/class-form-template.php:374
+msgid "Keine Preiswirkung"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:221
+msgid "Standardzeiten & Zeitanzeige"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:222
+msgid "Ankunft und Abreise werden standardmäßig über den Kalender gewählt. Die Uhrzeit kann optional im Formular angezeigt werden -- andernfalls gilt automatisch die hier hinterlegte Standardzeit."
+msgstr ""
+
+#: admin/views/partials/form-settings.php:226
+msgid "Angezeigte Kalendermonate"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:228
+msgid "Wie viele Monate der Gäste-Kalender initial nebeneinander zeigt."
+msgstr ""
+
+#: admin/views/partials/form-settings.php:231
+#: admin/views/partials/shortcode-helper.php:80
+msgid "Formular- & Kalenderbreite"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:233
+msgid "Kompakt (640 px – Standard)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:234
+#: admin/views/partials/shortcode-helper.php:85
+msgid "Mittel (800 px)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:235
+#: admin/views/partials/shortcode-helper.php:84
+msgid "Breit (960 px)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:236
+msgid "Volle Seitenbreite (100 %)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:238
+msgid "Maximale Breite auf der Website. Kann per Shortcode (z. B. width=\"100%\") übersteuert werden."
+msgstr ""
+
+#: admin/views/partials/form-settings.php:244
+msgid "Check-in Standardzeit"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:248
+msgid "Check-out Standardzeit"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:256
+msgid "Ankunftszeit im Formular abfragen (statt nur Standardzeit zu verwenden)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:260
+msgid "Abreisezeit im Formular abfragen (statt nur Standardzeit zu verwenden)"
+msgstr ""
+
+#: admin/views/partials/form-settings.php:265
+msgid "Einstellungen speichern"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:32
+msgid "Euro (€)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:33
+msgid "US-Dollar ($)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:34
+msgid "Schweizer Franken (CHF)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:35
+msgid "Britisches Pfund (£)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:36
+msgid "Benutzerdefiniert…"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:61
+msgid "Feedback zu Sodala Stay Manager"
+msgstr ""
+
+#. translators: %s: Adresse der WordPress-Seite
+#: admin/views/partials/general-settings.php:65
+#, php-format
+msgid ""
+"Hallo,\n"
+"\n"
+"ich habe eine Rückmeldung zu Sodala Stay Manager auf folgender Seite:\n"
+"%s\n"
+"\n"
+""
+msgstr ""
+
+#: admin/views/partials/general-settings.php:78
+msgid "Format & Währung"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:81
+msgid "Einstellungen für die Anzeige von Preisen, Währungen, Daten und Uhrzeiten in Buchungsübersichten und Formularen."
+msgstr ""
+
+#: admin/views/partials/general-settings.php:87
+msgid "Währungseinstellungen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:92
+msgid "Währung"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:102
+msgid "Währungssymbol"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:106
+msgid "Platzierung"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:108
+msgid "Nach dem Betrag (100 €)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:109
+msgid "Vor dem Betrag (€ 100)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:116
+msgid "Tausendertrennzeichen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:122
+msgid "Keines (54847)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:126
+msgid "Dezimaltrennzeichen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:133
+msgid "Dezimalstellen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:144
+msgid "Leerzeichen zwischen Betrag und Währungssymbol einfügen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:150
+msgid "Beispiel:"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:158
+msgid "Datums- & Zeitformatierung"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:163
+msgid "Datumsformat"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:173
+msgid "Zeitformat"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:187
+msgid "Zeitanzeige aktivieren (Uhrzeiten bei Anreise und Abreise einblenden)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:196
+msgid "Darstellung"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:213
+msgid "Akzentfarbe (Primärfarbe)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:216
+msgid "Bestimmt die Hauptfarbe für Buttons, Navigation, Links und die Datumsauswahl im Buchungskalender."
+msgstr ""
+
+#: admin/views/partials/general-settings.php:219
+msgid "Farbe wählen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:222
+#: admin/views/reservation-detail.php:553
+#: admin/views/reservation-detail.php:774
+msgid "Standard"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:224
+msgid "Schnellauswahl beliebter Farben"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:225
+msgid "Standard Slate Blue (#27476b)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:226
+msgid "Ozeanblau (#228dff)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:227
+msgid "Teal (#2b7a78)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:228
+msgid "Waldgrün (#2d6a4f)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:229
+msgid "Terrakotta (#a8431f)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:230
+msgid "Violett (#5c4b8b)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:238
+msgid "Umsatz-Übersicht auf dem Dashboard anzeigen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:244
+msgid "Zeile „Frei (gesamt)“ in der Dashboard-Timeline anzeigen"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:253
+msgid "Verfügbarkeit"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:256
+msgid "Regeln zur globalen Buchungsbegrenzung über alle Unterkünfte hinweg."
+msgstr ""
+
+#: admin/views/partials/general-settings.php:261
+msgid "Zusammenführen von Ressourcen (Globale Buchungsgrenze)"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:265
+msgid "Maximal gleichzeitig erlaubte Reservierungen über alle Ressourcen:"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:270
+msgid "0 = unbegrenzt. Begrenzt die Gesamtzahl aktiver Buchungen am selben Datum über alle Unterkünfte hinweg."
+msgstr ""
+
+#: admin/views/partials/general-settings.php:277
+msgid "Allgemeine Einstellungen speichern"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:288
+msgid "Wunsch, Fehler oder Idee?"
+msgstr ""
+
+#: admin/views/partials/general-settings.php:289
+msgid "Wir freuen uns über jede Rückmeldung -- schreib uns einfach kurz, was dir auf dem Herzen liegt."
+msgstr ""
+
+#: admin/views/partials/general-settings.php:292
+msgid "E-Mail schreiben"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:30
+msgid "Steuern & Abgaben"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:33
+msgid "Regelt die steuerliche Preisauszeichnung für Buchungen."
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:38
+msgid "Land des Betriebs / Steuerrecht"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:41
+msgid "Deutschland (DE)"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:44
+msgid "Österreich (AT)"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:47
+msgid "Schweiz (CH)"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:50
+msgid "Anderes Land / International"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:54
+msgid "Bestimmt länderspezifische Steuervorschriften wie z. B. die Kleinunternehmerregelung."
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:59
+msgid "Preisauszeichnung"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:62
+msgid "Preise inklusive Steuern (Bruttopreise)"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:65
+msgid "Preise exklusive Steuern (Nettopreise)"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:68
+msgid "Ohne ausgewiesene Steuern (keine MwSt.)"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:72
+msgid "Eine Umstellung ändert nur zukünftig generierte Rechnungen. Alte Rechnungen und deren Ausweisung der Mehrwertsteuer bleiben unberührt."
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:83
+msgid "In Deutschland gilt für Beherbergungen meist der ermäßigte Satz von 7 %, in Österreich 10 %, in der Schweiz 3,8 %."
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:91
+msgid "Kleinunternehmerregelung (§ 19 UStG): Keine Ausweisung der Mehrwertsteuer auf Rechnungen"
+msgstr ""
+
+#: admin/views/partials/invoice-settings.php:118
+msgid "Steuereinstellungen speichern"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:16
+msgid "Sodala Stay Manager Pro kaufen"
+msgstr ""
+
+#. translators: %s: Adresse der WordPress-Seite
+#: admin/views/partials/pro-upsell.php:20
+#, php-format
+msgid ""
+"Hallo,\n"
+"\n"
+"ich möchte Sodala Stay Manager Pro für folgende Seite erwerben:\n"
+"%s\n"
+"\n"
+"Viele Grüße"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:37
+msgid "Volle Kontrolle"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:38
+msgid "Läuft auf der eigenen WordPress-Seite -- keine Provisionen an Buchungsportale, keine Abhängigkeit von einem fremden Anbieter."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:42
+msgid "Daten bleiben bei Ihnen"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:43
+msgid "Gästedaten und Reservierungen liegen ausschließlich auf dem eigenen Server, nicht bei einem Drittanbieter."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:47
+msgid "Zweisprachig von Grund auf"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:48
+msgid "Oberfläche, Buchungsformular und automatische E-Mails stehen durchgängig in der Sprache der Website und auf Englisch zur Verfügung."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:52
+msgid "Durchdachtes Design"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:53
+msgid "Ein eigenständiges, modernes Erscheinungsbild statt eines nachträglich aufgesetzten Plugin-Stils."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:60
+msgid "Online-Zahlung per Stripe"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:61
+msgid "Gäste bezahlen den vollen Reservierungspreis direkt bei der Buchung per Kreditkarte -- sicher abgewickelt über Stripe Checkout. Die Reservierung wird automatisch freigegeben, sobald die Zahlung bestätigt ist."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:65
+msgid "Rechnungen & ZUGFeRD"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:66
+msgid "Automatische PDF-Rechnungen inklusive ZUGFeRD/Factur-X-E-Rechnung und Zahlungsverfolgung."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:70
+msgid "Statistik & Steuerreport"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:71
+msgid "Einnahmenprognosen, Belegungsquote und eine Kleinunternehmer-/Quartalsübersicht für die Steuererklärung, inklusive Zahlungslisten-Export als CSV/PDF."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:75
+msgid "Vielseitiges Rechnungsmanagement"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:76
+msgid "Rechnungen flexibel auf mehrere Gäste aufteilen (Splitting), Vorlagen für Anzahlung und Restzahlung nutzen sowie individuelle Fälligkeiten und Platzhalter festlegen."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:80
+msgid "Kalender-Synchronisation"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:81
+msgid "Zweiseitiger iCal-Abgleich mit Airbnb, Booking.com und weiteren Portalen -- keine Doppelbuchungen mehr."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:85
+msgid "Mobile App (PWA)"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:86
+msgid "Persönliche Smartphone-App zum unterwegs Verwalten von Aufenthalten und Erfassen von Zahlungen -- installierbar direkt auf dem Startbildschirm, ganz ohne App-Store."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:91
+msgid "Sodala Stay Manager Pro"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:93
+msgid "Online-Zahlung per Stripe, automatische Rechnungen, iCal-Synchronisation und tiefere Auswertungen -- Sodala Stay Manager Pro erweitert dieses kostenlose Plugin um die Funktionen, die ein wachsender Betrieb braucht."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:97
+msgid "WARUM SODALA STAY MANAGER?"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:108
+msgid "DAS BRINGT SODALA STAY MANAGER PRO ZUSÄTZLICH"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:121
+msgid "Sodala Stay Manager Pro erwerben"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:122
+msgid "einmalig"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:123
+msgid "Inklusive 1 Jahr Updates. Kein Abo, keine versteckten Kosten."
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:126
+msgid "Jetzt kaufen"
+msgstr ""
+
+#: admin/views/partials/pro-upsell.php:128
+msgid "Der Kauf wird aktuell direkt per E-Mail abgewickelt -- der Button öffnet eine vorausgefüllte Nachricht in Ihrem E-Mail-Programm."
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:45
+#: admin/views/reservation-detail.php:299
+msgid "UMSATZ"
+msgstr ""
+
+#. translators: %s: formatted amount of last month's revenue.
+#. translators: %s: formatted amount of last month's booking-date revenue.
+#: admin/views/partials/revenue-stat-cards.php:50
+#: admin/views/partials/revenue-stat-cards.php:70
+#, php-format
+msgid "Vormonat: %s"
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:55
+msgid "AUSZAHLUNGEN (OFFEN)"
+msgstr ""
+
+#. translators: %s: formatted amount of open balances due next month.
+#: admin/views/partials/revenue-stat-cards.php:60
+#, php-format
+msgid "Nächster Monat: %s"
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:65
+msgid "RESERVIERUNG UMSATZ"
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:76
+msgid "JAHRESUMSATZ"
+msgstr ""
+
+#. translators: %s: formatted year-to-date revenue amount.
+#: admin/views/partials/revenue-stat-cards.php:81
+#, php-format
+msgid "YTD %1$s"
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:87
+msgid "NÄCHSTE FÄLLIGKEIT"
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:93
+msgid "Anzahlung"
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:94
+msgid "Restzahlung"
+msgstr ""
+
+#: admin/views/partials/revenue-stat-cards.php:100
+msgid "Keine offene Fälligkeit"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:17
+msgid "Shortcode-Generator"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:19
+msgid "Stellt den passenden Shortcode für eine Seite zusammen -- einfach unten auswählen, dann den fertigen Shortcode in eine WordPress-Seite einfügen (Classic Editor: direkt in den Text; Block-Editor: über den Block \"Shortcode\")."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:23
+msgid "Noch keine Ressourcen angelegt -- lege zuerst unter Ressourcen mindestens eine an."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:27
+msgid "Shortcode-Typ"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:29
+msgid "Buchungsformular (Kalender + Formular, Gäste können anfragen)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:30
+msgid "Nur Verfügbarkeitskalender (ohne Formular, z. B. für die Startseite)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:44
+msgid "Buchungsformular: mehrere Ressourcen auswählbar (zeigt einen Umschalter). Nur-Kalender: immer nur eine Ressource -- eine weitere Auswahl ersetzt die vorherige."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:48
+msgid "Layout (bei mehreren Ressourcen)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:50
+msgid "Umschalter (ein Kalender, per Tab wechselbar)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:51
+msgid "Alle Kalender nebeneinander"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:56
+msgid "Ressourcen-Details"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:59
+msgid "Bild & Beschreibung der jeweiligen Ressource anzeigen"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:61
+msgid "Nutzt Bild/Beschreibung aus dem Ressourcen-Editor, falls dort gepflegt."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:65
+msgid "Angezeigte Monate"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:67
+msgid "Leer lassen für den Standardwert aus Einstellungen → Formular."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:73
+msgid "Standard (hell)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:82
+msgid "Standard (aus Einstellungen)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:83
+msgid "Volle Seitenbreite (100%)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:86
+msgid "Kompakt (640 px)"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:91
+msgid "Sprachumschalter"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:94
+msgid "DE/EN-Sprachumschalter anzeigen"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:99
+msgid "Preisanzeige"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:102
+msgid "Live-Berechnung & Preisanzeige ausblenden"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:104
+msgid "Fügt show_price=\"0\" hinzu. Blendet die Live-Berechnung, den Gesamtpreis und die Preisbestandteile komplett aus."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:108
+msgid "Shortcode zum Einfügen"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:111
+msgid "Kopieren"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:113
+msgid "In die Zwischenablage kopiert."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:120
+msgid "Alle Optionen im Überblick"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:121
+msgid "Für den Fall, dass ein Shortcode von Hand angepasst werden soll. Ausführliche Beispiele stehen außerdem in der README.md des Plugins."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:126
+msgid "Attribut"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:127
+msgid "Gilt für"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:128
+msgid "Bedeutung"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:134
+#: admin/views/partials/shortcode-helper.php:139
+#: admin/views/partials/shortcode-helper.php:140
+#: admin/views/partials/shortcode-helper.php:141
+#: admin/views/partials/shortcode-helper.php:142
+#: admin/views/partials/shortcode-helper.php:143
+msgid "beide"
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:134
+msgid "Genau diese eine Ressource anzeigen (ID aus der Ressourcen-Liste)."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:135
+msgid "Mehrere Ressourcen gleichzeitig anbieten (Umschalter oder nebeneinander, siehe layout). Erste ID ist die initial aktive Ressource."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:136
+msgid "Nur mit resource_ids wirksam: Umschalter mit einem Kalender (Standard) oder alle Kalender gleichzeitig."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:137
+msgid "Zeigt Bild & Beschreibung der aktiven Ressource oberhalb ihres Kalenders (nur mit resource_ids wirksam)."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:138
+msgid "Blendet die Live-Berechnung und die Anzeige des Gesamtpreises und der Preisbestandteile (Aufschlüsselung) komplett aus."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:139
+msgid "Wie viele Monate der Kalender zeigt (Standard: Einstellungen → Formular)."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:140
+msgid "Breite des Formulars/Kalenders (z. B. \"100%\" für volle Seitenbreite oder Pixelwert). Standard: Einstellungen → Formular."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:141
+msgid "Hinweistext/Legende unter dem Kalender anpassen oder mit legend=\"0\" komplett ausblenden."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:142
+msgid "Erzwingt ein Theme unabhängig von der Systemeinstellung des Geräts."
+msgstr ""
+
+#: admin/views/partials/shortcode-helper.php:143
+msgid "Zeigt einen kleinen DE/EN-Umschalter über dem Kalender."
+msgstr ""
+
+#: admin/views/reservation-detail.php:21
+msgid "Aufenthalt nicht gefunden."
+msgstr ""
+
+#: admin/views/reservation-detail.php:55
+#: includes/class-payment.php:37
+msgid "Überweisung"
+msgstr ""
+
+#: admin/views/reservation-detail.php:56
+#: includes/class-payment.php:38
+msgid "Bar"
+msgstr ""
+
+#: admin/views/reservation-detail.php:57
+#: includes/class-payment.php:39
+msgid "Online-Zahlung"
+msgstr ""
+
+#: admin/views/reservation-detail.php:58
+#: includes/class-payment.php:40
+msgid "Gebühr"
+msgstr ""
+
+#: admin/views/reservation-detail.php:59
+#: includes/class-payment.php:41
+msgid "Sonstiges"
+msgstr ""
+
+#: admin/views/reservation-detail.php:60
+#: admin/views/reservation-detail.php:708
+#: includes/class-payment.php:42
+msgid "(nicht erhalten)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:166
+#: admin/views/reservation-new.php:95
+msgid "Bitte wählen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:183
+msgid "Feld von Aufenthalt entfernen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:183
+#: admin/views/reservation-new.php:112
+msgid "Feld entfernen"
+msgstr ""
+
+#. translators: %d: Reservierungsnummer
+#: admin/views/reservation-detail.php:198
+#: admin/views/reservation-detail.php:203
+#, php-format
+msgid "Deine Reservierung #%d"
+msgstr ""
+
+#: admin/views/reservation-detail.php:208
+msgid "Änderungen gespeichert."
+msgstr ""
+
+#. translators: %s: E-Mail-Adresse des Gasts
+#: admin/views/reservation-detail.php:214
+#, php-format
+msgid "E-Mail an %s gesendet."
+msgstr ""
+
+#. translators: %s: E-Mail-Adresse des Gasts
+#: admin/views/reservation-detail.php:223
+#, php-format
+msgid "Rechnung per E-Mail an %s gesendet."
+msgstr ""
+
+#: admin/views/reservation-detail.php:228
+msgid "Rechnung erstellt und als PDF gespeichert."
+msgstr ""
+
+#: admin/views/reservation-detail.php:231
+msgid "Rechnung konnte nicht erstellt werden."
+msgstr ""
+
+#: admin/views/reservation-detail.php:234
+msgid "Rechnungen für alle Erwachsenen als Entwürfe erstellt."
+msgstr ""
+
+#: admin/views/reservation-detail.php:237
+msgid "Rechnung gelöscht."
+msgstr ""
+
+#: admin/views/reservation-detail.php:242
+msgid "Zahlung gespeichert und Bestätigungs-E-Mail an den Gast gesendet."
+msgstr ""
+
+#: admin/views/reservation-detail.php:243
+msgid "Zahlung gespeichert."
+msgstr ""
+
+#: admin/views/reservation-detail.php:247
+msgid "Zahlung entfernt."
+msgstr ""
+
+#: admin/views/reservation-detail.php:259
+msgid "Annehmen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:262
+msgid "Ablehnen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:267
+msgid "Aufenthalt wirklich entfernen?"
+msgstr ""
+
+#: admin/views/reservation-detail.php:269
+msgid "Aufenthalt wirklich endgültig aus der Datenbank löschen?"
+msgstr ""
+
+#: admin/views/reservation-detail.php:278
+msgid "PREIS"
+msgstr ""
+
+#: admin/views/reservation-detail.php:282
+msgid "BEZAHLT"
+msgstr ""
+
+#. translators: %s: Ausgefallener / nicht erhaltener Betrag
+#: admin/views/reservation-detail.php:284
+#, php-format
+msgid "davon %s nicht erhalten"
+msgstr ""
+
+#: admin/views/reservation-detail.php:286
+msgid "ZEIT"
+msgstr ""
+
+#. translators: %d: Anzahl Tage bis zur Anreise
+#: admin/views/reservation-detail.php:290
+#, php-format
+msgid "Zukunft +%d"
+msgstr ""
+
+#: admin/views/reservation-detail.php:291
+msgid "Vergangen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:294
+msgid "STATUS"
+msgstr ""
+
+#: admin/views/reservation-detail.php:296
+msgid "QUELLE"
+msgstr ""
+
+#: admin/views/reservation-detail.php:299
+msgid "Ausgeschlossen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:316
+#: admin/views/reservation-new.php:158
+msgid "Gast & Kontakt"
+msgstr ""
+
+#: admin/views/reservation-detail.php:321
+#: admin/views/reservation-new.php:163
+#: includes/class-email.php:635
+#: includes/class-form-template.php:279
+msgid "Name des Gasts"
+msgstr ""
+
+#: admin/views/reservation-detail.php:325
+#: admin/views/reservation-new.php:167
+#: includes/class-email.php:638
+#: includes/class-form-template.php:288
+msgid "E-Mail-Adresse"
+msgstr ""
+
+#: admin/views/reservation-detail.php:336
+#: admin/views/reservation-new.php:178
+msgid "Aufenthalt & Einteilung"
+msgstr ""
+
+#: admin/views/reservation-detail.php:345
+#: admin/views/reservation-detail.php:355
+#: admin/views/reservation-new.php:195
+#: admin/views/reservation-new.php:205
+msgid "Einen Tag später"
+msgstr ""
+
+#: admin/views/reservation-detail.php:346
+#: admin/views/reservation-detail.php:356
+#: admin/views/reservation-new.php:196
+#: admin/views/reservation-new.php:206
+msgid "Einen Tag früher"
+msgstr ""
+
+#: admin/views/reservation-detail.php:372
+#: admin/views/reservation-new.php:219
+msgid "Zugeordnete Einheit (Zimmer / Wohnung)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:374
+msgid "– Keine feste Einheit zugewiesen –"
+msgstr ""
+
+#: admin/views/reservation-detail.php:391
+#: admin/views/reservation-new.php:235
+msgid "Anschrift des Gasts"
+msgstr ""
+
+#: admin/views/reservation-detail.php:396
+#: admin/views/reservation-new.php:240
+#: includes/class-email.php:639
+#: includes/class-form-template.php:297
+#: includes/class-form-template.php:674
+msgid "Straße und Hausnummer"
+msgstr ""
+
+#: admin/views/reservation-detail.php:400
+#: admin/views/reservation-new.php:244
+#: includes/class-email.php:640
+#: includes/class-form-template.php:306
+#: includes/class-form-template.php:680
+msgid "Postleitzahl"
+msgstr ""
+
+#: admin/views/reservation-detail.php:404
+#: admin/views/reservation-new.php:248
+#: includes/class-form-template.php:315
+msgid "Stadt / Ort"
+msgstr ""
+
+#: admin/views/reservation-detail.php:408
+#: admin/views/reservation-new.php:252
+msgid "Land (Ländercode)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:419
+#: admin/views/reservation-new.php:263
+msgid "Nachricht / Notizen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:423
+#: admin/views/reservation-new.php:267
+msgid "Optionale Anmerkungen des Gasts oder interne Notizen..."
+msgstr ""
+
+#: admin/views/reservation-detail.php:432
+#: admin/views/reservation-new.php:276
+msgid "Zusatzfelder & Merkmale"
+msgstr ""
+
+#: admin/views/reservation-detail.php:444
+msgid "Keine Zusatzfelder für diesen Aufenthalt hinterlegt."
+msgstr ""
+
+#: admin/views/reservation-detail.php:461
+#: admin/views/reservation-new.php:305
+msgid "Zusatzfeld hinzufügen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:464
+msgid "Im System vorhandene Felder diesem Aufenthalt zuordnen:"
+msgstr ""
+
+#: admin/views/reservation-detail.php:471
+#: admin/views/reservation-new.php:315
+msgid "Alle verfügbaren Felder bereits hinzugefügt"
+msgstr ""
+
+#: admin/views/reservation-detail.php:481
+#: admin/views/reservation-new.php:325
+msgid "Feld hinzufügen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:486
+#: admin/views/reservation-new.php:330
+msgid "Neues Feld verwalten"
+msgstr ""
+
+#: admin/views/reservation-detail.php:491
+#: admin/views/reservation-new.php:335
+msgid "Aktuell keine benutzerdefinierten Felder im System definiert."
+msgstr ""
+
+#: admin/views/reservation-detail.php:494
+#: admin/views/reservation-new.php:338
+msgid "Felder in Einstellungen anlegen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:503
+#: admin/views/reservation-new.php:347
+msgid "Status & Zahlung"
+msgstr ""
+
+#: admin/views/reservation-detail.php:507
+#: admin/views/reservation-new.php:350
+msgid "Status des Aufenthalts"
+msgstr ""
+
+#: admin/views/reservation-detail.php:516
+#: includes/class-email.php:649
+msgid "Gesamtpreis"
+msgstr ""
+
+#: admin/views/reservation-detail.php:521
+msgid "Abweichungen von der automatischen Berechnung werden beim Grundpreis verrechnet."
+msgstr ""
+
+#: admin/views/reservation-detail.php:526
+msgid "Bei Umsatzberechnung ausschließen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:528
+msgid "Zählt nicht zum Umsatz in Statistik und Steuerreport (z. B. kostenlose Aufenthalte, Testbuchungen). Belegung und Kalender bleiben unverändert."
+msgstr ""
+
+#: admin/views/reservation-detail.php:536
+msgid "Der Gesamtpreis wird beim Speichern anhand der aktuellen Saisonpreise und gewählten Zusatzmerkmale neu berechnet. Weicht das Feld \"Gesamtpreis\" davon ab, wird die Differenz beim Grundpreis verrechnet."
+msgstr ""
+
+#: admin/views/reservation-detail.php:541
+#: admin/views/reservation-detail.php:765
+msgid "E-Mail-Benachrichtigungen sind in den Einstellungen deaktiviert."
+msgstr ""
+
+#: admin/views/reservation-detail.php:543
+msgid "Gast per E-Mail über Änderungen informieren"
+msgstr ""
+
+#: admin/views/reservation-detail.php:546
+msgid "Verwendete E-Mail-Vorlage:"
+msgstr ""
+
+#: admin/views/reservation-detail.php:559
+msgid "Änderungen speichern"
+msgstr ""
+
+#. translators: %d: Anzahl Nächte
+#: admin/views/reservation-detail.php:602
+#: admin/views/reservation-detail.php:838
+#: includes/class-rate-calculator.php:119
+#: includes/class-rate-calculator.php:217
+#, php-format
+msgid "%d Nacht"
+msgid_plural "%d Nächte"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/reservation-detail.php:607
+#: admin/views/settings.php:37
+#: includes/class-form-template.php:668
+#: includes/class-reservation-export.php:382
+msgid "E-Mail"
+msgstr ""
+
+#: admin/views/reservation-detail.php:610
+msgid "Adresse"
+msgstr ""
+
+#: admin/views/reservation-detail.php:632
+msgid "Gäste"
+msgstr ""
+
+#. translators: %d: Anzahl Erwachsene
+#: admin/views/reservation-detail.php:639
+#: includes/class-email.php:1278
+#, php-format
+msgid "%d Erwachsener"
+msgid_plural "%d Erwachsene"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Anzahl Kinder
+#: admin/views/reservation-detail.php:646
+#: includes/class-email.php:1280
+#, php-format
+msgid "%d Kind"
+msgid_plural "%d Kinder"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/reservation-detail.php:682
+msgid "Zusatzmerkmale"
+msgstr ""
+
+#: admin/views/reservation-detail.php:699
+msgid "Zahlungen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:706
+msgid "Datum unbekannt"
+msgstr ""
+
+#: admin/views/reservation-detail.php:708
+msgid "Zahlung (nicht erhalten / Ausfall) – gleicht den Restbetrag ab, zählt aber nicht zum Umsatz."
+msgstr ""
+
+#: admin/views/reservation-detail.php:713
+msgid "geschätzt"
+msgstr ""
+
+#: admin/views/reservation-detail.php:719
+msgid "Diese Zahlung enthält die Kurtaxe/den durchlaufenden Posten und wird in der Statistik entsprechend herausgerechnet."
+msgstr ""
+
+#: admin/views/reservation-detail.php:719
+#: admin/views/reservation-detail.php:759
+msgid "inkl. Kurtaxe"
+msgstr ""
+
+#: admin/views/reservation-detail.php:725
+msgid "Zahlung wirklich entfernen?"
+msgstr ""
+
+#: admin/views/reservation-detail.php:725
+msgid "Löschen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:737
+msgid "Betrag"
+msgstr ""
+
+#: admin/views/reservation-detail.php:746
+msgid "– keiner Rechnung zugeordnet –"
+msgstr ""
+
+#: admin/views/reservation-detail.php:752
+msgid "Notiz (optional)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:757
+msgid "Markiert diese Zahlung als Schlusszahlung, die die Kurtaxe/den durchlaufenden Posten vollständig enthält -- wird dadurch aus dem Jahresumsatz der Statistik herausgerechnet. Nur eine Zahlung je Reservierung kann dieses Häkchen tragen."
+msgstr ""
+
+#: admin/views/reservation-detail.php:767
+msgid "Gast per E-Mail über den Zahlungseingang informieren"
+msgstr ""
+
+#: admin/views/reservation-detail.php:780
+msgid "Zahlung speichern"
+msgstr ""
+
+#: admin/views/reservation-detail.php:780
+msgid "Zahlung erfassen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:790
+#: includes/class-form-template.php:575
+#: includes/class-form-template.php:577
+msgid "Preisdetails"
+msgstr ""
+
+#: admin/views/reservation-detail.php:796
+msgid "Beschreibung"
+msgstr ""
+
+#: admin/views/reservation-detail.php:798
+msgid "Insgesamt"
+msgstr ""
+
+#: admin/views/reservation-detail.php:824
+msgid "Weitere Aufenthalte dieses Gastes"
+msgstr ""
+
+#: admin/views/reservation-detail.php:863
+msgid "Nachricht an Gast (Dashboard)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:864
+msgid "Reservierungsbestätigung (Annehmen)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:865
+msgid "Reservierungsablehnung"
+msgstr ""
+
+#: admin/views/reservation-detail.php:866
+msgid "Buchungsaktualisierung"
+msgstr ""
+
+#: admin/views/reservation-detail.php:867
+msgid "Eingangsbestätigung (Neue Reservierung)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:965
+msgid "Aufenthalt bestätigen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:975
+msgid "Anhang:"
+msgstr ""
+
+#: admin/views/reservation-detail.php:975
+msgid "wird automatisch als PDF angehängt"
+msgstr ""
+
+#: admin/views/reservation-detail.php:980
+msgid "E-Mail-Einstellungen anpassen (Empfänger, Vorlage, Sprache, Betreff)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:985
+msgid "Empfänger"
+msgstr ""
+
+#: admin/views/reservation-detail.php:997
+msgid "E-Mail-Vorlage auswählen"
+msgstr ""
+
+#: admin/views/reservation-detail.php:1005
+msgid "Sprache"
+msgstr ""
+
+#: admin/views/reservation-detail.php:1010
+msgid "🇬🇧 English"
+msgstr ""
+
+#: admin/views/reservation-detail.php:1028
+msgid "Nachricht an den Gast"
+msgstr ""
+
+#: admin/views/reservation-detail.php:1030
+msgid "Ihre persönliche Nachricht an den Gast eingeben..."
+msgstr ""
+
+#: admin/views/reservation-detail.php:1031
+msgid "Dieser Text wird automatisch über den Platzhalter [adminmessage] in die E-Mail eingefügt."
+msgstr ""
+
+#: admin/views/reservation-detail.php:1031
+msgid "In dieser E-Mail-Vorlage ist kein [adminmessage] enthalten. Bitte ergänze [adminmessage] in den E-Mail-Einstellungen bei dieser Vorlage."
+msgstr ""
+
+#: admin/views/reservation-detail.php:1037
+msgid "Vorschau"
+msgstr ""
+
+#: admin/views/reservation-detail.php:1044
+msgid "HTML-Code bearbeiten (kann vor Versand angepasst werden)"
+msgstr ""
+
+#: admin/views/reservation-detail.php:1052
+msgid "Es wird keine E-Mail an den Gast gesendet. Der Status des Aufenthalts wird direkt aktualisiert."
+msgstr ""
+
+#: admin/views/reservation-detail.php:1060
+msgid "Bestätigen & E-Mail senden"
+msgstr ""
+
+#: admin/views/reservation-detail.php:1068
+msgid "Zurück zum Dashboard"
+msgstr ""
+
+#: admin/views/reservation-new.php:112
+msgid "Feld von Reservierung entfernen"
+msgstr ""
+
+#: admin/views/reservation-new.php:124
+msgid "Für den gewählten Zeitraum ist keine Einheit mehr frei."
+msgstr ""
+
+#. translators: %s: Liste der belegten Daten, z. B. "12.11.2026, 13.11.2026"
+#: admin/views/reservation-new.php:137
+#, php-format
+msgid "Bereits belegt an: %s"
+msgstr ""
+
+#: admin/views/reservation-new.php:221
+msgid "Automatisch zuweisen"
+msgstr ""
+
+#: admin/views/reservation-new.php:288
+msgid "Keine Zusatzfelder für diese Reservierung hinterlegt."
+msgstr ""
+
+#: admin/views/reservation-new.php:308
+msgid "Im System vorhandene Felder dieser Reservierung zuordnen:"
+msgstr ""
+
+#: admin/views/reservation-new.php:355
+msgid "Nur aus „Ausstehend“ heraus kann anschließend die Annehmen-/Ablehnen-E-Mail an den Gast versendet werden."
+msgstr ""
+
+#: admin/views/reservation-new.php:362
+msgid "Der Gesamtpreis wird automatisch anhand der aktuellen Saisonpreise und gewählten Zusatzmerkmale berechnet."
+msgstr ""
+
+#: admin/views/reservation-new.php:365
+msgid "Aufenthalt anlegen"
+msgstr ""
+
+#: admin/views/resource-edit.php:55
+#: admin/views/resources-list.php:20
+msgid "Neue Ressource"
+msgstr ""
+
+#: admin/views/resource-edit.php:60
+msgid "Filtern"
+msgstr ""
+
+#: admin/views/resource-edit.php:78
+msgid "Titel (Englisch, optional)"
+msgstr ""
+
+#: admin/views/resource-edit.php:80
+#: admin/views/resource-edit.php:195
+msgid "Wird Gästen gezeigt, die auf der Buchungsseite Englisch wählen."
+msgstr ""
+
+#: admin/views/resource-edit.php:88
+msgid "Grundpreis pro Nacht (€)"
+msgstr ""
+
+#: admin/views/resource-edit.php:97
+msgid "Kinderpreis pro Nacht (€)"
+msgstr ""
+
+#: admin/views/resource-edit.php:99
+msgid "Wird zusätzlich zum Grundpreis je Kind und Nacht berechnet."
+msgstr ""
+
+#: admin/views/resource-edit.php:107
+msgid "Mehrwertsteuersatz Übernachtung (MwSt.)"
+msgstr ""
+
+#: admin/views/resource-edit.php:112
+msgid "Gilt für Grundpreis und Übernachtungen dieser Ressource (Standard: 7 %)."
+msgstr ""
+
+#: admin/views/resource-edit.php:116
+msgid "Anzahl Einheiten"
+msgstr ""
+
+#: admin/views/resource-edit.php:118
+msgid "Gleichartige, parallel buchbare Einheiten (z. B. mehrere Zimmer)."
+msgstr ""
+
+#: admin/views/resource-edit.php:122
+msgid "Einheiten (Anzeigenamen & Farben)"
+msgstr ""
+
+#: admin/views/resource-edit.php:128
+msgid "z. B. DG links"
+msgstr ""
+
+#: admin/views/resource-edit.php:130
+msgid "Farbe:"
+msgstr ""
+
+#: admin/views/resource-edit.php:138
+msgid "Farbvorschau"
+msgstr ""
+
+#: admin/views/resource-edit.php:143
+msgid "Wird automatisch an die Anzahl Einheiten angepasst, sobald gespeichert wird. Die gewählte Farbe färbt die Einheiten-Chips im Dashboard, in der Timeline und in der PWA ein."
+msgstr ""
+
+#: admin/views/resource-edit.php:147
+msgid "Voraussetzungen & Kapazität"
+msgstr ""
+
+#: admin/views/resource-edit.php:148
+msgid "Standard-Voraussetzungen für Aufenthalt und Personenbelegung dieser Unterkunft."
+msgstr ""
+
+#: admin/views/resource-edit.php:154
+msgid "Minimale Anzahl Nächte je Buchung."
+msgstr ""
+
+#: admin/views/resource-edit.php:159
+msgid "Leer lassen für unbegrenzt."
+msgstr ""
+
+#: admin/views/resource-edit.php:165
+msgid "Mindestbelegung (Erwachsene + Kinder)."
+msgstr ""
+
+#: admin/views/resource-edit.php:168
+msgid "Maximale Kapazität (Personen)"
+msgstr ""
+
+#: admin/views/resource-edit.php:170
+msgid "Maximale Gesamtzahl Personen (Erwachsene + Kinder). Leer lassen für unbegrenzt."
+msgstr ""
+
+#: admin/views/resource-edit.php:173
+msgid "Maximale Kapazität (Erwachsene)"
+msgstr ""
+
+#: admin/views/resource-edit.php:175
+msgid "Maximale Anzahl an erwachsenen Gästen (ohne Kinder). Leer lassen für unbegrenzt."
+msgstr ""
+
+#: admin/views/resource-edit.php:179
+msgid "Kalender-Hinweis / Legende"
+msgstr ""
+
+#: admin/views/resource-edit.php:180
+msgid "Optionaler Hinweistext unter dem Kalender (z. B. Farberklärung oder Buchungshinweise). Gilt für Verfügbarkeits- und Buchungskalender. Leer lassen für den automatischen Standardtext passend zur Einheitenanzahl."
+msgstr ""
+
+#. translators: %s: Sprache der Website, z. B. Deutsch oder Spanisch
+#: admin/views/resource-edit.php:186
+#, php-format
+msgid "Hinweistext / Legende (%s)"
+msgstr ""
+
+#: admin/views/resource-edit.php:188
+msgid "Automatisch: je nach Einheitenanzahl (z. B. Grüne Tage sind frei, rote Tage belegt)"
+msgstr ""
+
+#: admin/views/resource-edit.php:189
+msgid "Tipp: Wenn du hier \"none\" eingibst, wird die Legende für diese Ressource komplett ausgeblendet."
+msgstr ""
+
+#: admin/views/resource-edit.php:193
+msgid "Hinweistext / Legende (Englisch, optional)"
+msgstr ""
+
+#: admin/views/resource-edit.php:194
+msgid "e.g. Green days are available, red days are booked."
+msgstr ""
+
+#: admin/views/resource-edit.php:199
+msgid "Bild & Beschreibung"
+msgstr ""
+
+#: admin/views/resource-edit.php:200
+msgid "Optional -- wird Gästen gezeigt, wenn die Reservierungsseite mehrere Ressourcen über das Shortcode-Attribut show_description=\"1\" anzeigt (siehe README.md)."
+msgstr ""
+
+#: admin/views/resource-edit.php:204
+msgid "Bild"
+msgstr ""
+
+#. translators: %s: Name der Website-Sprache, z. B. "Deutsch"
+#: admin/views/resource-edit.php:219
+#, php-format
+msgid "Beschreibung (%s)"
+msgstr ""
+
+#: admin/views/resource-edit.php:237
+msgid "Beschreibung (Englisch, optional)"
+msgstr ""
+
+#: admin/views/resource-edit.php:250
+msgid "Wird Gästen gezeigt, die auf der Buchungsseite Englisch wählen. Leer lassen, um die deutsche Beschreibung zu verwenden."
+msgstr ""
+
+#: admin/views/resources-list.php:24
+msgid "Ressource gespeichert."
+msgstr ""
+
+#: admin/views/resources-list.php:29
+msgid "Noch keine Ressourcen angelegt."
+msgstr ""
+
+#: admin/views/resources-list.php:38
+msgid "Grundpreis:"
+msgstr ""
+
+#. translators: %d: Anzahl Einheiten
+#: admin/views/resources-list.php:42
+#, php-format
+msgid "%d Einheit"
+msgid_plural "%d Einheiten"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/resources-list.php:54
+msgid "Ressource wirklich entfernen? Alle zugehörigen Reservierungen werden dabei unwiderruflich mitgelöscht."
+msgstr ""
+
+#: admin/views/settings.php:25
+msgid "Allgemein"
+msgstr ""
+
+#: admin/views/settings.php:29
+msgid "Formular"
+msgstr ""
+
+#: admin/views/settings.php:41
+msgid "Steuern"
+msgstr ""
+
+#: admin/views/settings.php:48
+msgid "Sicherung"
+msgstr ""
+
+#: admin/views/settings.php:52
+msgid "Shortcodes"
+msgstr ""
+
+#: admin/views/settings.php:60
+msgid "Pro"
+msgstr ""
+
+#: admin/views/settings.php:87
+msgid "Gespeichert."
+msgstr ""
+
+#: admin/views/settings.php:90
+msgid "Neue Vorlage erfolgreich angelegt."
+msgstr ""
+
+#: admin/views/settings.php:98
+msgid "E-Mail-Vorlage wurde gelöscht."
+msgstr ""
+
+#: admin/views/settings.php:100
+msgid "Feld entfernt."
+msgstr ""
+
+#: admin/views/settings.php:108
+msgid "Sicherung erfolgreich eingespielt."
+msgstr ""
+
+#. translators: 1: Mindestanzahl Nächte, 2: Maximalanzahl Nächte, 3: gewählte Nächte
+#: includes/class-ajax.php:74
+#, php-format
+msgid "Nur für %1$d bis %2$d Nächte möglich (Sie haben %3$d Nächte gewählt)."
+msgstr ""
+
+#. translators: 1: Mindestanzahl Nächte, 2: gewählte Nächte
+#: includes/class-ajax.php:77
+#: includes/class-ajax.php:85
+#, php-format
+msgid "Mindestens %1$d Nächte erforderlich (Sie haben %2$d Nächte gewählt)."
+msgstr ""
+
+#. translators: 1: Maximalanzahl Nächte, 2: gewählte Nächte
+#: includes/class-ajax.php:80
+#: includes/class-ajax.php:88
+#, php-format
+msgid "Höchstens %1$d Nächte möglich (Sie haben %2$d Nächte gewählt)."
+msgstr ""
+
+#: includes/class-ajax.php:82
+msgid "Ungültige Nächteanzahl."
+msgstr ""
+
+#. translators: 1: Mindestanzahl Personen, 2: angegebene Personen
+#: includes/class-ajax.php:91
+#, php-format
+msgid "Mindestens %1$d Personen erforderlich (Sie haben %2$d Personen angegeben)."
+msgstr ""
+
+#. translators: 1: Maximalanzahl Personen, 2: angegebene Personen
+#: includes/class-ajax.php:94
+#, php-format
+msgid "Höchstens %1$d Personen möglich (Sie haben %2$d Personen angegeben)."
+msgstr ""
+
+#. translators: %1$d: Mindestvorlaufzeit in Tagen
+#: includes/class-ajax.php:97
+#, php-format
+msgid "Buchung muss mindestens %1$d Tage im Voraus erfolgen."
+msgstr ""
+
+#. translators: %s: Anreisebedingung
+#: includes/class-ajax.php:103
+#, php-format
+msgid "Anreise am gewählten Wochentag oder zur gewählten Uhrzeit nicht möglich (%s)."
+msgstr ""
+
+#. translators: %s: Anreisebedingung
+#: includes/class-ajax.php:105
+#, php-format
+msgid "Anreise am gewählten Wochentag nicht möglich (%s)."
+msgstr ""
+
+#. translators: %s: Abreisebedingung
+#: includes/class-ajax.php:112
+#, php-format
+msgid "Abreise am gewählten Wochentag oder zur gewählten Uhrzeit nicht möglich (%s)."
+msgstr ""
+
+#. translators: %s: Abreisebedingung
+#: includes/class-ajax.php:114
+#, php-format
+msgid "Abreise am gewählten Wochentag nicht möglich (%s)."
+msgstr ""
+
+#: includes/class-ajax.php:123
+msgid "Bitte Anreise und Abreise wählen."
+msgstr ""
+
+#: includes/class-ajax.php:130
+#: includes/class-shortcodes.php:83
+msgid "Die Abreise muss nach der Anreise liegen."
+msgstr ""
+
+#. translators: 1: maximale Erwachsene, 2: gewählte Erwachsene
+#: includes/class-ajax.php:141
+#, php-format
+msgid "Die maximale Anzahl an Erwachsenen für diese Unterkunft beträgt %1$d (%2$d Erwachsene angegeben)."
+msgstr ""
+
+#. translators: 1: maximale Personen, 2: angegebene Personen
+#: includes/class-ajax.php:149
+#, php-format
+msgid "Die maximale Kapazität dieser Unterkunft beträgt %1$d Personen (Sie haben %2$d Personen angegeben)."
+msgstr ""
+
+#. translators: %1$d: Mindestbelegung
+#: includes/class-ajax.php:157
+#, php-format
+msgid "Die Mindestbelegung dieser Unterkunft beträgt %1$d Person(en)."
+msgstr ""
+
+#. translators: 1: Mindestaufenthalt, 2: gewählte Nächte
+#: includes/class-ajax.php:166
+#, php-format
+msgid "Mindestaufenthalt für diese Unterkunft beträgt %1$d Nächte (Sie haben %2$d Nächte gewählt)."
+msgstr ""
+
+#. translators: 1: Maximalaufenthalt, 2: gewählte Nächte
+#: includes/class-ajax.php:174
+#, php-format
+msgid "Maximalaufenthalt für diese Unterkunft beträgt %1$d Nächte (Sie haben %2$d Nächte gewählt)."
+msgstr ""
+
+#: includes/class-ajax.php:198
+msgid "Der gewählte Zeitraum ist nicht mehr verfügbar (bereits belegte Tage enthalten)."
+msgstr ""
+
+#: includes/class-ajax.php:236
+#: includes/class-ajax.php:302
+#: includes/class-ajax.php:595
+msgid "Ressource nicht gefunden."
+msgstr ""
+
+#: includes/class-ajax.php:306
+msgid "Bitte Name und eine gültige E-Mail-Adresse angeben."
+msgstr ""
+
+#: includes/class-ajax.php:329
+msgid "Der gewählte Zeitraum ist nicht mehr verfügbar."
+msgstr ""
+
+#. translators: %s: Nachricht des Gastes
+#: includes/class-ajax.php:346
+#, php-format
+msgid "Gast: %s"
+msgstr ""
+
+#: includes/class-ajax.php:418
+#: includes/class-ajax.php:481
+#: includes/class-ajax.php:511
+#: includes/class-ajax.php:531
+#: includes/class-ajax.php:629
+#: includes/class-ajax.php:669
+#: includes/class-ajax.php:683
+msgid "Keine Berechtigung."
+msgstr ""
+
+#: includes/class-ajax.php:447
+msgid "Ungültiger Status."
+msgstr ""
+
+#: includes/class-ajax.php:489
+msgid "Bitte gib einen Namen für die Vorlage an."
+msgstr ""
+
+#: includes/class-ajax.php:494
+msgid "Vorlage konnte nicht erstellt werden."
+msgstr ""
+
+#: includes/class-ajax.php:502
+msgid "Vorlage erfolgreich angelegt."
+msgstr ""
+
+#: includes/class-ajax.php:516
+msgid "Ungültige Vorlagen-ID."
+msgstr ""
+
+#: includes/class-ajax.php:521
+msgid "Vorlage konnte nicht gelöscht werden."
+msgstr ""
+
+#: includes/class-ajax.php:524
+msgid "Vorlage gelöscht."
+msgstr ""
+
+#: includes/class-ajax.php:540
+msgid "Reservierung nicht gefunden."
+msgstr ""
+
+#: includes/class-ajax.php:688
+msgid "Ungültige Reservierungs-ID."
+msgstr ""
+
+#. translators: %s: Name des Pflichtfelds
+#: includes/class-custom-field.php:151
+#, php-format
+msgid "„%s“ ist ein Pflichtfeld."
+msgstr ""
+
+#: includes/class-email.php:63
+msgid "E-Mail an Gast nach neuer Reservierung"
+msgstr ""
+
+#: includes/class-email.php:66
+msgid "Wird automatisch an den Gast gesendet, sobald eine Buchungsanfrage eingeht."
+msgstr ""
+
+#: includes/class-email.php:72
+msgid "E-Mail an Admin nach neuer Reservierung"
+msgstr ""
+
+#: includes/class-email.php:74
+msgid "Admin"
+msgstr ""
+
+#: includes/class-email.php:75
+msgid "Informiert den Administrator per E-Mail über eine neue Buchungsanfrage."
+msgstr ""
+
+#: includes/class-email.php:81
+msgid "E-Mail an Gast nach Bestätigung (Annehmen)"
+msgstr ""
+
+#: includes/class-email.php:84
+msgid "Wird an den Gast gesendet, wenn der Status der Buchung auf \"Angenommen\" gesetzt wird."
+msgstr ""
+
+#: includes/class-email.php:90
+msgid "E-Mail an Gast nach Ablehnung"
+msgstr ""
+
+#: includes/class-email.php:93
+msgid "Wird an den Gast gesendet, wenn die Buchung abgelehnt wird."
+msgstr ""
+
+#: includes/class-email.php:99
+msgid "E-Mail an Gast nach Bearbeitung durch Admin"
+msgstr ""
+
+#: includes/class-email.php:102
+msgid "Wird an den Gast gesendet, wenn Buchungsdetails (Termin, Personen etc.) geändert wurden."
+msgstr ""
+
+#: includes/class-email.php:108
+msgid "E-Mail an Gast aus dem Dashboard (manuell)"
+msgstr ""
+
+#: includes/class-email.php:111
+msgid "Vorlage für individuelle Nachrichten, die der Admin aus dem Reservierungs-Cockpit an den Gast sendet."
+msgstr ""
+
+#: includes/class-email.php:117
+msgid "E-Mail an Gast: Zahlungsbestätigung"
+msgstr ""
+
+#: includes/class-email.php:120
+msgid "Wird optional gesendet, wenn im Reservierungs-Cockpit eine Zahlung (Anzahlung/Restzahlung) erfasst wird."
+msgstr ""
+
+#: includes/class-email.php:165
+msgid "Bestätigung (Annehmen)"
+msgstr ""
+
+#: includes/class-email.php:170
+msgid "Ablehnung"
+msgstr ""
+
+#: includes/class-email.php:175
+msgid "Bearbeitung durch Admin"
+msgstr ""
+
+#: includes/class-email.php:180
+msgid "Freie Nachricht aus dem Dashboard"
+msgstr ""
+
+#: includes/class-email.php:185
+msgid "Zahlungsbestätigung"
+msgstr ""
+
+#: includes/class-email.php:190
+msgid "Allgemein (für alle Aktionen verfügbar)"
+msgstr ""
+
+#. translators: %s: Name der Kategorie
+#: includes/class-email.php:260
+#, php-format
+msgid "Alternative Vorlage für: %s"
+msgstr ""
+
+#: includes/class-email.php:440
+msgid "Hinweis: Diese Vorlage ist eine englische Standardfassung. Bitte übersetze alle Vorlagen in die Sprache deiner Website, bevor du sie an Gäste sendest."
+msgstr ""
+
+#: includes/class-email.php:615
+msgid "Reservierung"
+msgstr ""
+
+#: includes/class-email.php:617
+msgid "Buchungsnummer (ID)"
+msgstr ""
+
+#: includes/class-email.php:618
+msgid "Anreisedatum"
+msgstr ""
+
+#: includes/class-email.php:619
+msgid "Abreisedatum"
+msgstr ""
+
+#: includes/class-email.php:620
+msgid "Erwachsene (nur Zahl)"
+msgstr ""
+
+#: includes/class-email.php:621
+msgid "Erwachsene inkl. Text (z. B. \"1 Erwachsener\" / \"2 Erwachsene\")"
+msgstr ""
+
+#: includes/class-email.php:622
+msgid "Kinder (nur Zahl)"
+msgstr ""
+
+#: includes/class-email.php:623
+msgid "Kinder inkl. Text (z. B. \"1 Kind\" / \"2 Kinder\")"
+msgstr ""
+
+#: includes/class-email.php:624
+msgid "Personen gesamt"
+msgstr ""
+
+#: includes/class-email.php:627
+msgid "Unterkunft / Wohnung"
+msgstr ""
+
+#: includes/class-email.php:628
+msgid "Zugeordnete Einheit"
+msgstr ""
+
+#: includes/class-email.php:629
+msgid "Admin-Link zur Buchung"
+msgstr ""
+
+#: includes/class-email.php:633
+msgid "Gast & Adresse"
+msgstr ""
+
+#: includes/class-email.php:636
+msgid "Vorname des Gasts (erstes Wort)"
+msgstr ""
+
+#: includes/class-email.php:637
+msgid "Nachname des Gasts"
+msgstr ""
+
+#: includes/class-email.php:643
+msgid "Nachricht des Gasts"
+msgstr ""
+
+#: includes/class-email.php:647
+msgid "Preise & Zahlung"
+msgstr ""
+
+#: includes/class-email.php:650
+msgid "Bereits bezahlt"
+msgstr ""
+
+#: includes/class-email.php:651
+msgid "Offener Restbetrag"
+msgstr ""
+
+#: includes/class-email.php:652
+msgid "Fälligkeitsdatum der Zahlung"
+msgstr ""
+
+#: includes/class-email.php:653
+msgid "Fälligkeitsdatum der Restzahlung (vor Anreise)"
+msgstr ""
+
+#: includes/class-email.php:657
+msgid "System & Sonstiges"
+msgstr ""
+
+#: includes/class-email.php:659
+msgid "Admin-Nachricht (Freitext)"
+msgstr ""
+
+#: includes/class-email.php:660
+msgid "Website-Name"
+msgstr ""
+
+#: includes/class-email.php:661
+msgid "Aktuelles Datum"
+msgstr ""
+
+#: includes/class-email.php:662
+msgid "Alle Zusatzfelder"
+msgstr ""
+
+#. translators: %s: Name des Feldes
+#: includes/class-email.php:675
+#, php-format
+msgid "%s (nur Text wenn gewählt, sonst leer)"
+msgstr ""
+
+#: includes/class-email.php:695
+msgid "Reservierungsdetails (HTML-Block)"
+msgstr ""
+
+#: includes/class-email.php:699
+msgid "Gast-Adresse (HTML-Block)"
+msgstr ""
+
+#: includes/class-email.php:703
+msgid "Zahlungsübersicht (HTML-Block)"
+msgstr ""
+
+#: includes/class-email.php:707
+msgid "Grußformel & Kontakt"
+msgstr ""
+
+#: includes/class-email.php:735
+msgid "Deutsch"
+msgstr ""
+
+#: includes/class-email.php:736
+msgid "Italienisch"
+msgstr ""
+
+#: includes/class-email.php:737
+msgid "Französisch"
+msgstr ""
+
+#: includes/class-email.php:738
+msgid "Spanisch"
+msgstr ""
+
+#: includes/class-email.php:739
+msgid "Niederländisch"
+msgstr ""
+
+#: includes/class-email.php:740
+msgid "Polnisch"
+msgstr ""
+
+#: includes/class-email.php:741
+msgid "Englisch"
+msgstr ""
+
+#: includes/class-email.php:742
+msgid "Japanisch"
+msgstr ""
+
+#: includes/class-email.php:743
+msgid "Portugiesisch"
+msgstr ""
+
+#: includes/class-email.php:862
+#: includes/class-email.php:1253
+#: includes/class-form-template.php:696
+msgid "Deutschland"
+msgstr ""
+
+#: includes/class-email.php:863
+#: includes/class-email.php:1254
+#: includes/class-form-template.php:697
+msgid "Österreich"
+msgstr ""
+
+#: includes/class-email.php:864
+#: includes/class-email.php:1255
+#: includes/class-form-template.php:698
+msgid "Schweiz"
+msgstr ""
+
+#: includes/class-email.php:865
+msgid "Liechtenstein"
+msgstr ""
+
+#: includes/class-email.php:866
+#: includes/class-form-template.php:704
+msgid "Luxemburg"
+msgstr ""
+
+#: includes/class-email.php:867
+#: includes/class-email.php:1256
+#: includes/class-form-template.php:699
+msgid "Niederlande"
+msgstr ""
+
+#: includes/class-email.php:868
+#: includes/class-email.php:1257
+#: includes/class-form-template.php:703
+msgid "Belgien"
+msgstr ""
+
+#: includes/class-email.php:869
+#: includes/class-email.php:1258
+#: includes/class-form-template.php:701
+msgid "Frankreich"
+msgstr ""
+
+#: includes/class-email.php:870
+msgid "Monaco"
+msgstr ""
+
+#: includes/class-email.php:873
+#: includes/class-email.php:1259
+#: includes/class-form-template.php:700
+msgid "Italien"
+msgstr ""
+
+#: includes/class-email.php:874
+msgid "Spanien"
+msgstr ""
+
+#: includes/class-email.php:875
+msgid "Portugal"
+msgstr ""
+
+#: includes/class-email.php:876
+msgid "Andorra"
+msgstr ""
+
+#: includes/class-email.php:877
+msgid "San Marino"
+msgstr ""
+
+#: includes/class-email.php:878
+msgid "Vatikanstadt"
+msgstr ""
+
+#: includes/class-email.php:879
+msgid "Griechenland"
+msgstr ""
+
+#: includes/class-email.php:880
+msgid "Zypern"
+msgstr ""
+
+#: includes/class-email.php:881
+msgid "Malta"
+msgstr ""
+
+#: includes/class-email.php:884
+#: includes/class-form-template.php:705
+msgid "Dänemark"
+msgstr ""
+
+#: includes/class-email.php:885
+msgid "Schweden"
+msgstr ""
+
+#: includes/class-email.php:886
+msgid "Norwegen"
+msgstr ""
+
+#: includes/class-email.php:887
+msgid "Finnland"
+msgstr ""
+
+#: includes/class-email.php:888
+msgid "Island"
+msgstr ""
+
+#: includes/class-email.php:891
+#: includes/class-email.php:892
+#: includes/class-email.php:1260
+#: includes/class-form-template.php:702
+msgid "Großbritannien"
+msgstr ""
+
+#: includes/class-email.php:893
+msgid "Irland"
+msgstr ""
+
+#: includes/class-email.php:894
+msgid "Polen"
+msgstr ""
+
+#: includes/class-email.php:895
+msgid "Tschechien"
+msgstr ""
+
+#: includes/class-email.php:896
+msgid "Slowakei"
+msgstr ""
+
+#: includes/class-email.php:897
+msgid "Ungarn"
+msgstr ""
+
+#: includes/class-email.php:898
+msgid "Slowenien"
+msgstr ""
+
+#: includes/class-email.php:899
+msgid "Kroatien"
+msgstr ""
+
+#: includes/class-email.php:900
+msgid "Bosnien & Herzegowina"
+msgstr ""
+
+#: includes/class-email.php:901
+msgid "Serbien"
+msgstr ""
+
+#: includes/class-email.php:902
+msgid "Montenegro"
+msgstr ""
+
+#: includes/class-email.php:903
+msgid "Nordmazedonien"
+msgstr ""
+
+#: includes/class-email.php:904
+msgid "Albanien"
+msgstr ""
+
+#: includes/class-email.php:905
+msgid "Bulgarien"
+msgstr ""
+
+#: includes/class-email.php:906
+msgid "Rumänien"
+msgstr ""
+
+#: includes/class-email.php:907
+msgid "Moldawien"
+msgstr ""
+
+#: includes/class-email.php:908
+msgid "Ukraine"
+msgstr ""
+
+#: includes/class-email.php:909
+msgid "Estland"
+msgstr ""
+
+#: includes/class-email.php:910
+msgid "Lettland"
+msgstr ""
+
+#: includes/class-email.php:911
+msgid "Litauen"
+msgstr ""
+
+#: includes/class-email.php:912
+msgid "Belarus"
+msgstr ""
+
+#: includes/class-email.php:913
+msgid "Russland"
+msgstr ""
+
+#: includes/class-email.php:914
+msgid "Kosovo"
+msgstr ""
+
+#: includes/class-email.php:915
+msgid "Türkei"
+msgstr ""
+
+#: includes/class-email.php:918
+msgid "Vereinigte Staaten (USA)"
+msgstr ""
+
+#: includes/class-email.php:919
+msgid "Kanada"
+msgstr ""
+
+#: includes/class-email.php:920
+msgid "Mexiko"
+msgstr ""
+
+#: includes/class-email.php:921
+msgid "Brasilien"
+msgstr ""
+
+#: includes/class-email.php:922
+msgid "Argentinien"
+msgstr ""
+
+#: includes/class-email.php:923
+msgid "Chile"
+msgstr ""
+
+#: includes/class-email.php:924
+msgid "Kolumbien"
+msgstr ""
+
+#: includes/class-email.php:925
+msgid "Peru"
+msgstr ""
+
+#: includes/class-email.php:926
+msgid "Uruguay"
+msgstr ""
+
+#: includes/class-email.php:927
+msgid "Costa Rica"
+msgstr ""
+
+#: includes/class-email.php:930
+msgid "Australien"
+msgstr ""
+
+#: includes/class-email.php:931
+msgid "Neuseeland"
+msgstr ""
+
+#: includes/class-email.php:932
+msgid "Japan"
+msgstr ""
+
+#: includes/class-email.php:933
+msgid "China"
+msgstr ""
+
+#: includes/class-email.php:934
+msgid "Südkorea"
+msgstr ""
+
+#: includes/class-email.php:935
+msgid "Indien"
+msgstr ""
+
+#: includes/class-email.php:936
+msgid "Singapur"
+msgstr ""
+
+#: includes/class-email.php:937
+msgid "Thailand"
+msgstr ""
+
+#: includes/class-email.php:938
+msgid "Vietnam"
+msgstr ""
+
+#: includes/class-email.php:939
+msgid "Indonesien"
+msgstr ""
+
+#: includes/class-email.php:940
+msgid "Malaysia"
+msgstr ""
+
+#: includes/class-email.php:941
+msgid "Philippinen"
+msgstr ""
+
+#: includes/class-email.php:942
+msgid "Taiwan"
+msgstr ""
+
+#: includes/class-email.php:943
+msgid "Hongkong"
+msgstr ""
+
+#: includes/class-email.php:944
+msgid "Israel"
+msgstr ""
+
+#: includes/class-email.php:945
+msgid "Ver. Arabische Emirate"
+msgstr ""
+
+#: includes/class-email.php:946
+msgid "Saudi-Arabien"
+msgstr ""
+
+#: includes/class-email.php:949
+msgid "Südafrika"
+msgstr ""
+
+#: includes/class-email.php:950
+msgid "Ägypten"
+msgstr ""
+
+#: includes/class-email.php:951
+msgid "Marokko"
+msgstr ""
+
+#: includes/class-email.php:952
+msgid "Tunesien"
+msgstr ""
+
+#: includes/class-email.php:953
+msgid "Namibia"
+msgstr ""
+
+#: includes/class-email.php:954
+msgid "Kenia"
+msgstr ""
+
+#: includes/class-email.php:955
+msgid "Mauritius"
+msgstr ""
+
+#: includes/class-email.php:956
+msgid "Seychellen"
+msgstr ""
+
+#. translators: Datumsformat fuer Gaeste-E-Mails, PHP-date()-Syntax (z. B. d.m.Y oder m/d/Y).
+#: includes/class-email.php:1164
+msgctxt "Datumsformat in E-Mails"
+msgid "d.m.Y"
+msgstr ""
+
+#: includes/class-email.php:1261
+msgid "USA"
+msgstr ""
+
+#: includes/class-email.php:1453
+msgid "Nein"
+msgstr ""
+
+#: includes/class-email.php:1547
+msgid "Der Betreff darf nicht leer sein."
+msgstr ""
+
+#: includes/class-email.php:1551
+msgid "Der E-Mail-Inhalt darf nicht leer sein."
+msgstr ""
+
+#. translators: 1: Tag name, 2: Open count, 3: Close count
+#: includes/class-email.php:1565
+#, php-format
+msgid "Ungleiche Anzahl an <%1$s>-Tags: %2$d geöffnet, %3$d geschlossen."
+msgstr ""
+
+#: includes/class-email.php:1654
+msgid "Wir freuen uns auf Ihre Anreise! Bei Rückfragen rufen Sie uns gerne an."
+msgstr ""
+
+#: includes/class-form-template.php:210
+msgid "Datums- & Zeitfelder"
+msgstr ""
+
+#: includes/class-form-template.php:216
+msgid "Kalenderauswahl für Anreisetag inkl. Display- & Hidden-Input."
+msgstr ""
+
+#: includes/class-form-template.php:219
+msgid "Bestimmt die Nächtezahl und den Basispreis"
+msgstr ""
+
+#: includes/class-form-template.php:225
+msgid "Kalenderauswahl für Abreisetag inkl. Display- & Hidden-Input."
+msgstr ""
+
+#: includes/class-form-template.php:228
+msgid "Bestimmt die Nächtezahl und Mindestaufenthalt"
+msgstr ""
+
+#: includes/class-form-template.php:233
+#: includes/class-form-template.php:618
+msgid "Ankunftszeit"
+msgstr ""
+
+#: includes/class-form-template.php:234
+#: includes/class-form-template.php:243
+msgid "Uhrzeit-Eingabefeld (Standardzeit aus Einstellungen)."
+msgstr ""
+
+#: includes/class-form-template.php:237
+#: includes/class-form-template.php:246
+msgid "Keine Auswirkung auf Preis oder Nächtezählung"
+msgstr ""
+
+#: includes/class-form-template.php:242
+#: includes/class-form-template.php:622
+msgid "Abreisezeit"
+msgstr ""
+
+#: includes/class-form-template.php:251
+msgid "Personen & Belegung"
+msgstr ""
+
+#: includes/class-form-template.php:257
+msgid "Auswahlfeld 1 bis 10 Erwachsene."
+msgstr ""
+
+#: includes/class-form-template.php:260
+msgid "Löst Preisregeln pro Person / Zusatzperson aus"
+msgstr ""
+
+#: includes/class-form-template.php:266
+msgid "Auswahlfeld 0 bis 6 Kinder."
+msgstr ""
+
+#: includes/class-form-template.php:269
+msgid "Berechnet Kinderpreise der Ressource"
+msgstr ""
+
+#: includes/class-form-template.php:274
+msgid "Persönliche Gastdaten"
+msgstr ""
+
+#: includes/class-form-template.php:280
+msgid "Vollständiger Name des Hauptgasts."
+msgstr ""
+
+#: includes/class-form-template.php:289
+msgid "E-Mail-Adresse für Buchungsbestätigung."
+msgstr ""
+
+#: includes/class-form-template.php:298
+msgid "Anschrift des Gasts für Meldewesen/Rechnung."
+msgstr ""
+
+#: includes/class-form-template.php:307
+msgid "PLZ des Wohnorts."
+msgstr ""
+
+#: includes/class-form-template.php:316
+msgid "Wohnort des Gasts."
+msgstr ""
+
+#: includes/class-form-template.php:325
+msgid "Länderauswahl (Deutschland, Österreich, Schweiz usw.)."
+msgstr ""
+
+#: includes/class-form-template.php:333
+#: includes/class-form-template.php:712
+msgid "Nachricht / Anmerkungen"
+msgstr ""
+
+#: includes/class-form-template.php:334
+msgid "Mehrzeiliges Textfeld für Notizen und Ankunftszeiten."
+msgstr ""
+
+#: includes/class-form-template.php:347
+msgid "Alle benutzerdefinierten Felder"
+msgstr ""
+
+#: includes/class-form-template.php:348
+msgid "Fügt automatisch alle aktiven benutzerdefinierten Felder ein."
+msgstr ""
+
+#: includes/class-form-template.php:351
+msgid "Rechnet konfigurierte Aufschläge der Merkmale ein"
+msgstr ""
+
+#: includes/class-form-template.php:356
+msgid "Layout & Spezialelemente"
+msgstr ""
+
+#: includes/class-form-template.php:361
+msgid "Live-Preis Anzeige"
+msgstr ""
+
+#: includes/class-form-template.php:362
+msgid "Sticky Kopfzeile mit Gesamtpreis, Nächtezahl und aufgeschlüsselter Preisliste (Grundpreis, Kurtaxe, Zuschläge, Rabatte ...). Mit details=\"0\" erscheint statt der Liste ein \"Details\"-Link, der dieselbe Aufschlüsselung in einem Overlay zeigt."
+msgstr ""
+
+#: includes/class-form-template.php:365
+msgid "Zeigt die Live-Berechnung inkl. Einzelposten an"
+msgstr ""
+
+#: includes/class-form-template.php:370
+msgid "Absende-Button"
+msgstr ""
+
+#: includes/class-form-template.php:371
+msgid "Primary Button zum verbindlichen Absenden der Anfrage."
+msgstr ""
+
+#: includes/class-form-template.php:379
+msgid "Abschnittsüberschrift"
+msgstr ""
+
+#: includes/class-form-template.php:380
+msgid "Horizontale Trennlinie mit Abschnittstitel."
+msgstr ""
+
+#: includes/class-form-template.php:383
+msgid "Strukturiert das Formular visuell"
+msgstr ""
+
+#: includes/class-form-template.php:388
+msgid "2-Spalten Zeile"
+msgstr ""
+
+#: includes/class-form-template.php:389
+msgid "Grid-Container für 2 nebeneinanderliegende Spalten."
+msgstr ""
+
+#: includes/class-form-template.php:392
+#: includes/class-form-template.php:401
+msgid "Layout-Element"
+msgstr ""
+
+#: includes/class-form-template.php:397
+msgid "Spalte"
+msgstr ""
+
+#: includes/class-form-template.php:398
+msgid "Einzelne Spalte (Standard 50% Breite, oder span=\"2\" für volle Breite)."
+msgstr ""
+
+#. translators: %s: Formatierter Aufschlagbetrag
+#: includes/class-form-template.php:413
+#, php-format
+msgid "+%s Aufschlag je Buchung"
+msgstr ""
+
+#: includes/class-form-template.php:416
+msgid "Kein Preisaufschlag"
+msgstr ""
+
+#. translators: 1: Feldname, 2: Feldtyp
+#: includes/class-form-template.php:423
+#, php-format
+msgid "Feld \"%1$s\" (Typ: %2$s)."
+msgstr ""
+
+#: includes/class-form-template.php:475
+msgid "Erwachsenen-Auswahl ([adults]) fehlt im Formular."
+msgstr ""
+
+#. translators: 1: Anzahl geöffneter Zeilen, 2: Anzahl geschlossener Zeilen
+#: includes/class-form-template.php:483
+#, php-format
+msgid "Ungleiche Anzahl von [row] (%1$d) und [/row] (%2$d)."
+msgstr ""
+
+#. translators: 1: Anzahl geöffneter Spalten, 2: Anzahl geschlossener Spalten
+#: includes/class-form-template.php:490
+#, php-format
+msgid "Ungleiche Anzahl von [col] (%1$d) und [/col] (%2$d)."
+msgstr ""
+
+#. translators: 1: Anzahl geöffneter divs, 2: Anzahl geschlossener divs
+#: includes/class-form-template.php:497
+#, php-format
+msgid "Mögliches ungeschlossenes HTML-div: %1$d geöffnet, %2$d geschlossen."
+msgstr ""
+
+#: includes/class-form-template.php:565
+msgid "Details"
+msgstr ""
+
+#: includes/class-form-template.php:592
+#: includes/class-form-template.php:606
+msgid "TT.MM.JJJJ oder im Kalender wählen"
+msgstr ""
+
+#: includes/class-form-template.php:595
+msgid "Anreise einen Tag später"
+msgstr ""
+
+#: includes/class-form-template.php:596
+msgid "Anreise einen Tag früher"
+msgstr ""
+
+#: includes/class-form-template.php:609
+msgid "Abreise einen Tag später"
+msgstr ""
+
+#: includes/class-form-template.php:610
+msgid "Abreise einen Tag früher"
+msgstr ""
+
+#: includes/class-form-template.php:686
+msgid "Stadt"
+msgstr ""
+
+#: includes/class-form-template.php:694
+msgid "z. B. DE"
+msgstr ""
+
+#: includes/class-form-template.php:714
+msgid "Was wir sonst noch wissen dürfen oder sollen (z. B. grobe Ankunftszeit)"
+msgstr ""
+
+#: includes/class-form-template.php:742
+msgid "Persönliche Informationen"
+msgstr ""
+
+#: includes/class-form-template.php:744
+msgid "Deine Buchungsdaten"
+msgstr ""
+
+#: includes/class-form-template.php:746
+msgid "Preisübersicht"
+msgstr ""
+
+#: includes/class-form-template.php:758
+#: includes/class-form-template.php:761
+#: includes/class-form-template.php:793
+msgid "Jetzt anfragen"
+msgstr ""
+
+#: includes/class-form-template.php:764
+#: includes/class-form-template.php:792
+msgid "Pflichtfelder"
+msgstr ""
+
+#: includes/class-form-template.php:844
+msgid "Vielen Dank für deine Buchung. Du bekommst sofort eine E-Mail mit den Reservierungsdetails und anschließend eine Bestätigung."
+msgstr ""
+
+#: includes/class-form-template.php:845
+msgid "Noch eine Buchung"
+msgstr ""
+
+#. translators: 1: Name der Preisregel, 2: Anzahl Nächte (z. B. '2 Nächte'), 3: Preis pro Nacht
+#: includes/class-rate-calculator.php:127
+#, php-format
+msgid "%1$s (%2$s à %3$s)"
+msgstr ""
+
+#. translators: 1: Anzahl Nächte (z. B. '2 Nächte'), 2: Preis pro Nacht
+#: includes/class-rate-calculator.php:130
+#, php-format
+msgid "Grundpreis (%1$s à %2$s)"
+msgstr ""
+
+#. translators: %s: Name der Preisregel
+#: includes/class-rate-calculator.php:136
+#, php-format
+msgid "Grundpreis (%s)"
+msgstr ""
+
+#: includes/class-rate-calculator.php:138
+msgid "Grundpreis"
+msgstr ""
+
+#: includes/class-rate-calculator.php:156
+msgid "Kinderpreis"
+msgstr ""
+
+#. translators: 1: Name der Preisregel, 2: Anzahl Nächte (z. B. '2 Nächte')
+#: includes/class-rate-calculator.php:221
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: %d: Mindestanzahl vorheriger Buchungen
+#: includes/class-rate-rule.php:464
+#, php-format
+msgid "ab %d vorherigen Buchungen (gleiche E-Mail)"
+msgstr ""
+
+#: includes/class-rate-rule.php:466
+msgid "bei wiederholter Buchung (gleiche E-Mail)"
+msgstr ""
+
+#. translators: %d: Exakte Nächteanzahl
+#: includes/class-rate-rule.php:476
+#, php-format
+msgid "bei genau %d Nächten"
+msgstr ""
+
+#. translators: 1: Mindestanzahl Nächte, 2: Maximalanzahl Nächte
+#: includes/class-rate-rule.php:479
+#, php-format
+msgid "bei %1$d bis %2$d Nächten"
+msgstr ""
+
+#. translators: %d: Mindestanzahl Nächte
+#: includes/class-rate-rule.php:483
+#, php-format
+msgid "ab %d Nächten"
+msgstr ""
+
+#. translators: %d: Maximalanzahl Nächte
+#: includes/class-rate-rule.php:486
+#, php-format
+msgid "bis zu %d Nächten"
+msgstr ""
+
+#. translators: %d: Mindestanzahl Nächte
+#: includes/class-rate-rule.php:491
+#, php-format
+msgid "wenn der Gast %d Nächte oder länger bleibt"
+msgstr ""
+
+#. translators: %d: Maximalanzahl Nächte
+#: includes/class-rate-rule.php:495
+#, php-format
+msgid "wenn der Gast höchstens %d Nächte bleibt"
+msgstr ""
+
+#. translators: %d: Mindestanzahl Erwachsene
+#: includes/class-rate-rule.php:499
+#, php-format
+msgid "ab %d Erwachsenen"
+msgstr ""
+
+#. translators: %d: Maximalanzahl Erwachsene
+#: includes/class-rate-rule.php:503
+#, php-format
+msgid "bis zu %d Erwachsenen"
+msgstr ""
+
+#. translators: %d: Vorlaufzeit in Tagen
+#: includes/class-rate-rule.php:507
+#, php-format
+msgid "wenn die Buchung %d Tage oder mehr vor der Anreise erfolgt"
+msgstr ""
+
+#: includes/class-rate-rule.php:522
+msgid "Anreise nur"
+msgstr ""
+
+#: includes/class-rate-rule.php:523
+msgid "Abreise nur"
+msgstr ""
+
+#. translators: 1: Anreise/Abreise nur, 2: Wochentage, 3: Startzeit, 4: Endzeit
+#: includes/class-rate-rule.php:527
+#, php-format
+msgid "%1$s %2$s, %3$s–%4$s Uhr"
+msgstr ""
+
+#. translators: 1: Anreise/Abreise nur, 2: Wochentage
+#: includes/class-rate-rule.php:530
+#, php-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#. translators: 1: Startdatum, 2: Enddatum
+#: includes/class-rate-rule.php:541
+#, php-format
+msgid "%1$s bis %2$s"
+msgstr ""
+
+#. translators: %s: Startdatum
+#: includes/class-rate-rule.php:544
+#, php-format
+msgid "ab %s"
+msgstr ""
+
+#. translators: %s: Enddatum
+#: includes/class-rate-rule.php:547
+#, php-format
+msgid "bis %s"
+msgstr ""
+
+#: includes/class-rate-rule.php:550
+msgid "immer"
+msgstr ""
+
+#: includes/class-rate-rule.php:559
+msgid "Jan"
+msgstr ""
+
+#: includes/class-rate-rule.php:559
+msgid "Feb"
+msgstr ""
+
+#: includes/class-rate-rule.php:559
+msgid "Mär"
+msgstr ""
+
+#: includes/class-rate-rule.php:560
+msgid "Apr"
+msgstr ""
+
+#: includes/class-rate-rule.php:560
+msgid "Jun"
+msgstr ""
+
+#: includes/class-rate-rule.php:561
+msgid "Jul"
+msgstr ""
+
+#: includes/class-rate-rule.php:561
+msgid "Aug"
+msgstr ""
+
+#: includes/class-rate-rule.php:561
+msgid "Sep"
+msgstr ""
+
+#: includes/class-rate-rule.php:562
+msgid "Okt"
+msgstr ""
+
+#: includes/class-rate-rule.php:562
+msgid "Nov"
+msgstr ""
+
+#: includes/class-rate-rule.php:562
+msgid "Dez"
+msgstr ""
+
+#. translators: 1: Start (TT.MM.), 2: Ende (TT.MM.)
+#: includes/class-rate-rule.php:589
+#, php-format
+msgid "jährlich %1$s–%2$s"
+msgstr ""
+
+#. translators: %s: Zeitplan-Details (Monate/Wochentage/Datumsbereich)
+#: includes/class-rate-rule.php:592
+#, php-format
+msgid "nach Zeitplan: %s"
+msgstr ""
+
+#: includes/class-reservation-export.php:41
+msgid "Keine Aufenthalte zum Exportieren gefunden."
+msgstr ""
+
+#: includes/class-reservation-export.php:49
+msgid "sodastma-reservierungen"
+msgstr ""
+
+#: includes/class-reservation-export.php:380
+msgid "ID"
+msgstr ""
+
+#: includes/class-reservation-export.php:387
+msgid "Nächte"
+msgstr ""
+
+#: includes/class-reservation-export.php:388
+msgid "Gebucht am"
+msgstr ""
+
+#: includes/class-reservation-export.php:391
+msgid "Unterkunft"
+msgstr ""
+
+#: includes/class-reservation-export.php:394
+msgid "Bezahlt"
+msgstr ""
+
+#: includes/class-reservation-export.php:395
+msgid "Steuer"
+msgstr ""
+
+#: includes/class-reservation-export.php:398
+msgid "Durchlaufender Posten"
+msgstr ""
+
+#: includes/class-reservation-export.php:402
+msgid "PLZ"
+msgstr ""
+
+#: includes/class-reservation-export.php:403
+msgid "Informationen"
+msgstr ""
+
+#: includes/class-reservation-export.php:775
+msgid "Die Datei ist leer oder konnte nicht gelesen werden."
+msgstr ""
+
+#. translators: %d: Zeilennummer des ersten JSON-Syntaxfehlers
+#: includes/class-reservation-export.php:799
+#, php-format
+msgid "Die Datei enthält kein gültiges JSON (Fehler in Zeile %d)."
+msgstr ""
+
+#: includes/class-reservation-export.php:803
+msgid "Die Datei enthält kein gültiges JSON."
+msgstr ""
+
+#: includes/class-reservation-export.php:1018
+msgid "Keine Aufenthalts-Einträge in der JSON-Datei gefunden."
+msgstr ""
+
+#: includes/class-reservation-export.php:1336
+msgid "Die CSV-Datei enthält keine Datenzeilen."
+msgstr ""
+
+#: includes/class-reservation-export.php:1356
+msgid "Ungültiges CSV-Format: Spalte \"ID\" nicht gefunden."
+msgstr ""
+
+#. translators: 1: Prozent bezahlt, 2: Offener Betrag
+#: includes/class-reservation.php:1306
+#, php-format
+msgid "%1$d %% - %2$s offen"
+msgstr ""
+
+#: includes/class-resource.php:33
+msgid "Standard (Beige)"
+msgstr ""
+
+#: includes/class-resource.php:39
+msgid "Blau"
+msgstr ""
+
+#: includes/class-resource.php:45
+msgid "Grün"
+msgstr ""
+
+#: includes/class-resource.php:51
+msgid "Rot"
+msgstr ""
+
+#: includes/class-resource.php:57
+msgid "Weiß"
+msgstr ""
+
+#: includes/class-resource.php:63
+msgid "Schwarz"
+msgstr ""
+
+#: includes/class-resource.php:69
+msgid "Grau"
+msgstr ""
+
+#: includes/class-resource.php:75
+msgid "Violett"
+msgstr ""
+
+#: includes/class-resource.php:81
+msgid "Cyan"
+msgstr ""
+
+#: includes/class-settings-backup.php:423
+msgid "Die Datei enthält kein gültiges JSON-Objekt."
+msgstr ""
+
+#: includes/class-settings-backup.php:426
+msgid "Diese Datei ist keine SSM-Einstellungssicherung."
+msgstr ""
+
+#: includes/class-settings-backup.php:429
+msgid "Diese Sicherung wurde mit einer neueren Plugin-Version erstellt und kann nicht eingespielt werden."
+msgstr ""
+
+#: includes/class-settings-backup.php:433
+msgid "Die Sicherung ist unvollständig oder beschädigt."
+msgstr ""
+
+#: includes/class-shortcodes.php:58
+msgid "Da ist etwas schiefgelaufen."
+msgstr ""
+
+#: includes/class-shortcodes.php:59
+msgid "Bitte das Datum im Format TT.MM.JJJJ eingeben."
+msgstr ""
+
+#: includes/class-shortcodes.php:60
+msgid "Gesamt"
+msgstr ""
+
+#: includes/class-shortcodes.php:61
+msgid "Die Zahlung wurde abgebrochen. Deine Reservierung wurde noch nicht abgeschlossen -- du kannst es gerne erneut versuchen."
+msgstr ""
+
+#: includes/class-shortcodes.php:79
+msgid "Dieser Tag ist belegt."
+msgstr ""
+
+#: includes/class-shortcodes.php:80
+msgid "Im gewählten Zeitraum ist mindestens ein Tag nicht verfügbar."
+msgstr ""
+
+#: includes/class-shortcodes.php:81
+msgid "Dieses Datum liegt außerhalb des angezeigten Zeitraums."
+msgstr ""
+
+#: includes/class-shortcodes.php:82
+msgid "Bitte zuerst eine Anreise wählen."
+msgstr ""
+
+#: includes/class-shortcodes.php:272
+msgid "Erster Klick Anreise, zweiter Klick Abreise. Grüne Tage sind frei, rote Tage belegt."
+msgstr ""
+
+#: includes/class-shortcodes.php:274
+msgid "Erster Klick Anreise, zweiter Klick Abreise. An dunkelgrünen Tagen sind alle Einheiten frei, an hellgrünen Tagen ist eine verfügbar."
+msgstr ""
+
+#: includes/class-shortcodes.php:279
+msgid "Grüne Tage sind frei, rote Tage sind belegt."
+msgstr ""
+
+#: includes/class-shortcodes.php:281
+msgid "An dunkelgrünen Tagen sind alle Einheiten frei, an hellgrünen Tagen ist eine verfügbar."
+msgstr ""
+
+#: includes/class-shortcodes.php:302
+#: includes/class-shortcodes.php:347
+msgid "Keine Ressource verfügbar."
+msgstr ""
+
+#: public/templates/availability-calendar-month.php:51
+msgid "frei"
+msgstr ""
+
+#: public/templates/availability-calendar-month.php:52
+msgid "teilweise frei"
+msgstr ""
+
+#: public/templates/availability-calendar-month.php:53
+msgid "belegt"
+msgstr ""
+
+#: public/templates/availability-calendar-month.php:54
+msgid "vergangen"
+msgstr ""
+
+#: public/templates/availability-calendar-month.php:65
+msgid "am Vormittag vergangen, danach "
+msgstr ""
+
+#: public/templates/availability-calendar-month.php:67
+msgid "bis zum Check-in, danach "
+msgstr ""
+
+#: public/templates/availability-calendar-month.php:69
+msgid "bis zum Checkout, danach "
+msgstr ""
+
+#: public/templates/availability-calendar.php:26
+msgid "Vorheriger Monat"
+msgstr ""
+
+#: public/templates/availability-calendar.php:27
+msgid "Nächster Monat"
+msgstr ""
+
+#: public/templates/availability-calendar.php:41
+msgid "Zur Reservierung und den Preisen"
+msgstr ""
+
+msgid "Gastportal"
+msgstr ""
+
+msgid "Passwortloser Login-Link für Ihre Gäste: Buchungsdetails einsehen, Reisedaten oder Personenzahl per Anfrage ändern und Aufenthalte selbst stornieren."
+msgstr ""
+
+msgid "Einmaliger Kauf – kein Abo. Inklusive 1 Jahr Updates und danach dauerhaft weiter nutzbar."
+msgstr ""
+
+msgid "Erste Schritte mit Sodala Stay Manager"
+msgstr ""
+
+msgid "Richte dein Buchungssystem in drei kurzen Schritten ein. Sobald die erste Buchung eingeht, verschwindet dieser Hinweis automatisch."
+msgstr ""
+
+msgid "Unterkunft anlegen"
+msgstr ""
+
+msgid "Lege deine erste Ferienwohnung, ein Zimmer oder Einheiten inkl. Preis an."
+msgstr ""
+
+msgid "Ressourcen ansehen"
+msgstr ""
+
+msgid "Erste Ressource anlegen"
+msgstr ""
+
+msgid "E-Mail-Absender prüfen"
+msgstr ""
+
+msgid "Prüfe Absenderadresse und Vorlagen für automatische Buchungsbestätigungen."
+msgstr ""
+
+msgid "E-Mail-Einstellungen"
+msgstr ""
+
+msgid "Buchungsformular einbinden"
+msgstr ""
+
+msgid "Kopiere den fertigen Shortcode und füge ihn auf deiner Buchungsseite ein."
+msgstr ""
+
+msgid "Shortcode abrufen"
+msgstr ""
+
+msgid "Antworten des Gasts gehen an diese Adresse. Tipp: Hinterlege eine eigene Absender-Adresse deiner Domain, damit Bestätigungs-E-Mails nicht im Spam-Ordner landen."
+msgstr ""
+
+#. translators: %s: Anzahl Nächte, z. B. "5 Nächte"
+#: includes/class-ajax.php
+#, php-format
+msgid "%s (nicht buchbar)"
+msgstr ""

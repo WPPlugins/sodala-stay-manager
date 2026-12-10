@@ -1,0 +1,83 @@
+/**
+ * Typografie-Utility-Klassen (.display-lg, .body, .caption, .data …), wie sie von den
+ * Komponenten-Previews im Design-System vorausgesetzt werden (siehe z. B. class="title display-md").
+ *
+ * tokens.css selbst liefert seit diesem Export nur noch die rohen Werte als
+ * --text-<stil>-size/-leading/-weight (keine fertigen Klassen mehr) -- diese Datei baut die
+ * Klassen daraus, damit sich an den Zahlenwerten nichts ändert, wenn tokens.css künftig neu
+ * aus tokens.json generiert und hier einfach ersetzt wird.
+ *
+ * Muss nach tokens.css geladen werden.
+ */
+
+/* Anzeige (Outfit) */
+.display-lg { font-family: var(--font-display); font-size: var(--text-display-lg-size); line-height: var(--text-display-lg-leading); font-weight: var(--text-display-lg-weight); }
+.display-md { font-family: var(--font-display); font-size: var(--text-display-md-size); line-height: var(--text-display-md-leading); font-weight: var(--text-display-md-weight); }
+
+/* Text (IBM Plex Sans) */
+.body-lg { font-family: var(--font-sans); font-size: var(--text-body-lg-size); line-height: var(--text-body-lg-leading); font-weight: var(--text-body-lg-weight); }
+.body { font-family: var(--font-sans); font-size: var(--text-body-size); line-height: var(--text-body-leading); font-weight: var(--text-body-weight); }
+.body-strong { font-family: var(--font-sans); font-size: var(--text-body-strong-size); line-height: var(--text-body-strong-leading); font-weight: var(--text-body-strong-weight); }
+.amount { font-family: var(--font-sans); font-size: var(--text-amount-size); line-height: var(--text-amount-leading); font-weight: var(--text-amount-weight); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--font-sans); font-size: var(--text-label-size); line-height: var(--text-label-leading); font-weight: var(--text-label-weight); letter-spacing: var(--text-label-tracking); text-transform: uppercase; }
+.caption { font-family: var(--font-sans); font-size: var(--text-caption-size); line-height: var(--text-caption-leading); font-weight: var(--text-caption-weight); }
+.caption-strong { font-family: var(--font-sans); font-size: var(--text-caption-strong-size); line-height: var(--text-caption-strong-leading); font-weight: var(--text-caption-strong-weight); }
+
+/* Daten (IBM Plex Mono) */
+.data { font-family: var(--font-mono); font-size: var(--text-data-size); line-height: var(--text-data-leading); font-weight: var(--text-data-weight); }
+.data-sm { font-family: var(--font-mono); font-size: var(--text-data-sm-size); line-height: var(--text-data-sm-leading); font-weight: var(--text-data-sm-weight); }
+
+/* Selbst gehostete Schriften (DSGVO- und WordPress.org-konform, kein externer Request) */
+/* Outfit (Variable Font: genutzt für display-md / display-lg) */
+@font-face {
+	font-family: 'Outfit';
+	font-style: normal;
+	font-weight: 600 700;
+	font-display: swap;
+	src: url('../fonts/outfit-variable-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Outfit';
+	font-style: normal;
+	font-weight: 600 700;
+	font-display: swap;
+	src: url('../fonts/outfit-variable-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Sans (Variable Font: genutzt für body, body-strong, amount, label, caption) */
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../fonts/ibm-plex-sans-variable-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../fonts/ibm-plex-sans-variable-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Mono (500: genutzt für data, data-sm) */
+@font-face {
+	font-family: 'IBM Plex Mono';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('../fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'IBM Plex Mono';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('../fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

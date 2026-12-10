@@ -1,0 +1,2721 @@
+/* SSM Admin -- Umsetzung StatCard, Tabs/Pillbar, ReservationRow, ReservationDetail, Button, Badge, FormControls
+   aus design-system/ssm-design-system/components/*. */
+
+/* surface-100 ist laut tokens.css der Seitenhintergrund fuer Dashboard/Formularseiten -- ohne
+   diese Regel bleibt WordPresss helles Standard-Grau rund um die Karten sichtbar, unabhaengig
+   vom gewaehlten Theme (siehe print_theme_attribute_script()/add_body_class() in class-admin.php).
+   Die zusaetzliche body-Regel ist noetig, weil #wpbody-content nur so hoch wie sein Inhalt ist --
+   bei kurzen Seiten (z. B. wenig ausgefuellten Einstellungen) blieb der Bereich zwischen Karten-
+   ende und #wpfooter sonst als heller Streifen sichtbar (durchscheinendes WP-Standard-body-Grau). */
+body.sodastma-page { background: var(--surface-100); }
+body.sodastma-page #wpbody-content { background: var(--surface-100); }
+
+/* color-scheme fehlt in tokens.css (generierter Design-System-Export, nicht von Hand zu pflegen,
+   siehe CLAUDE.md) -- ohne dieses Signal behandelt der Browser <select> ggf. weiterhin als
+   hell-thematisiert. */
+[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+	:root[data-theme="auto"],
+	[data-theme="auto"],
+	html:not([data-theme]) body.wp-admin,
+	html[data-theme="auto"] body.wp-admin {
+		color-scheme: dark;
+	}
+}
+
+/* WordPress-Core (wp-admin/css/forms.css, .wp-core-ui select / .wp-core-ui select:focus / .wp-core-ui input / .wp-core-ui textarea)
+   setzt eigene background/color-Werte (u. a. ein festes weißes Hintergrundbild für den Dropdown-Pfeil
+   und hartcodiertes #fff für Eingabefelder) mit HÖHERER Spezifität (Klasse + Element) als eine
+   einfache Element-Regel. Ohne !important und Spezifitätsanpassung gewinnt WP-Core im Admin-Bereich
+   und Eingabefelder (z. B. #sodastma-vat-rate oder Einstellungen-Textareas) blieben im Darkmode strahlend
+   weiß mit dunklem Text. Die folgenden Regeln stellen sicher, dass alle Formularfelder (Selects,
+   Text-/Zahlenfelder, Textareas) konsistent die Design-Tokens für Fläche (surface-200), Schrift (ink)
+   und Rahmen (border) verwenden. */
+select,
+select option,
+select optgroup,
+body.sodastma-page input[type="text"],
+body.sodastma-page input[type="number"],
+body.sodastma-page input[type="email"],
+body.sodastma-page input[type="url"],
+body.sodastma-page input[type="password"],
+body.sodastma-page input[type="search"],
+body.sodastma-page input[type="tel"],
+body.sodastma-page input[type="date"],
+body.sodastma-page input[type="time"],
+body.sodastma-page textarea {
+	background-color: var(--surface-200) !important;
+	color: var(--ink) !important;
+	border-color: var(--border) !important;
+}
+
+body.sodastma-page input[type="text"]:focus,
+body.sodastma-page input[type="number"]:focus,
+body.sodastma-page input[type="email"]:focus,
+body.sodastma-page input[type="url"]:focus,
+body.sodastma-page input[type="password"]:focus,
+body.sodastma-page input[type="search"]:focus,
+body.sodastma-page input[type="tel"]:focus,
+body.sodastma-page input[type="date"]:focus,
+body.sodastma-page input[type="time"]:focus,
+body.sodastma-page textarea:focus {
+	background-color: var(--surface-200) !important;
+	color: var(--ink) !important;
+	border-color: var(--brand) !important;
+	box-shadow: 0 0 0 1px var(--brand) !important;
+	outline: none !important;
+}
+
+body.sodastma-page input::placeholder,
+body.sodastma-page textarea::placeholder {
+	color: var(--ink-muted) !important;
+}
+
+/* Die beim Hovern/Fokussieren einer <option> im aufgeklappten nativen Popup angezeigte
+   Hervorhebungsfarbe ist in den meisten Browsern eine Betriebssystem-Vorgabe, die sich per CSS
+   NICHT zuverlässig übersteuern lässt (bekannte, browserübergreifende Einschränkung bei nativen
+   <select>-Popups) -- diese Regel ist deshalb nur ein Best-Effort-Fallback für Browser, die
+   `option:hover`/`:checked` tatsächlich respektieren (z. B. Firefox), behebt den Fall aber nicht
+   in jedem Browser (Nutzer-Feedback: Text bei Mouse-over im "Wirkung"-Dropdown kaum lesbar, siehe
+   Projekthandbuch.md). */
+select option:hover,
+select option:focus {
+	background-color: var(--brand) !important;
+	color: var(--on-brand) !important;
+}
+
+.sodastma-admin {
+	font-family: var(--font-sans);
+	color: var(--ink);
+	max-width: 1240px;
+}
+/* WordPress' eigenes .wrap h1 ist spezifischer als .sodastma-admin { color: var(--ink) } und
+   gewinnt sonst unabhaengig von der Ladereihenfolge -- die Dashboard-/Seitentitel blieben dadurch
+   in WP-Grau haengen statt dem Theme (im Dark Mode kaum lesbar auf dunklem Grund). */
+.sodastma-admin h1,
+.sodastma-admin h2,
+.sodastma-admin h3 { color: var(--ink); }
+.sodastma-admin h1.display-lg { margin-bottom: var(--space-5); }
+
+.sodastma-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); }
+
+.sodastma-notice.success { color: var(--success); margin-bottom: var(--space-4); }
+.sodastma-notice.warning { color: var(--warning); margin-bottom: var(--space-4); }
+
+/* StatCard */
+.sodastma-stat-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin-bottom: var(--space-5);
+}
+.sodastma-stat-card {
+	background: var(--surface-200);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-sm);
+	padding: var(--space-4);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.sodastma-stat-card .label { color: var(--ink-muted); }
+.sodastma-stat-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sodastma-stat-subline { color: var(--ink-muted); }
+
+/* Tabs / Pillbar */
+.sodastma-pillbar { display: flex; gap: 6px; margin-bottom: var(--space-4); flex-wrap: wrap; }
+.sodastma-pillbar .pill {
+	display: flex; align-items: center; gap: 4px;
+	padding: 8px 12px; border-radius: var(--radius-md);
+	color: var(--ink-faint); text-decoration: none;
+}
+.sodastma-pillbar .pill .n { color: var(--ink-muted); }
+.sodastma-pillbar .pill.active { background: var(--brand-soft); color: var(--brand); }
+.sodastma-pillbar .pill.active .n { color: var(--brand); }
+
+/* Dashboard Controls & Pagination */
+.sodastma-dashboard-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-bottom: var(--space-4);
+	flex-wrap: wrap;
+}
+.sodastma-dashboard-controls .sodastma-pillbar {
+	margin-bottom: 0;
+}
+.sodastma-table-controls {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	margin-left: auto;
+	flex-wrap: nowrap;
+}
+
+/* Namenssuche / Filter */
+.sodastma-search-form {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+}
+.sodastma-search-input-wrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+.sodastma-search-input-wrap .search-icon {
+	position: absolute;
+	left: 8px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--ink-faint);
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 2;
+}
+.sodastma-search-input-wrap input.sodastma-search-input {
+	height: 28px;
+	padding: 0 24px 0 28px !important;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface-200);
+	color: var(--ink);
+	font-size: 12px;
+	width: 140px;
+	line-height: 26px;
+	transition: border-color var(--duration-fast, 150ms), background var(--duration-fast, 150ms), box-shadow var(--duration-fast, 150ms);
+	box-sizing: border-box;
+}
+.sodastma-search-input-wrap input.sodastma-search-input:focus {
+	outline: none;
+	border-color: var(--brand);
+	background: var(--surface-100);
+	box-shadow: 0 0 0 1px var(--brand);
+}
+.sodastma-search-input-wrap input.sodastma-search-input::placeholder {
+	color: var(--ink-faint);
+}
+.sodastma-search-input-wrap .search-clear-btn {
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	color: var(--ink-faint);
+	text-decoration: none;
+	font-size: 14px;
+	line-height: 1;
+	border-radius: var(--radius-full);
+	transition: color var(--duration-fast, 150ms), background var(--duration-fast, 150ms);
+	z-index: 2;
+}
+.sodastma-search-input-wrap .search-clear-btn:hover {
+	color: var(--ink);
+	background: var(--surface-300);
+}
+.sodastma-per-page-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--ink-muted);
+	font-size: 13px;
+}
+.sodastma-segmented-control {
+	display: inline-flex;
+	align-items: center;
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 2px;
+	gap: 2px;
+}
+.sodastma-segmented-control .segment {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 26px;
+	padding: 0 8px;
+	border-radius: calc(var(--radius-sm) - 2px);
+	color: var(--ink-muted);
+	text-decoration: none;
+	font-size: 12px;
+	font-weight: 500;
+	transition: background var(--duration-fast, 150ms), color var(--duration-fast, 150ms);
+}
+.sodastma-segmented-control .segment:hover {
+	color: var(--ink);
+}
+.sodastma-segmented-control .segment.active {
+	background: var(--brand);
+	color: #fff;
+	font-weight: 600;
+}
+
+.sodastma-pagination-mini {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--ink-muted);
+}
+.sodastma-pagination-mini .nav-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface-200);
+	color: var(--ink);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	transition: background var(--duration-fast, 150ms), color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms);
+}
+.sodastma-pagination-mini .nav-btn:hover:not(.disabled) {
+	background: var(--brand-soft);
+	color: var(--brand);
+	border-color: var(--brand);
+}
+.sodastma-pagination-mini .nav-btn.disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+.sodastma-pagination-mini .page-info {
+	padding: 0 2px;
+	font-weight: 500;
+}
+
+.sodastma-pagination-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-3) var(--space-4);
+	margin-top: var(--space-3);
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	color: var(--ink-muted);
+	font-size: 13px;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+.sodastma-pagination-footer .pagination-info {
+	color: var(--ink-muted);
+	font-weight: 500;
+}
+.sodastma-pagination-footer .pagination-actions {
+	display: inline-flex;
+	align-items: center;
+	margin-left: auto;
+}
+.sodastma-pagination-footer .pagination-pages {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: var(--space-3);
+}
+.sodastma-pagination-footer .page-link,
+.sodastma-pagination-footer .page-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 8px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface-100);
+	color: var(--ink);
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	transition: all var(--duration-fast, 150ms);
+}
+.sodastma-pagination-footer .page-link:hover,
+.sodastma-pagination-footer .page-num:hover:not(.active) {
+	background: var(--brand-soft);
+	color: var(--brand);
+	border-color: var(--brand);
+}
+.sodastma-pagination-footer .page-num.active {
+	background: var(--brand);
+	color: #fff;
+	border-color: var(--brand);
+	font-weight: 600;
+}
+.sodastma-pagination-footer .page-ellipsis {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	height: 32px;
+	color: var(--ink-muted);
+}
+
+/* Trash Actions */
+.sodastma-trash-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	margin-top: var(--space-4);
+	margin-bottom: var(--space-2);
+}
+.sodastma-btn-purge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 14px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--danger);
+	background: var(--surface-200);
+	color: var(--danger);
+	cursor: pointer;
+	text-decoration: none;
+	font-weight: 500;
+	transition: background var(--duration-fast, 150ms), color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms);
+}
+.sodastma-btn-purge:hover {
+	background: var(--danger-soft);
+	color: var(--danger);
+	border-color: var(--danger);
+}
+.action-delete-forever {
+	color: var(--danger);
+	text-decoration: none;
+	margin-left: 8px;
+	font-size: 12px;
+	display: inline-block;
+}
+.action-delete-forever:hover {
+	text-decoration: underline;
+}
+
+/* Mehrfachauswahl-Leiste in .sodastma-pagination-footer: ersetzt "Einträge X-Y von Z" durch
+   Mülleimer-Symbol + "N ausgewählt", solange mindestens ein Aufenthalt angehakt ist. Button-Maße
+   und -Stil bewusst an .pagination-actions .btn und .page-link (Höhe 32px, weißer Hintergrund,
+   subtiler Rand) angeglichen. */
+.sodastma-bulk-selection-bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	color: var(--ink);
+}
+.sodastma-bulk-selection-count {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ink);
+	line-height: 1;
+}
+.sodastma-btn-icon-danger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface-100);
+	color: var(--danger);
+	cursor: pointer;
+	flex: none;
+	transition: background var(--duration-fast, 150ms), color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms), box-shadow var(--duration-fast, 150ms);
+}
+.sodastma-btn-icon-danger:hover {
+	background: var(--danger-soft);
+	border-color: var(--danger);
+	color: var(--danger);
+}
+.sodastma-btn-icon-danger:active {
+	background: var(--danger);
+	border-color: var(--danger);
+	color: #fff;
+}
+
+/* Tabs */
+.sodastma-tabbar { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); border-bottom: 1px solid var(--border); margin-bottom: var(--space-5); }
+.sodastma-tabbar .tab { display: inline-flex; align-items: center; gap: 6px; padding: 10px 2px; color: var(--ink-muted); border-bottom: 2px solid transparent; text-decoration: none; }
+.sodastma-tabbar .tab:hover { color: var(--ink); }
+.sodastma-tabbar .tab.active { color: var(--ink); border-color: var(--brand); }
+.sodastma-tabbar .tab .sodastma-tab-icon { flex-shrink: 0; }
+.sodastma-tabbar .tab-pro .sodastma-tab-icon-crown { color: var(--warning); opacity: 0.9; }
+.sodastma-tabbar .tab-pro:hover .sodastma-tab-icon-crown,
+.sodastma-tabbar .tab-pro.active .sodastma-tab-icon-crown { opacity: 1; }
+
+/* FilterRuleBuilder */
+.sodastma-filterbuilder { display: flex; gap: var(--space-5); align-items: flex-start; }
+.sodastma-filterbuilder-lists { flex: 1.3; min-width: 0; }
+.sodastma-rule-list { background: var(--surface-200); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.sodastma-rule-row {
+	display: grid; grid-template-columns: 96px 1fr 110px auto; gap: var(--space-3); align-items: center;
+	padding: 12px 14px; border-bottom: 1px solid var(--border);
+}
+.sodastma-rule-row:last-child { border-bottom: none; }
+.sodastma-rule-row .chip { padding: 3px 8px; border-radius: var(--radius-sm); text-align: center; }
+.sodastma-rule-row .chip.price { background: var(--info-soft); color: var(--info); }
+.sodastma-rule-row .chip.unavail { background: var(--danger-soft); color: var(--danger); }
+.sodastma-rule-row .chip.req { background: var(--warning-soft); color: var(--warning); }
+.sodastma-rule-row .cond { color: var(--ink-muted); font-weight: 400; }
+.sodastma-rule-row .amt { text-align: right; color: var(--ink); }
+.sodastma-rule-actions { display: flex; gap: 10px; justify-content: flex-end; white-space: nowrap; }
+.sodastma-rule-actions a { color: var(--brand); text-decoration: none; }
+.sodastma-rule-actions a.danger { color: var(--danger); }
+
+.sodastma-guest-bookings { background: var(--surface-200); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.sodastma-guest-booking-row {
+	display: grid; grid-template-columns: 1fr 85px minmax(180px, auto) 110px 85px; gap: var(--space-3); align-items: center;
+	padding: 10px 14px; border-bottom: 1px solid var(--border);
+	text-decoration: none; color: inherit;
+}
+.sodastma-guest-booking-row:last-child { border-bottom: none; }
+.sodastma-guest-booking-row:hover { background: var(--surface-stripe); }
+.sodastma-guest-booking-row .amt { text-align: right; color: var(--ink); }
+
+@supports (grid-template-columns: subgrid) {
+	.sodastma-guest-bookings {
+		display: grid;
+		grid-template-columns: 1fr auto auto auto auto;
+	}
+	.sodastma-guest-booking-row {
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+	}
+}
+
+.sodastma-filter-editor,
+.sodastma-template-editor {
+	flex: 1; min-width: 300px; background: var(--surface-raised); border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-md); padding: var(--space-4); position: sticky; top: 32px;
+}
+.sodastma-filter-editor .title,
+.sodastma-template-editor .title { margin: 0 0 var(--space-3); color: var(--ink); }
+.sodastma-filter-editor label,
+.sodastma-template-editor label { color: var(--ink-muted); display: block; margin-bottom: 4px; }
+.sodastma-filter-editor input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.sodastma-filter-editor select,
+.sodastma-template-editor input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.sodastma-template-editor select {
+	width: 100%; height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+	background: var(--surface-200); color: var(--ink); padding: 0 10px; font-family: var(--font-sans); margin-bottom: var(--space-3);
+}
+.sodastma-filter-editor input[type="file"],
+.sodastma-template-editor input[type="file"],
+.sodastma-modal-container input[type="file"],
+.sodastma-modal-body input[type="file"],
+.sodastma-admin input[type="file"] {
+	display: block;
+	width: 100%;
+	height: auto;
+	padding: 4px 0;
+	margin-bottom: var(--space-3);
+	color: var(--ink-muted);
+	font-family: var(--font-sans);
+	font-size: 13px;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+}
+.sodastma-filter-editor input[type="file"]::file-selector-button,
+.sodastma-template-editor input[type="file"]::file-selector-button,
+.sodastma-modal-container input[type="file"]::file-selector-button,
+.sodastma-modal-body input[type="file"]::file-selector-button,
+.sodastma-admin input[type="file"]::file-selector-button {
+	height: 36px;
+	padding: 0 14px;
+	margin-right: 12px;
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-md);
+	background: var(--surface-200);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	vertical-align: middle;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+.sodastma-filter-editor input[type="file"]::file-selector-button:hover,
+.sodastma-template-editor input[type="file"]::file-selector-button:hover,
+.sodastma-modal-container input[type="file"]::file-selector-button:hover,
+.sodastma-modal-body input[type="file"]::file-selector-button:hover,
+.sodastma-admin input[type="file"]::file-selector-button:hover {
+	background: var(--surface-300);
+	border-color: var(--border-focus);
+}
+.sodastma-filter-editor input[type="checkbox"],
+.sodastma-filter-editor input[type="radio"],
+.sodastma-template-editor input[type="checkbox"],
+.sodastma-template-editor input[type="radio"],
+.sodastma-form-card input[type="checkbox"],
+.sodastma-form-card input[type="radio"] {
+	width: 18px !important;
+	height: 18px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	flex-shrink: 0 !important;
+	border-radius: var(--radius-xs, 3px) !important;
+	cursor: pointer;
+}
+.sodastma-filter-editor .row2,
+.sodastma-template-editor .row2 { display: flex; gap: 10px; }
+.sodastma-filter-editor .row2 > div,
+.sodastma-template-editor .row2 > div { flex: 1; }
+.sodastma-radio-group { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-4); }
+.sodastma-radio-group label { display: flex; align-items: center; gap: 8px; color: var(--ink); margin-bottom: 0; }
+.sodastma-radio-group input[type="radio"],
+.sodastma-radio-group input[type="checkbox"] {
+	/* WordPress stylt Checkbox/Radio per appearance:none selbst nach (Rahmen, Haeckchen-Pseudo-
+	   element) und erwartet dafuer eine feste 16x16px-Box -- "width/height: auto" (wie zuvor hier)
+	   entzieht dem Browser jede Groesse und das Kaestchen kollabiert auf ~2px Hoehe. */
+	width: 16px; height: 16px; flex-shrink: 0; margin: 0;
+}
+.sodastma-filter-editor .btn,
+.sodastma-template-editor .btn { background: var(--brand); color: var(--on-brand); border: none; height: 36px; padding: 0 16px; border-radius: var(--radius-md); cursor: pointer; }
+
+/* FilterRuleBuilder: Wochentag-Checkboxen fuer arrival_window/departure_window */
+.sodastma-weekday-group { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: var(--space-3); }
+.sodastma-weekday-group label { display: flex; align-items: center; gap: 4px; color: var(--ink); margin-bottom: 0; width: auto; }
+.sodastma-weekday-group input[type="checkbox"] { width: 16px; height: 16px; flex-shrink: 0; margin: 0; }
+
+/* BookingTimeline -- ein einziges CSS-Grid für Kopf-, Kapazitäts- und alle Ressourcenzeilen
+   zusammen, damit Tagestrenner und Wochenend-Hinterlegung Rastermerkmale sind (durchgehend über
+   die volle Höhe) statt pro Zeile neu gezeichnet zu werden, siehe BookingTimeline-README. */
+.sodastma-timeline-card {
+	background: var(--surface-200); border: 1px solid var(--border); border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm); padding: var(--space-4); margin-bottom: var(--space-5);
+}
+.sodastma-timeline-head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-3); }
+.sodastma-timeline-head > p,
+.sodastma-timeline-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	flex: 1;
+	flex-wrap: wrap;
+	margin: 0;
+}
+.sodastma-timeline-title-wrap > p { margin: 0; }
+.sodastma-timeline-range-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	background: var(--surface-100);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-full);
+	color: var(--ink);
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+.sodastma-timeline-range-badge svg {
+	color: var(--brand);
+	flex-shrink: 0;
+}
+.sodastma-timeline-toolbar { display: flex; align-items: center; gap: 6px; }
+.sodastma-timeline-nav-btn {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 28px; height: 28px; border-radius: var(--radius-md);
+	background: var(--surface-200); border: 1px solid var(--border);
+	color: var(--ink-muted); text-decoration: none; cursor: pointer;
+	transition: all var(--transition-fast);
+}
+.sodastma-timeline-nav-btn:hover {
+	background: var(--surface-300); color: var(--ink); border-color: var(--border-strong);
+}
+.sodastma-timeline-range { display: flex; gap: 2px; }
+.sodastma-timeline-range a {
+	display: inline-block; height: 28px; line-height: 28px; padding: 0 10px; border-radius: var(--radius-md);
+	color: var(--ink-faint); text-decoration: none;
+}
+.sodastma-timeline-range a.active { background: var(--brand-soft); color: var(--brand); }
+.sodastma-timeline-today-btn {
+	display: inline-block; height: 28px; line-height: 28px; padding: 0 10px;
+	border-radius: var(--radius-md); background: var(--surface-300);
+	color: var(--ink-muted); text-decoration: none; font-size: 12px;
+	transition: all var(--transition-fast);
+}
+.sodastma-timeline-today-btn:hover {
+	background: var(--surface-stripe); color: var(--brand);
+}
+
+.sodastma-timeline-scroll { overflow-x: auto; }
+.sodastma-timeline {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--sodastma-timeline-label-width) repeat(var(--sodastma-timeline-days), minmax(24px, 1fr));
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	min-width: calc(var(--sodastma-timeline-label-width) + var(--sodastma-timeline-days) * 24px);
+}
+/* Ein Element pro Tag, über die volle Höhe aller Zeilen (grid-row: 1 / -1) -- Tagestrenner und
+   Wochenend-Fläche sind damit Rastermerkmale, nicht Teil einzelner Ressourcenzeilen. */
+.sodastma-timeline-gridline {
+	grid-row: 1 / -1;
+	border-right: 1px solid var(--border);
+	z-index: 0;
+}
+.sodastma-timeline-gridline.weekend { background: var(--surface-weekend); }
+.sodastma-timeline-gridline.month-start {
+	border-left: 2px solid var(--brand);
+}
+.sodastma-timeline-corner,
+.sodastma-timeline-label,
+.sodastma-timeline-daycell {
+	position: relative; z-index: 1;
+}
+.sodastma-timeline-month-corner {
+	border-bottom: 1px solid var(--border);
+	background: var(--surface-100);
+}
+.sodastma-timeline-month {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	padding: 0 8px;
+	border-bottom: 1px solid var(--border);
+	background: var(--surface-100);
+	overflow: hidden;
+	white-space: nowrap;
+	box-sizing: border-box;
+}
+.sodastma-timeline-month.has-divider {
+	border-left: 2px solid var(--brand);
+}
+.sodastma-timeline-month .month-label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--brand);
+	text-transform: uppercase;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.sodastma-timeline-label {
+	display: flex; align-items: center; color: var(--ink-muted); padding: 0 var(--space-3);
+	border-bottom: 1px solid var(--border);
+}
+.sodastma-timeline-daycell {
+	display: flex; flex-direction: column; align-items: center; justify-content: center;
+	color: var(--ink-muted); text-decoration: none; padding: 2px 0;
+	border-bottom: 1px solid var(--border);
+}
+.sodastma-timeline-daycell:hover { background: var(--surface-300); }
+.sodastma-timeline-daycell.today .dn {
+	position: relative;
+	padding: 0 4px;
+}
+.sodastma-timeline-daycell.today .dn::before {
+	content: '';
+	position: absolute;
+	top: 1px;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	border: 2px solid var(--calendar-today);
+	border-radius: var(--radius-sm);
+	pointer-events: none;
+	box-sizing: border-box;
+}
+.sodastma-timeline-daycell.danger { color: var(--danger); }
+.sodastma-timeline-daycell .wd { text-transform: uppercase; font-size: 10px; }
+.sodastma-timeline-daycell.caption-strong,
+.sodastma-timeline-daycell.danger { font-weight: 600; }
+
+.sodastma-timeline-slot {
+	position: relative;
+	z-index: 1;
+	cursor: pointer;
+	border-bottom: 1px solid var(--border);
+	transition: background var(--duration-fast, 150ms);
+}
+.sodastma-timeline-slot:hover {
+	background: rgba(37, 99, 235, 0.09);
+}
+.sodastma-timeline-slot.is-selected {
+	background: rgba(37, 99, 235, 0.18);
+}
+
+.sodastma-timeline-blocked {
+	background-color: var(--calendar-blocked, rgba(220, 38, 38, 0.05));
+	background-image: repeating-linear-gradient(
+		-45deg,
+		transparent,
+		transparent 6px,
+		var(--calendar-blocked-stripe, rgba(220, 38, 38, 0.12)) 6px,
+		var(--calendar-blocked-stripe, rgba(220, 38, 38, 0.12)) 8px
+	);
+	border-bottom: 1px solid var(--border);
+	position: relative;
+	z-index: 1;
+	pointer-events: none;
+}
+.sodastma-timeline-bar {
+	position: relative; z-index: 3;
+	align-self: center; height: 32px; margin: 0 4px; display: flex; align-items: center; padding: 0 10px;
+	border-radius: var(--radius-sm); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-decoration: none;
+}
+.sodastma-timeline-bar.sodastma-timeline-buffer {
+	z-index: 2;
+	background: var(--timeline-buffer-bg, rgba(220, 38, 38, 0.08));
+	padding: 0;
+	cursor: pointer;
+}
+.sodastma-timeline-bar.sodastma-timeline-buffer::before {
+	border-color: rgba(220, 38, 38, 0.25);
+}
+:root[data-theme="dark"] .sodastma-timeline-bar.sodastma-timeline-buffer,
+[data-theme="dark"] .sodastma-timeline-bar.sodastma-timeline-buffer {
+	background: rgba(226, 132, 125, 0.12);
+}
+:root[data-theme="dark"] .sodastma-timeline-bar.sodastma-timeline-buffer::before,
+[data-theme="dark"] .sodastma-timeline-bar.sodastma-timeline-buffer::before {
+	border-color: rgba(226, 132, 125, 0.35);
+}
+.sodastma-timeline-bar::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--left-inset, 0%);
+	right: var(--right-inset, 0%);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	pointer-events: none;
+	box-sizing: border-box;
+	z-index: 1;
+}
+.sodastma-timeline-bar.b-success { background: var(--success-soft); color: var(--success); }
+.sodastma-timeline-bar.b-success::before { border-color: rgba(31, 122, 99, 0.3); }
+.sodastma-timeline-bar.b-warning { background: var(--warning-soft); color: var(--warning); }
+.sodastma-timeline-bar.b-warning::before { border-color: rgba(154, 95, 22, 0.35); }
+:root[data-theme="dark"] .sodastma-timeline-bar.b-success::before,
+[data-theme="dark"] .sodastma-timeline-bar.b-success::before {
+	border-color: rgba(116, 205, 169, 0.4);
+}
+:root[data-theme="dark"] .sodastma-timeline-bar.b-warning::before,
+[data-theme="dark"] .sodastma-timeline-bar.b-warning::before {
+	border-color: rgba(227, 176, 90, 0.4);
+}
+.sodastma-timeline-bar.is-past { opacity: .55; }
+.sodastma-timeline-bar.is-now.b-success { background: var(--timeline-now-success, #c8e6d9); }
+.sodastma-timeline-bar.is-now.b-warning { background: var(--timeline-now-warning, #f3e0be); }
+.sodastma-timeline-bar.is-now {
+	box-shadow: none;
+}
+.sodastma-timeline-bar.is-now::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--left-inset, 0%);
+	right: var(--right-inset, 0%);
+	border: 2px solid var(--info);
+	border-radius: var(--radius-sm);
+	pointer-events: none;
+	box-sizing: border-box;
+	z-index: 1;
+}
+.sodastma-timeline-bar.b-selection {
+	background: #2563eb;
+	color: #ffffff;
+	z-index: 4;
+	box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+	font-weight: 600;
+	pointer-events: none;
+	animation: sodastma-selection-pulse 2s infinite ease-in-out;
+}
+@keyframes sodastma-selection-pulse {
+	0%, 100% { box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4); }
+	50% { box-shadow: 0 2px 16px rgba(37, 99, 235, 0.7); }
+}
+
+/* ReservationRow / Ressourcenliste */
+.sodastma-list-scroll-wrapper {
+	position: relative;
+	width: 100%;
+}
+.sodastma-list {
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	scrollbar-color: var(--brand) var(--surface-300);
+}
+.sodastma-list:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+.sodastma-list::-webkit-scrollbar {
+	height: 10px;
+}
+.sodastma-list::-webkit-scrollbar-track {
+	background: var(--surface-300);
+	border-radius: var(--radius-full);
+}
+.sodastma-list::-webkit-scrollbar-thumb {
+	background: var(--brand);
+	border-radius: var(--radius-full);
+}
+.sodastma-list::-webkit-scrollbar-thumb:hover {
+	background: var(--brand-hover);
+}
+.sodastma-list-scroll-wrapper.has-sticky-scroll .sodastma-list {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+.sodastma-list-scroll-wrapper.has-sticky-scroll .sodastma-list::-webkit-scrollbar {
+	display: none;
+	height: 0;
+	width: 0;
+}
+.sodastma-list-sticky-scroll {
+	position: sticky;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	height: 14px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	background: var(--surface-300);
+	border: 1px solid var(--border);
+	border-top: 1px solid var(--border);
+	border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+	z-index: 30;
+	display: none;
+	scrollbar-width: thin;
+	scrollbar-color: var(--brand) var(--surface-300);
+}
+.sodastma-list-sticky-scroll:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+.sodastma-list-sticky-scroll::-webkit-scrollbar {
+	height: 12px;
+}
+.sodastma-list-sticky-scroll::-webkit-scrollbar-track {
+	background: var(--surface-300);
+}
+.sodastma-list-sticky-scroll::-webkit-scrollbar-thumb {
+	background: var(--brand);
+	border-radius: 6px;
+	border: 2px solid var(--surface-300);
+}
+.sodastma-list-sticky-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--brand-hover);
+}
+.sodastma-list-sticky-scroll-content {
+	height: 1px;
+}
+.sodastma-list-empty { padding: var(--space-4); color: var(--ink-muted); }
+.sodastma-list-header {
+	display: grid;
+	grid-template-columns: 32px 140px minmax(130px, 1fr) 100px 105px 95px 110px minmax(200px, 2fr) 110px;
+	gap: var(--space-4);
+	align-items: center;
+	padding: 10px 16px;
+	background: var(--surface-300);
+	border-bottom: 1px solid var(--border);
+	color: var(--ink-muted);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	width: 100%;
+	min-width: 1182px;
+	box-sizing: border-box;
+}
+.sodastma-list-header .th-cb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.sodastma-list .cb {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 6px;
+	padding-top: 2px;
+}
+.sodastma-list-header .th-cb input[type="checkbox"],
+.sodastma-list .cb input[type="checkbox"] {
+	cursor: pointer;
+	margin: 0;
+	width: 16px;
+	height: 16px;
+	accent-color: var(--brand);
+}
+.sodastma-star-toggle {
+	background: transparent;
+	border: none;
+	padding: 0;
+	margin: 0;
+	cursor: pointer;
+	color: var(--ink-faint);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	transition: color 0.15s ease, transform 0.15s ease;
+}
+.sodastma-star-toggle svg {
+	fill: transparent;
+	stroke: currentColor;
+}
+.sodastma-star-toggle:hover {
+	color: #f59e0b;
+	transform: scale(1.15);
+}
+.sodastma-star-toggle.is-starred {
+	color: #f59e0b;
+}
+.sodastma-star-toggle.is-starred svg {
+	fill: #f59e0b;
+	stroke: #f59e0b;
+}
+.sodastma-pillbar .pill.pill-starred {
+	font-size: 13px;
+}
+.sodastma-list-header .th-price { text-align: right; }
+
+/* Sortierbare Spaltenköpfe */
+.sodastma-list-header .th-sort-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--ink-muted);
+	text-decoration: none;
+	font-weight: inherit;
+	text-transform: inherit;
+	letter-spacing: inherit;
+	transition: color var(--duration-fast, 150ms);
+	cursor: pointer;
+}
+.sodastma-list-header .th-sort-link:hover {
+	color: var(--brand);
+}
+.sodastma-list-header .th-sort-link.is-sorted {
+	color: var(--brand);
+	font-weight: 700;
+}
+.sodastma-list-header .th-sort-link .sort-icon {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1;
+}
+.sodastma-list-header .th-sort-link .sort-idle {
+	opacity: 0.35;
+	transition: opacity var(--duration-fast, 150ms);
+}
+.sodastma-list-header .th-sort-link:hover .sort-idle {
+	opacity: 0.8;
+}
+
+.sodastma-list-empty .reset-link {
+	margin-left: var(--space-2);
+	color: var(--brand);
+	text-decoration: underline;
+}
+
+.sodastma-list .row {
+	display: grid;
+	grid-template-columns: 32px 140px minmax(130px, 1fr) 100px 105px 95px 110px minmax(200px, 2fr) 110px;
+	gap: var(--space-4);
+	align-items: flex-start;
+	padding: 14px 16px;
+	border-bottom: 1px solid var(--border);
+	width: 100%;
+	min-width: 1182px;
+	box-sizing: border-box;
+	transition: background 0.12s ease;
+}
+.sodastma-list .row.is-selected {
+	background: var(--brand-soft) !important;
+}
+.sodastma-list .row-resource {
+	grid-template-columns: 1fr 140px 120px 1.4fr auto;
+	align-items: center;
+	min-width: auto;
+}
+.sodastma-list .row:nth-child(odd) { background: var(--surface-stripe); }
+.sodastma-list .row:last-child { border-bottom: none; }
+.sodastma-list .date { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.sodastma-list .date .days-until { color: var(--ink-muted); }
+.sodastma-list .date .o { color: var(--ink-muted); }
+.sodastma-list .date .o .nights { font-weight: 600; color: var(--ink); }
+.sodastma-list .name { display: flex; flex-direction: column; gap: 2px; }
+.sodastma-list .name a { color: var(--brand); text-decoration: none; }
+.sodastma-list .name .id { color: var(--ink-faint); }
+.sodastma-list .booked-at { display: flex; flex-direction: column; gap: 2px; }
+.sodastma-list .booked-at .rel { color: var(--ink); }
+.sodastma-list .booked-at .abs { color: var(--ink-faint); }
+.sodastma-list .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); width: fit-content; margin-top: 2px; }
+.sodastma-list .b-success { background: var(--success-soft); color: var(--success); }
+.sodastma-list .b-warning { background: var(--warning-soft); color: var(--warning); }
+.sodastma-list .b-danger { background: var(--danger-soft); color: var(--danger); }
+.sodastma-list .b-neutral { background: var(--surface-300); color: var(--ink-faint); }
+.sodastma-list .people { color: var(--ink-muted); margin-top: 3px; }
+.sodastma-list .fields { display: flex; flex-wrap: wrap; gap: 6px; }
+.sodastma-list .chip,
+.sodastma-timeline-label .chip,
+.sodastma-detail-card .chip {
+	display: inline-flex; align-items: center;
+	background: var(--surface-300); color: var(--ink-muted);
+	padding: 2px 8px; border-radius: var(--radius-sm); font-weight: 500;
+}
+.sodastma-list .chip.chip-multiline {
+	display: inline-flex; flex-direction: column; align-items: flex-start;
+	padding: 3px 8px; line-height: 1.25;
+}
+.sodastma-list .chip.chip-multiline .chip-title { font-weight: 600; }
+.sodastma-list .chip.chip-multiline .chip-unit { font-size: 11px; color: var(--ink-faint); }
+.sodastma-list .custom-info {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	line-height: 1.35;
+}
+.sodastma-list .custom-info .info-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 5px;
+	align-items: baseline;
+}
+.sodastma-list .custom-info .info-key {
+	color: var(--ink-muted);
+	font-weight: 500;
+	flex-shrink: 0;
+}
+.sodastma-list .custom-info .info-val {
+	color: var(--ink);
+	word-break: break-word;
+}
+.sodastma-list .custom-info .info-notes {
+	display: block;
+}
+.sodastma-list .custom-info .info-notes .info-notes-text {
+	font-style: italic;
+	color: var(--ink-muted);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin-top: 1px;
+}
+.sodastma-list .custom-info .empty-dash {
+	color: var(--ink-faint);
+}
+.sodastma-list .price {
+	text-align: right;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	align-items: flex-end;
+}
+.sodastma-list .price .amt-line {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.sodastma-list .price .amt {
+	font-family: var(--font-sans);
+	font-size: var(--text-amount-size);
+	line-height: var(--text-amount-leading);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--ink);
+}
+.sodastma-list .price .amt.price-color-unpaid,
+.paid-color-unpaid {
+	color: #dc2626;
+}
+.sodastma-list .price .amt.price-color-partial,
+.paid-color-partial {
+	color: #d97706;
+}
+.sodastma-list .price .amt.price-color-paid,
+.paid-color-paid {
+	color: #16a34a;
+}
+.sodastma-list .price .amt.price-color-overpaid,
+.paid-color-overpaid {
+	color: #9333ea;
+}
+
+[data-theme="dark"] .sodastma-list .price .amt.price-color-unpaid,
+[data-theme="dark"] .paid-color-unpaid,
+html[data-theme="dark"] .sodastma-list .price .amt.price-color-unpaid,
+html[data-theme="dark"] .paid-color-unpaid {
+	color: #f87171;
+}
+[data-theme="dark"] .sodastma-list .price .amt.price-color-partial,
+[data-theme="dark"] .paid-color-partial,
+html[data-theme="dark"] .sodastma-list .price .amt.price-color-partial,
+html[data-theme="dark"] .paid-color-partial {
+	color: #fbbf24;
+}
+[data-theme="dark"] .sodastma-list .price .amt.price-color-paid,
+[data-theme="dark"] .paid-color-paid,
+html[data-theme="dark"] .sodastma-list .price .amt.price-color-paid,
+html[data-theme="dark"] .paid-color-paid {
+	color: #4ade80;
+}
+[data-theme="dark"] .sodastma-list .price .amt.price-color-overpaid,
+[data-theme="dark"] .paid-color-overpaid,
+html[data-theme="dark"] .sodastma-list .price .amt.price-color-overpaid,
+html[data-theme="dark"] .paid-color-overpaid {
+	color: #c084fc;
+}
+
+.sodastma-list .price .price-excluded-icon {
+	display: inline-flex;
+	color: var(--ink-faint);
+}
+.sodastma-list .price .open,
+.sodastma-list .price .paid-pct {
+	font-size: 11px;
+	line-height: 14px;
+	font-weight: 400;
+	white-space: nowrap;
+	color: var(--ink);
+}
+.sodastma-row-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.sodastma-row-actions .danger { color: var(--danger); }
+
+/* ReservationDetail */
+.sodastma-detail-card {
+	background: var(--surface-200); border: 1px solid var(--border); border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm); padding: var(--space-5); margin-bottom: var(--space-4);
+}
+/* Ausklappbare Detail-Karten (z. B. "Nachricht an Gast senden") */
+.sodastma-collapsible-card {
+	transition: all var(--transition-fast, 0.15s ease);
+}
+.sodastma-collapsible-card:not(.is-open) {
+	padding: var(--space-4) var(--space-5);
+}
+.sodastma-collapsible-card .sodastma-collapsible-header {
+	cursor: pointer;
+	user-select: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 0 !important;
+	border-radius: var(--radius-sm);
+	transition: opacity var(--transition-fast, 0.15s ease);
+}
+.sodastma-collapsible-card .sodastma-collapsible-header:hover {
+	opacity: 0.85;
+}
+.sodastma-collapsible-card .sodastma-collapsible-header:focus-visible {
+	outline: 2px solid var(--brand);
+	outline-offset: 4px;
+}
+.sodastma-collapsible-card .sodastma-collapsible-chevron {
+	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	display: block;
+}
+.sodastma-collapsible-card.is-open .sodastma-collapsible-chevron {
+	transform: rotate(180deg);
+}
+.sodastma-collapsible-card:not(.is-open) .sodastma-collapsible-body {
+	display: none;
+}
+.sodastma-collapsible-card.is-open .sodastma-collapsible-body {
+	display: block;
+	margin-top: var(--space-4);
+	border-top: 1px solid var(--border);
+	padding-top: var(--space-4);
+}
+.sodastma-detail-card .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); }
+.sodastma-detail-card .title { display: flex; align-items: baseline; gap: 8px; }
+.sodastma-detail-card .title .num { color: var(--ink-faint); }
+.sodastma-detail-card .links { display: flex; gap: 14px; }
+.sodastma-detail-card .links a { color: var(--brand); text-decoration: none; }
+.sodastma-detail-card .kpis {
+	display: grid; grid-template-columns: repeat(4, 1fr) auto; align-items: end; gap: var(--space-5);
+	border-bottom: 1px solid var(--border); padding-bottom: var(--space-4); margin-bottom: var(--space-4);
+}
+.sodastma-detail-card .kpi span.l { display: block; color: var(--ink-muted); margin-bottom: 4px; }
+.sodastma-detail-card .kpi .display-md {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px;
+}
+.sodastma-detail-card .kpi .display-md .caption {
+	color: var(--ink);
+	font-weight: 400;
+}
+/* STATUS-KPI auf Aufenthalts-Detailseite */
+.sodastma-detail-card .kpi .sodastma-status-badge.status-approved {
+	color: #15803d; /* Dunkelgrün */
+}
+.sodastma-detail-card .kpi .sodastma-status-badge.status-pending {
+	color: #c2410c; /* Dunkelorange */
+}
+.sodastma-detail-card .kpi .sodastma-status-badge.status-rejected {
+	color: #dc2626; /* Rot */
+}
+.sodastma-detail-card .kpi .sodastma-status-badge.status-cancelled {
+	color: var(--ink-muted, #5c5346);
+}
+[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-approved,
+html[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-approved {
+	color: #4ade80;
+}
+[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-pending,
+html[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-pending {
+	color: #fb923c;
+}
+[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-rejected,
+html[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-rejected {
+	color: #f87171;
+}
+[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-cancelled,
+html[data-theme="dark"] .sodastma-detail-card .kpi .sodastma-status-badge.status-cancelled {
+	color: #94a3b8;
+}
+.sodastma-detail-card .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); }
+.sodastma-detail-card .rows { display: grid; grid-template-columns: 170px 1fr; row-gap: 10px; margin-bottom: var(--space-5); }
+.sodastma-detail-card .rows .l { color: var(--ink-muted); }
+.sodastma-detail-card table.body { width: 100%; border-collapse: collapse; }
+.sodastma-detail-card table.body thead th { text-align: left; color: var(--ink-muted); border-bottom: 1px solid var(--border); padding: 6px 4px; }
+.sodastma-detail-card table.body tbody td { padding: 7px 4px; border-bottom: 1px solid var(--border); color: var(--ink); }
+.sodastma-detail-card table.body tbody tr:last-child td { border-bottom: none; }
+.sodastma-detail-card table.body td.r,
+.sodastma-detail-card table.body th.r,
+.sodastma-detail-card table.body td.amount,
+.sodastma-detail-card table.body th.amount { text-align: right; }
+
+/* Statistik-Tabellen (Quartalsaufstellung & Jahresübersicht) */
+.sodastma-stats-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+.sodastma-stats-table thead th,
+.sodastma-stats-table tbody td {
+	padding: 10px 14px;
+	vertical-align: middle;
+}
+.sodastma-stats-table thead th {
+	text-align: left;
+	color: var(--ink-muted);
+	border-bottom: 1px solid var(--border);
+	font-size: var(--text-caption-size);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+.sodastma-stats-table th:first-child,
+.sodastma-stats-table td:first-child {
+	width: 24%;
+	text-align: left;
+	padding-left: 4px;
+}
+.sodastma-stats-table th.amount,
+.sodastma-stats-table td.amount {
+	text-align: right;
+	padding-right: 4px;
+}
+.sodastma-stats-table tbody td {
+	border-bottom: 1px solid var(--border);
+	color: var(--ink);
+}
+.sodastma-stats-table tbody tr:last-child td {
+	border-bottom: none;
+}
+.sodastma-stats-table tbody tr:hover {
+	background: var(--surface-stripe);
+}
+.sodastma-stats-table tbody tr.is-current {
+	background: var(--surface-stripe);
+}
+.sodastma-stats-table tr.sodastma-stats-total-row td {
+	border-top: 2px solid var(--border);
+	border-bottom: none;
+}
+
+/* Umsatzprognose-Chart (Statistik) */
+.sodastma-chart-pillar.is-current {
+	box-shadow: 0 0 0 3px var(--brand);
+}
+html[data-theme="dark"] .sodastma-chart-pillar.is-current {
+	box-shadow: 0 0 0 3px var(--brand) !important;
+}
+
+.sodastma-price-table-wrap {
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+}
+.sodastma-detail-card .sodastma-price-table-wrap table.body thead th {
+	padding: 10px 14px;
+	font-weight: 600;
+	background: var(--surface-stripe);
+}
+.sodastma-detail-card .sodastma-price-table-wrap table.body tbody td {
+	padding: 10px 14px;
+}
+.sodastma-detail-card .sodastma-price-table-wrap table.body tbody tr:hover {
+	background: var(--surface-stripe);
+}
+
+/* FormControls (Ressource bearbeiten) */
+.sodastma-form-card {
+	background: var(--surface-200); border: 1px solid var(--border); border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm); padding: var(--space-5); max-width: 760px;
+	display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-5);
+}
+.sodastma-form-card .field { display: flex; flex-direction: column; gap: 6px; }
+.sodastma-form-card .req { color: var(--danger); }
+.sodastma-form-card input[type=text], .sodastma-form-card input[type=number] {
+	width: 100%; height: 40px; padding: 0 12px; border-radius: var(--radius-sm);
+	border: 1px solid var(--border); background: var(--surface-100); color: var(--ink);
+}
+.sodastma-form-card .help { color: var(--ink-muted); }
+
+/* Reservation Edit Workspace */
+.sodastma-edit-workspace {
+	display: grid;
+	grid-template-columns: 1fr 340px;
+	gap: var(--space-5);
+	margin-top: var(--space-4);
+	align-items: start;
+}
+@media (max-width: 960px) {
+	.sodastma-edit-workspace {
+		grid-template-columns: 1fr;
+	}
+}
+
+.sodastma-edit-section {
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-4) var(--space-5);
+	margin-bottom: var(--space-4);
+}
+.sodastma-edit-section-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--space-4);
+	padding-bottom: var(--space-2);
+	border-bottom: 1px solid var(--border);
+}
+.sodastma-edit-section-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--font-sans);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ink);
+	margin: 0;
+}
+.sodastma-edit-section-title svg {
+	width: 17px;
+	height: 17px;
+	stroke: var(--ink-muted);
+	flex-shrink: 0;
+}
+
+.sodastma-form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-3) var(--space-4);
+}
+.sodastma-form-grid .col-span-2 {
+	grid-column: span 2;
+}
+@media (max-width: 640px) {
+	.sodastma-form-grid {
+		grid-template-columns: 1fr;
+	}
+	.sodastma-form-grid .col-span-2 {
+		grid-column: span 1;
+	}
+}
+
+.sodastma-edit-form .field,
+.sodastma-detail-card form .field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.sodastma-edit-form label,
+.sodastma-detail-card form label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ink-muted);
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.sodastma-edit-form label .req {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.sodastma-edit-form input[type="text"],
+.sodastma-edit-form input[type="email"],
+.sodastma-edit-form input[type="date"],
+.sodastma-edit-form input[type="number"],
+.sodastma-edit-form select,
+.sodastma-detail-card form input[type="text"],
+.sodastma-detail-card form input[type="email"],
+.sodastma-detail-card form input[type="date"],
+.sodastma-detail-card form input[type="number"],
+.sodastma-detail-card form select {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	height: 40px;
+	padding: 0 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface-100);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 14px;
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Zahlungsformular (reservation-detail.php, "Zahlungen"): mehrere schmale Felder in EINER Zeile
+   statt einzeln untereinander -- die Regel oben erzwingt volle Breite (passend für Formulare mit
+   einem Feld pro Zeile), hier aber per Klasse gezielt überschrieben, da b (Klassenanzahl) höher
+   ist als bei der allgemeinen Regel und sie dadurch zuverlässig gewinnt (keine Ladereihenfolge-
+   Abhängigkeit, kein !important nötig). */
+.sodastma-detail-card form.sodastma-payment-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+.sodastma-detail-card form.sodastma-payment-form input[type="number"],
+.sodastma-detail-card form.sodastma-payment-form input[type="date"],
+.sodastma-detail-card form.sodastma-payment-form input[type="text"],
+.sodastma-detail-card form.sodastma-payment-form select {
+	width: auto;
+	max-width: none;
+	height: 36px;
+	padding: 0 10px;
+}
+.sodastma-detail-card form.sodastma-payment-form input[name="amount"] { width: 81px; flex-shrink: 0; }
+.sodastma-detail-card form.sodastma-payment-form input[name="received_at"] { width: 125px; flex-shrink: 0; }
+.sodastma-detail-card form.sodastma-payment-form select[name="method"] { width: 120px; flex-shrink: 0; }
+.sodastma-detail-card form.sodastma-payment-form select[name="invoice_id"] { width: 140px; flex-shrink: 0; }
+.sodastma-detail-card form.sodastma-payment-form .sodastma-payment-email-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	width: 185px;
+	max-width: 185px;
+	line-height: 1.25;
+	font-size: 11.5px;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+.sodastma-detail-card form.sodastma-payment-form .sodastma-payment-email-label input[type="checkbox"] {
+	flex-shrink: 0;
+	margin: 0;
+}
+.sodastma-detail-card form.sodastma-payment-form input[name="note"] { flex: 1 1 54px; min-width: 34px; }
+.sodastma-detail-card form.sodastma-payment-form button[type="submit"],
+.sodastma-invoice-create-form button[type="submit"] {
+	height: 36px;
+	padding: 0 16px;
+	width: 180px;
+	min-width: 180px;
+	max-width: 100%;
+	white-space: nowrap;
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.sodastma-invoice-create-form {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+.sodastma-invoice-create-form .sodastma-invoice-split-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	width: 185px;
+	max-width: 185px;
+	line-height: 1.25;
+	font-size: 11.5px;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+.sodastma-invoice-create-form .sodastma-invoice-split-label input[type="checkbox"] {
+	flex-shrink: 0;
+	margin: 0;
+}
+.sodastma-invoice-create-form .sodastma-invoice-split-label .sodastma-split-sub {
+	color: var(--ink-muted);
+	font-size: 11px;
+}
+.sodastma-invoice-create-form select {
+	height: 36px;
+	padding: 0 10px;
+	width: auto;
+	max-width: none;
+	flex: 1 1 200px;
+}
+
+/* Tag +/- Stepper: erscheint beim Hover/Fokus neben dem nativen Kalender-Icon, da ein
+   <input type="date"> sich sonst nur über winzige Tag-/Monats-/Jahres-Segmente bedienen lässt. */
+.sodastma-date-field {
+	position: relative;
+}
+.sodastma-edit-form .sodastma-date-field input[type="date"] {
+	padding-right: 48px;
+}
+.sodastma-date-stepper {
+	position: absolute;
+	right: 26px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: none;
+	flex-direction: column;
+	gap: 1px;
+}
+.sodastma-date-field:hover .sodastma-date-stepper,
+.sodastma-date-field:focus-within .sodastma-date-stepper {
+	display: flex;
+}
+.sodastma-date-step {
+	width: 18px;
+	height: 14px;
+	padding: 0;
+	border: 1px solid var(--border-strong);
+	border-radius: 3px;
+	background: var(--surface-200);
+	color: var(--ink-muted);
+	cursor: pointer;
+	font-size: 9px;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.sodastma-date-step:hover {
+	background: var(--surface-300);
+	color: var(--ink);
+}
+
+.sodastma-edit-form textarea,
+.sodastma-detail-card form textarea {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--surface-100);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 14px;
+	resize: vertical;
+	min-height: 72px;
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sodastma-edit-form input:focus,
+.sodastma-edit-form select:focus,
+.sodastma-edit-form textarea:focus,
+.sodastma-detail-card form input:focus,
+.sodastma-detail-card form select:focus,
+.sodastma-detail-card form textarea:focus {
+	outline: none;
+	border-color: var(--brand);
+	box-shadow: 0 0 0 3px var(--brand-soft);
+	/* WordPress-Core (wp-admin/css/forms.css) setzt auf :focus pauschal `color: #1e1e1e` --
+	   im Dunkelmodus praktisch schwarzer Text auf dunklem Grund, kaum lesbar (Nutzer-Screenshot:
+	   "Ressource"-Feld bei Fokus). Für `select` übernimmt das inzwischen die projektweite,
+	   !important-Regel weiter oben (die auch das Hintergrund-Pendant löst, siehe dort) -- hier
+	   weiterhin nötig für input/textarea, die von jener Regel nicht erfasst werden. */
+	color: var(--ink);
+}
+
+.sodastma-edit-form input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	margin: 0;
+	border-radius: var(--radius-sm);
+	border: 1.5px solid var(--border-strong);
+	accent-color: var(--brand);
+	cursor: pointer;
+}
+
+/* Custom Field Rows in Edit View */
+.sodastma-custom-field-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: 10px 14px;
+	background: var(--surface-100);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	margin-bottom: 8px;
+	transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.sodastma-custom-field-row:hover {
+	border-color: var(--border-strong);
+}
+.sodastma-custom-field-content {
+	flex: 1;
+	min-width: 0;
+}
+.sodastma-custom-field-row .check-label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--ink);
+}
+.sodastma-custom-field-row .field-title {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--ink);
+}
+.sodastma-custom-field-row .field-help {
+	color: var(--ink-muted);
+	font-size: 12px;
+	margin-top: 3px;
+	margin-left: 28px;
+}
+.sodastma-custom-field-row .select-label-wrap,
+.sodastma-custom-field-row .text-label-wrap {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 6px;
+}
+.sodastma-remove-field-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: var(--radius-sm);
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--ink-faint);
+	cursor: pointer;
+	transition: all var(--transition-fast);
+	flex-shrink: 0;
+}
+.sodastma-remove-field-btn:hover {
+	background: var(--danger-soft);
+	color: var(--danger);
+	border-color: var(--danger-soft);
+}
+
+.addon-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 7px;
+	border-radius: var(--radius-full);
+	background: var(--brand-soft);
+	color: var(--brand);
+	font-size: 11px;
+	font-weight: 600;
+	margin-left: 6px;
+}
+
+/* Sidebar Cards in Edit View */
+.sodastma-sidebar-card {
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-4);
+	margin-bottom: var(--space-4);
+}
+.sodastma-sidebar-card-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+	margin: 0 0 var(--space-3) 0;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+.sodastma-sidebar-card-title svg {
+	width: 16px;
+	height: 16px;
+	stroke: var(--ink-muted);
+	flex-shrink: 0;
+}
+
+.sodastma-notice.error { color: var(--danger); }
+
+/* Button (geteilt mit Frontend, hier dupliziert für Admin-Kontext ohne Frontend-CSS) */
+/* box-sizing explizit, da WordPress' eigenes forms.css dies nur fuer <button>, nicht fuer <a>
+   setzt -- ohne diese Zeile wird ein als <a class="btn"> mit width:100% verlinkter Button (z. B.
+   "Abbrechen" in den Formular-Sidebars) breiter als sein <button>-Pendant und ueberlappt die Karte. */
+.btn { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; text-decoration: none; font-family: var(--font-sans); }
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-secondary { background: var(--surface-200); color: var(--ink); border-color: var(--border-strong); }
+.btn-ghost { background: transparent; color: var(--brand); padding: 0 10px; height: auto; text-decoration: none; }
+
+/* Pro-Werbe-Tab (Einstellungen -> Pro) */
+.sodastma-pro-hero { max-width: 680px; }
+.sodastma-pro-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-4);
+}
+.sodastma-pro-grid-features { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sodastma-pro-card {
+	background: var(--surface-200);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-sm);
+	padding: var(--space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+.sodastma-pro-card-icon { width: 24px; height: 24px; color: var(--brand); }
+.sodastma-pro-card p { margin: 0; }
+.sodastma-pro-pricing {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-5);
+	background: var(--brand-soft);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	padding: var(--space-5);
+	margin-top: var(--space-6);
+	flex-wrap: wrap;
+}
+.sodastma-pro-pricing p { margin: 0; }
+.sodastma-pro-pricing-cta { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Persönliche Feedback-Bitte (Einstellungen -> Allgemein, unterhalb des Speichern-Buttons) */
+.sodastma-feedback-note {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	background: var(--brand-soft);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	padding: var(--space-4) var(--space-5);
+	margin-top: var(--space-5);
+	flex-wrap: wrap;
+}
+.sodastma-feedback-note-icon { width: 26px; height: 26px; color: var(--brand); flex: none; }
+.sodastma-feedback-note-text { flex: 1; min-width: 220px; }
+.sodastma-feedback-note-text strong { display: block; color: var(--ink); margin-bottom: 2px; }
+.sodastma-feedback-note-text p { margin: 0; color: var(--ink-muted); }
+.sodastma-feedback-note-cta { flex: none; }
+
+/* Form Template Editor & Validation */
+.sodastma-editor-workspace {
+	display: grid;
+	grid-template-columns: 1fr 340px;
+	gap: var(--space-5);
+	margin-top: var(--space-4);
+	align-items: start;
+}
+
+@media (max-width: 900px) {
+	.sodastma-editor-workspace {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Rechnungs-Entwurf: HTML-Editor (zugeklappt startend) oben, Aktions-Buttons darunter, PDF-
+   Vorschau zuunterst -- übereinander statt nebeneinander, da der Admin die Vorschau meist
+   unverändert braucht und den Text nur bei Bedarf anfasst (Nutzer-Vorgabe, siehe
+   Projekthandbuch.md). */
+.sodastma-invoice-draft-layout {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	margin-top: var(--space-4);
+}
+
+.sodastma-validator-box {
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-4);
+	margin-bottom: var(--space-4);
+	transition: border-color .2s ease, background .2s ease;
+}
+
+.sodastma-validator-box.is-valid {
+	border-left: 4px solid var(--success);
+}
+
+.sodastma-validator-box.is-invalid {
+	border-left: 4px solid var(--danger);
+	background: rgba(220, 38, 38, 0.03);
+}
+
+.validator-status-line {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: var(--space-3);
+}
+
+.validator-status-line .validator-title {
+	font-size: 14px;
+	color: var(--ink);
+}
+
+.validator-badge {
+	margin-left: auto;
+	background: var(--surface-300);
+	color: var(--ink-muted);
+	padding: 2px 8px;
+	border-radius: var(--radius-sm);
+}
+
+.validator-checklist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.check-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 500;
+	padding: 4px 10px;
+	border-radius: var(--radius-sm);
+	background: var(--surface-300);
+	color: var(--ink-muted);
+	transition: all .15s ease;
+}
+
+.check-pill.checked {
+	background: var(--success-soft);
+	color: var(--success);
+}
+
+.check-pill.missing {
+	background: var(--danger-soft);
+	color: var(--danger);
+}
+
+.check-pill.warning {
+	background: var(--warning-soft);
+	color: var(--warning);
+}
+
+.validator-messages {
+	margin-top: var(--space-2);
+}
+
+.validator-messages .msg-error {
+	color: var(--danger);
+	margin: 2px 0;
+}
+
+.validator-messages .msg-warning {
+	color: var(--warning);
+	margin: 2px 0;
+}
+
+/* Editor Textarea */
+.editor-wrap textarea#sodastma-form-template-editor,
+.editor-wrap textarea#sodastma-invoice-draft-body,
+.editor-wrap textarea#sodastma-invoice-body-de,
+.editor-wrap textarea#sodastma-invoice-body-en {
+	width: 100%;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.55;
+	padding: 12px 14px;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--border);
+	background: var(--surface-200);
+	color: var(--ink);
+	min-height: 440px;
+	box-sizing: border-box;
+	white-space: pre;
+	tab-size: 2;
+}
+
+.editor-wrap textarea#sodastma-form-template-editor:focus,
+.editor-wrap textarea#sodastma-invoice-draft-body:focus,
+.editor-wrap textarea#sodastma-invoice-body-de:focus,
+.editor-wrap textarea#sodastma-invoice-body-en:focus {
+	border-color: var(--brand);
+	outline: 2px solid var(--focus);
+}
+
+/* Catalog Palette */
+.catalog-card {
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-4);
+	box-shadow: var(--shadow-sm);
+}
+
+.catalog-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	border-bottom: 1px solid var(--border);
+	padding-bottom: var(--space-2);
+	margin-bottom: var(--space-3);
+}
+
+.catalog-group {
+	margin-bottom: var(--space-4);
+}
+
+.catalog-group .group-title {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--ink-muted);
+	margin: 0 0 6px;
+}
+
+.group-tags {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.tag-insert-btn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	background: var(--surface-100);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	color: var(--ink);
+	cursor: pointer;
+	text-align: left;
+	font-family: var(--font-sans);
+	transition: background .12s ease, border-color .12s ease;
+}
+
+.tag-insert-btn:hover {
+	background: var(--brand-soft);
+	border-color: var(--brand);
+	color: var(--brand);
+}
+
+.tag-insert-btn .tag-code {
+	font-family: ui-monospace, SFMono-Regular, monospace;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.tag-insert-btn .tag-name {
+	font-size: 12px;
+	color: var(--ink-muted);
+	margin-left: auto;
+}
+
+.tag-insert-btn .tag-badge {
+	font-size: 10px;
+	padding: 1px 4px;
+	border-radius: var(--radius-sm);
+	font-weight: 700;
+}
+
+.tag-insert-btn .tag-badge.req {
+	background: var(--danger-soft);
+	color: var(--danger);
+}
+
+.tag-insert-btn .tag-badge.price {
+	background: var(--success-soft);
+	color: var(--success);
+}
+
+/* Preview Box */
+.preview-box {
+	background: var(--surface-100);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-4);
+}
+
+.preview-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	border-bottom: 1px solid var(--border);
+	padding-bottom: var(--space-2);
+	margin-bottom: var(--space-3);
+}
+
+.preview-content {
+	background: var(--surface-200);
+	border: 1px dashed var(--border);
+	border-radius: var(--radius-sm);
+	padding: var(--space-4);
+}
+
+/* E-Mail-Vorschau: Isolation von äußeren Admin- und Card-Styles */
+#sodastma-preview-body,
+#sodastma-detail-preview-body-view,
+.sodastma-action-preview-box {
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: 400;
+	line-height: 1.6;
+	color: #333333;
+}
+
+#sodastma-preview-body table,
+#sodastma-detail-preview-body-view table,
+.sodastma-action-preview-box table {
+	border-collapse: collapse;
+}
+
+#sodastma-preview-body td,
+#sodastma-preview-body th,
+#sodastma-detail-preview-body-view td,
+#sodastma-detail-preview-body-view th,
+.sodastma-action-preview-box td,
+.sodastma-action-preview-box th {
+	font-weight: 400;
+	border: none;
+	color: inherit;
+}
+
+#sodastma-preview-body p,
+#sodastma-detail-preview-body-view p,
+.sodastma-action-preview-box p {
+	font-weight: 400;
+	margin: 0 0 1em;
+}
+
+#sodastma-preview-body strong,
+#sodastma-preview-body b,
+#sodastma-detail-preview-body-view strong,
+#sodastma-detail-preview-body-view b,
+.sodastma-action-preview-box strong,
+.sodastma-action-preview-box b {
+	font-weight: 700;
+}
+
+#sodastma-preview-body h1,
+#sodastma-preview-body h2,
+#sodastma-preview-body h3,
+#sodastma-preview-body h4,
+#sodastma-detail-preview-body-view h1,
+#sodastma-detail-preview-body-view h2,
+#sodastma-detail-preview-body-view h3,
+#sodastma-detail-preview-body-view h4,
+.sodastma-action-preview-box h1,
+.sodastma-action-preview-box h2,
+.sodastma-action-preview-box h3,
+.sodastma-action-preview-box h4 {
+	font-weight: 700;
+	margin-top: 1.2em;
+	margin-bottom: 0.5em;
+}
+
+/* E-Mail-Einstellungen & Vorlagen-Editor */
+.sodastma-email-settings-page {
+	max-width: 1080px;
+}
+
+/* 1. Grundeinstellungen & Versand Card */
+.sodastma-email-config-card {
+	padding: var(--space-5);
+	margin-bottom: var(--space-4);
+}
+
+.sodastma-email-config-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin-top: var(--space-3);
+	margin-bottom: var(--space-2);
+	align-items: start;
+}
+
+@media (max-width: 860px) {
+	.sodastma-email-config-grid {
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+	}
+}
+
+.sodastma-email-config-field {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.sodastma-email-config-field label {
+	display: block;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ink);
+	margin-bottom: 8px;
+	line-height: 1.4;
+	min-height: 20px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.sodastma-email-config-field input[type="text"],
+.sodastma-email-config-field input[type="email"] {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 40px !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--border) !important;
+	border-radius: var(--radius-sm) !important;
+	background: var(--surface-100) !important;
+	color: var(--ink) !important;
+	font-family: var(--font-sans) !important;
+	font-size: 14px !important;
+	box-sizing: border-box !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.sodastma-email-config-field input[type="text"]:focus,
+.sodastma-email-config-field input[type="email"]:focus {
+	border-color: var(--accent) !important;
+	background: var(--surface-raised, #ffffff) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 2px rgba(224, 122, 95, 0.2) !important;
+}
+
+.sodastma-email-config-field .help {
+	display: block;
+	margin-top: 6px;
+	color: var(--ink-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+/* Automatische Sprachauswahl Row */
+.sodastma-email-auto-lang-row {
+	margin-top: var(--space-4);
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--border);
+}
+
+.sodastma-email-auto-lang-row .check-label {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-3);
+	cursor: pointer;
+}
+
+.sodastma-email-auto-lang-row input[type="checkbox"] {
+	width: 18px !important;
+	height: 18px !important;
+	margin-top: 2px !important;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+
+.sodastma-email-auto-lang-row .sodastma-email-auto-lang-title,
+.sodastma-email-auto-lang-row .check-label > div > strong:first-child {
+	display: block;
+	color: var(--ink);
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 2px;
+}
+
+.sodastma-email-auto-lang-row p {
+	margin: 0;
+	color: var(--ink-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.sodastma-email-auto-lang-row p strong,
+.sodastma-email-auto-lang-row p span {
+	display: inline !important;
+	font-weight: 600;
+	font-size: inherit;
+}
+
+/* Country recognition chips & validation */
+.sodastma-country-chip {
+	transition: all 0.15s ease;
+}
+.sodastma-country-chip.is-valid {
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	color: var(--ink);
+}
+.sodastma-country-chip.is-invalid {
+	background: #fef2f2;
+	border: 1px solid var(--danger);
+	color: var(--danger);
+}
+
+/* 2. Typ- und Steuerungsleiste */
+.sodastma-email-type-bar {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin: var(--space-4) 0;
+	padding: var(--space-4);
+	background: var(--surface-100);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--border);
+	align-items: start;
+}
+
+@media (max-width: 860px) {
+	.sodastma-email-type-bar {
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+	}
+}
+
+.sodastma-email-type-col {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.sodastma-email-type-col label {
+	display: block;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ink);
+	margin-bottom: 8px;
+	line-height: 1.4;
+	min-height: 20px;
+}
+
+.sodastma-email-type-col select {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 40px !important;
+	padding: 0 12px !important;
+	border: 1px solid var(--border) !important;
+	border-radius: var(--radius-sm) !important;
+	background: var(--surface-200) !important;
+	color: var(--ink) !important;
+	font-family: var(--font-sans) !important;
+	font-size: 14px !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+}
+
+.sodastma-email-type-col select:focus {
+	border-color: var(--accent) !important;
+	background: var(--surface-100) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 2px rgba(224, 122, 95, 0.2) !important;
+}
+
+.sodastma-email-control-row {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	height: 40px;
+}
+
+.sodastma-email-type-col .help {
+	display: block;
+	margin-top: 6px;
+	color: var(--ink-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+#sodastma-email-subject-input {
+	display: block !important;
+	width: 100% !important;
+	height: 42px !important;
+	padding: 0 14px !important;
+	border: 1px solid var(--border) !important;
+	border-radius: var(--radius-sm) !important;
+	background: var(--surface-100) !important;
+	color: var(--ink) !important;
+	font-size: var(--text-md) !important;
+	box-sizing: border-box !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#sodastma-email-subject-input:focus {
+	border-color: var(--accent) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 2px rgba(224, 122, 95, 0.2) !important;
+}
+
+.sodastma-insert-tag-btn {
+	transition: all 0.15s ease-in-out;
+}
+
+.sodastma-insert-tag-btn:hover {
+	background: var(--surface-200) !important;
+	border-color: var(--accent) !important;
+	color: var(--accent) !important;
+	transform: translateY(-1px);
+}
+
+.sodastma-insert-tag-btn:active {
+	transform: translateY(0);
+}
+
+.sodastma-email-lang-tabs button {
+	transition: all 0.15s ease;
+	font-weight: 500;
+}
+
+.sodastma-email-lang-tabs button:hover {
+	color: var(--ink) !important;
+}
+
+/* Shortcode Generator Builder */
+#sodastma-shortcode-builder {
+	max-width: 760px;
+}
+
+#sodastma-shortcode-builder .field label {
+	display: block;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ink);
+	margin-bottom: 6px;
+	line-height: 1.4;
+}
+
+#sodastma-shortcode-builder select {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 40px !important;
+	border-radius: var(--radius-sm) !important;
+	border: 1px solid var(--border) !important;
+	background: var(--surface-100) !important;
+	color: var(--ink) !important;
+	padding: 0 12px !important;
+	font-family: var(--font-sans) !important;
+	font-size: 14px !important;
+	margin-bottom: 0 !important;
+	box-sizing: border-box !important;
+}
+
+#sodastma-shortcode-builder select:focus {
+	border-color: var(--brand) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 2px rgba(43, 122, 120, 0.15) !important;
+}
+
+#sodastma-shortcode-builder .sodastma-sc-resource-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 14px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-100);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 14px;
+	cursor: pointer;
+	user-select: none;
+	transition: all 0.15s ease;
+	margin-bottom: 0 !important;
+}
+
+#sodastma-shortcode-builder .sodastma-sc-resource-label:hover {
+	border-color: var(--border-strong, var(--ink-muted));
+	background: var(--surface-200);
+}
+
+#sodastma-shortcode-builder .sodastma-sc-resource-label:has(input:checked) {
+	border-color: var(--brand);
+	background: var(--brand-subtle, rgba(43, 122, 120, 0.08));
+	color: var(--brand-strong, var(--ink));
+	font-weight: 500;
+}
+
+#sodastma-shortcode-builder .sodastma-sc-inline-check {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	margin-bottom: 0 !important;
+	cursor: pointer;
+	user-select: none;
+}
+
+#sodastma-shortcode-builder .sodastma-sc-inline-check input[type="checkbox"] {
+	margin: 0 !important;
+}
+
+/* ==========================================================================
+   SSM Modal System & Action Dialogs
+   ========================================================================== */
+
+.sodastma-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.48);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100000;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sodastma-modal-backdrop.is-active {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.sodastma-modal-container {
+	background: var(--surface-raised, #ffffff);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg, 0 20px 48px rgba(35, 30, 24, 0.2));
+	max-width: 640px;
+	width: 92%;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	transform: scale(0.96) translateY(10px);
+	transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sodastma-modal-backdrop.is-active .sodastma-modal-container {
+	transform: scale(1) translateY(0);
+}
+
+.sodastma-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-4) var(--space-5);
+	border-bottom: 1px solid var(--border);
+	background: var(--surface-100);
+}
+
+.sodastma-modal-title {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--ink);
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.sodastma-modal-close {
+	background: transparent;
+	border: none;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--ink-muted);
+	padding: 4px 8px;
+	border-radius: var(--radius-sm);
+	transition: background 0.15s, color 0.15s;
+}
+
+.sodastma-modal-close:hover {
+	background: var(--surface-200);
+	color: var(--ink);
+}
+
+.sodastma-modal-body {
+	background: var(--surface-raised, #ffffff);
+	padding: var(--space-5);
+	overflow-y: auto;
+	flex: 1;
+}
+
+.sodastma-modal-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--space-3);
+	padding: var(--space-4) var(--space-5);
+	border-top: 1px solid var(--border);
+	background: var(--surface-100);
+}
+
+.sodastma-action-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 8px;
+	font-size: 12px;
+	font-weight: 600;
+	border-radius: var(--radius-sm);
+	background: var(--surface-200);
+	color: var(--ink);
+}
+
+.sodastma-action-preview-box {
+	background: #ffffff;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 12px;
+	color: #333333;
+	font-size: 13px;
+	max-height: 220px;
+	overflow-y: auto;
+}
+
+/* Export & Import Modal & Controls */
+.sodastma-modal-tabs {
+	display: flex;
+	gap: 2px;
+	border-bottom: 1px solid var(--border);
+	background: var(--surface-100);
+	padding: 0 var(--space-5);
+}
+.sodastma-modal-tab {
+	padding: 10px 16px;
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--ink-muted);
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	border-top: none;
+	border-left: none;
+	border-right: none;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+.sodastma-modal-tab:hover {
+	color: var(--ink);
+}
+.sodastma-modal-tab.is-active {
+	color: var(--brand);
+	border-bottom-color: var(--brand);
+	background: var(--surface-raised, #ffffff);
+}
+.sodastma-radio-card-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+.sodastma-radio-card {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-100);
+	cursor: pointer;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+.sodastma-radio-card:hover {
+	border-color: var(--border-strong);
+	background: var(--surface-200);
+}
+.sodastma-radio-card.is-selected {
+	border-color: var(--brand);
+	background: var(--brand-soft);
+}
+.sodastma-radio-card input[type="radio"] {
+	margin-top: 3px;
+	accent-color: var(--brand);
+}
+.sodastma-radio-card-label {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.sodastma-warning-checkbox-card {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 14px;
+	border: 1px solid var(--warning);
+	border-radius: var(--radius-md);
+	background: var(--warning-soft);
+	margin-top: var(--space-4);
+}
+.sodastma-warning-checkbox-card input[type="checkbox"] {
+	margin-top: 3px;
+	accent-color: var(--danger);
+}
+.sodastma-dashboard-bottom-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	background: var(--surface-200);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-sm);
+}
+
+#sodastma-wipe-all-btn {
+	background: var(--danger);
+	border-color: var(--danger);
+	color: #fff;
+}
+#sodastma-wipe-all-btn:disabled {
+	background: var(--surface-300, #ccc);
+	border-color: var(--surface-300, #ccc);
+	color: var(--ink-muted, #777);
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+
+
+
+
